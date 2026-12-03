@@ -69,7 +69,9 @@ class ReqInfo:
 
 
 class CraftModel:
-    def __init__(self, data: GameData, match: MatchResult, prices: "PriceBook", fractured: int | None = None):
+    def __init__(self, data: GameData, match: MatchResult, prices: "PriceBook", fractured: int | None = None,
+                 allow_missing: int = 0):
+        self.allow_missing = allow_missing  # how many requirement lines the finished item may lack
         self.data = data
         self.base: Base = match.base
         self.match = match
@@ -127,13 +129,13 @@ class CraftModel:
 
     def _is_goal(self, s: State) -> bool:
         _, st, _, _ = s
+        missing = 0
         for info, x in zip(self.reqs, st):
             if info.req.bench_only:
-                if x != CRAFTED:
-                    return False
-            elif x not in (GOOD, CRAFTED, FRACTURED):
-                return False
-        return True
+                missing += x != CRAFTED
+            else:
+                missing += x not in (GOOD, CRAFTED, FRACTURED)
+        return missing <= self.allow_missing
 
     def counts(self, s: State) -> tuple[int, int]:
         _, st, jp, js = s

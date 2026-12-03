@@ -115,7 +115,7 @@ def cmd_plan(args) -> int:
             continue
         seen_prices.add((price, min(ilvl, 86)))
         m = match_item(item, data, ilvl=ilvl, slack=args.slack)
-        model = CraftModel(data, m, book)
+        model = CraftModel(data, m, book, allow_missing=args.allow_missing)
         try:
             plan = solve(model, price, f"white {match.base.name} ilvl {ilvl}")
         except Infeasible:
@@ -178,6 +178,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--base-price", type=float, help="override the starting base price, in chaos")
     p.add_argument("--buy-price", type=float, help="price of the finished item on trade, in chaos")
     p.add_argument("--slack", type=int, default=0, help="let every line accept this many tiers below the one written")
+    p.add_argument("--allow-missing", type=int, default=0, help="accept a finished item missing this many of the lines")
     p.add_argument("--bench-default", type=float, default=5.0, help="chaos cost assumed for unknown bench crafts")
     p.add_argument("--cache", help="data cache folder (default ~/.cache/poecraft)")
     p.set_defaults(fn=cmd_plan)
