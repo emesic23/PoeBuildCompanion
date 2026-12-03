@@ -75,6 +75,16 @@ Not modeled, and why:
 - Junk mods' `adds_tags` are ignored (matters for small cluster jewels' one-notable limit).
 - Bench costs come from the PoE wiki for the crafts listed in `craftmodel.BENCH_COSTS`; others default to `--bench-default` (5c) and the output says so.
 
+## Craft planner web page
+
+```
+pip install -e ".[web]"
+poecraft-craft                     # then open http://127.0.0.1:8766/craft
+poecraft-craft --prices prices.json --league Covens
+```
+
+Paste a PoB code or pobb.in link, pick a rare item (or paste item text), choose how strict to be, and get the plan. `/craft?build=<code or link>&item=<PoB item id>` opens straight on an item. The page is a FastAPI `APIRouter` (`poecraft.craftweb.create_router()`), so another app can mount it.
+
 ## Network notes
 
 poe.ninja asks third-party tools to send a descriptive User-Agent and respect caching. The trade site search is not part of GGG's documented API and sits behind Cloudflare; `poecraft.trade.search` honours rate-limit headers, but automated requests may be challenged, so the CLI also prints a ready-made search link.

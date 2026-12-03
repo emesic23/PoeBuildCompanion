@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft Planner</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1c1a; --muted: #6b6760; --line: #e4e1da;
+    --accent: #a0522d; --accent-soft: #f4e7df; --good: #2f7d4f; --bad: #b3412e; --chip: #efede8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141312; --panel: #1d1c1a; --ink: #ece9e3; --muted: #a29d94; --line: #34312d;
+      --accent: #d98b5f; --accent-soft: #3a2a20; --good: #6cc48f; --bad: #ef8a76; --chip: #2a2825; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 28px 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  textarea, input[type=number] { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); font: 13px ui-monospace, monospace; }
+  textarea { min-height: 72px; resize: vertical; }
+  input[type=number] { width: 110px; font: inherit; padding: 7px 10px; }
+  button { font: inherit; border-radius: 8px; border: 1px solid var(--line); background: var(--panel);
+    color: var(--ink); padding: 8px 14px; cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: .55; cursor: default; }
+  a { color: var(--accent); }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; background: transparent; padding: 6px 12px; }
+  .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  label.inline { display: flex; gap: 8px; align-items: center; color: var(--muted); }
+  details summary { cursor: pointer; color: var(--muted); margin-top: 12px; }
+  .status { color: var(--muted); min-height: 1.4em; }
+  .error { color: var(--bad); }
+  .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; margin-top: 12px; }
+  .item { text-align: left; padding: 10px 12px; border-radius: 10px; background: var(--bg); }
+  .item[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .item .slot { font-size: 12px; color: var(--muted); }
+  .item .nm { font-weight: 600; }
+  .item .bs { font-size: 13px; color: var(--muted); }
+  .headline { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .stat { background: var(--bg); border-radius: 8px; padding: 10px 12px; }
+  .stat .k { color: var(--muted); font-size: 12px; }
+  .stat .v { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat .v small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .side { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: var(--chip);
+    color: var(--muted); }
+  .notes li { color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Craft Planner</h1>
+  <p class="sub">Pick a rare item from your build (or paste one) and get the cheapest way to make it at today's prices: which currency to use in each situation, and what it should cost on average.</p>
+
+  <section class="panel">
+    <textarea id="buildInput" placeholder="Paste a PoB export code or a pobb.in / pastebin link"></textarea>
+    <div class="row">
+      <button class="primary" id="loadBtn">Load build</button>
+      <span class="status" id="loadStatus"></span>
+    </div>
+    <div class="items" id="items"></div>
+    <details id="pasteBox">
+      <summary>Or paste a single item (Ctrl+C in game, or copied from PoB)</summary>
+      <textarea id="itemText" style="min-height:140px;margin-top:8px" placeholder="Rarity: RARE&#10;..."></textarea>
+    </details>
+  </section>
+
+  <section class="panel" style="margin-top:16px">
+    <div class="row" style="margin-top:0">
+      <label class="inline">Accept lower tiers <span class="seg" id="slack"></span></label>
+      <label class="inline">Lines that may be missing <span class="seg" id="missing"></span></label>
+      <label class="inline">Base price (chaos) <input type="number" id="basePrice" min="0" step="1" placeholder="auto"></label>
+    </div>
+    <div class="row">
+      <button class="primary" id="planBtn" disabled>Plan the craft</button>
+      <span class="status" id="planStatus"></span>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <h2 id="target"></h2>
+    <div class="headline" id="headline"></div>
+    <ul class="notes" id="notes"></ul>
+
+    <h2>What it needs (this tier or better)</h2>
+    <div class="panel scroll"><table id="reqs"></table></div>
+
+    <h2>What to do in each situation</h2>
+    <p class="sub" style="margin:0 0 8px">The most common situations on the way, and the best move in each. Keep going until the item is done.</p>
+    <div class="panel scroll"><table id="steps"></table></div>
+
+    <h2>Expected currency used</h2>
+    <div class="panel scroll"><table id="usage"></table></div>
+
+    <h2>First move from a fresh base, compared</h2>
+    <div class="panel scroll"><table id="alts"></table></div>
+    <p class="sub" id="pricesNote" style="margin-top:12px"></p>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let buildId = null, itemId = null, slack = 0, missing = 0, divine = null;
+
+function seg(el, values, get, set, labels) {
+  el.innerHTML = "";
+  values.forEach((v, i) => {
+    const b = document.createElement("button");
+    b.textContent = labels[i];
+    b.setAttribute("aria-pressed", String(get() === v));
+    b.onclick = () => { set(v); [...el.children].forEach((c, j) => c.setAttribute("aria-pressed", String(values[j] === v))); };
+    el.appendChild(b);
+  });
+}
+seg($("slack"), [0, 1, 2], () => slack, (v) => slack = v, ["Exact", "1 tier", "2 tiers"]);
+seg($("missing"), [0, 1, 2], () => missing, (v) => missing = v, ["None", "1", "2"]);
+
+function fmt(c) {
+  if (divine && c >= divine) return `${(c / divine).toLocaleString(undefined, { maximumFractionDigits: 1 })} div`;
+  return `${c.toLocaleString(undefined, { maximumFractionDigits: c < 10 ? 1 : 0 })}c`;
+}
+const num = (n) => n.toLocaleString(undefined, { maximumFractionDigits: n < 10 ? 1 : 0 });
+
+function updatePlanBtn() { $("planBtn").disabled = !(itemId || $("itemText").value.trim()); }
+$("itemText").oninput = () => { if ($("itemText").value.trim()) selectItem(null); updatePlanBtn(); };
+
+function selectItem(id) {
+  itemId = id;
+  [...$("items").children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+  updatePlanBtn();
+}
+
+async function post(url, body) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.detail || r.statusText);
+  return j;
+}
+
+async function loadBuild() {
+  const build = $("buildInput").value.trim();
+  if (!build) return;
+  $("loadBtn").disabled = true;
+  $("loadStatus").className = "status"; $("loadStatus").textContent = "Reading the build";
+  try {
+    const j = await post("/api/craft/items", { build });
+    buildId = j.build;
+    $("loadStatus").textContent = `${j.summary}: ${j.items.length} rare items`;
+    $("items").innerHTML = "";
+    j.items.forEach((it) => {
+      const b = document.createElement("button");
+      b.className = "item"; b.dataset.id = it.id; b.setAttribute("aria-pressed", "false");
+      b.innerHTML = `<div class="slot">${esc(it.slots.join(", "))}</div><div class="nm">${esc(it.name)}</div><div class="bs">${esc(it.base)}</div>`;
+      b.onclick = () => { $("itemText").value = ""; selectItem(it.id); };
+      $("items").appendChild(b);
+    });
+    const want = new URLSearchParams(location.search).get("item");
+    if (want && j.items.some((it) => it.id === want)) selectItem(want);
+  } catch (e) {
+    $("loadStatus").className = "status error"; $("loadStatus").textContent = e.message;
+  } finally { $("loadBtn").disabled = false; }
+}
+$("loadBtn").onclick = loadBuild;
+
+async function plan() {
+  const text = $("itemText").value.trim();
+  const body = { slack, allowMissing: missing };
+  const bp = $("basePrice").value;
+  if (bp !== "") body.basePrice = Number(bp);
+  if (text) body.itemText = text; else { body.build = buildId; body.itemId = itemId; }
+  $("planBtn").disabled = true;
+  $("planStatus").className = "status"; $("planStatus").textContent = "Starting";
+  try {
+    const { job } = await post("/api/craft/plan", body);
+    for (;;) {
+      await new Promise((r) => setTimeout(r, 800));
+      const j = await (await fetch(`/api/craft/jobs/${job}`)).json();
+      if (j.status === "running") { $("planStatus").textContent = j.progress + "…"; continue; }
+      if (j.status === "error") throw new Error(j.error);
+      $("planStatus").textContent = "";
+      show(j.report);
+      break;
+    }
+  } catch (e) {
+    $("planStatus").className = "status error"; $("planStatus").textContent = e.message;
+  } finally { updatePlanBtn(); }
+}
+$("planBtn").onclick = plan;
+
+function show(r) {
+  divine = r.divine;
+  $("result").classList.remove("hidden");
+  $("target").textContent = `${r.name} (${r.base}${r.itemLevel ? ", item level " + r.itemLevel : ""}${r.influences.length ? ", " + r.influences.join("/") : ""})`;
+  const p = r.plan;
+  const tiles = [];
+  if (p) {
+    tiles.push(["Expected cost to craft", `${fmt(p.expectedCost)} <small>${divine && p.expectedCost >= divine ? num(p.expectedCost) + "c" : ""}</small>`]);
+    tiles.push(["Start from", `<span style="font-size:15px">${esc(p.start)}</span> <small>${fmt(p.basePrice)}</small>`]);
+  }
+  tiles.push(["Buy it instead", `<a href="${esc(r.tradeLink)}" target="_blank" rel="noopener" style="font-size:15px">Search trade</a>`]);
+  $("headline").innerHTML = tiles.map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+
+  const notes = [...r.notes];
+  if (r.error) notes.unshift(r.error);
+  r.unmatched.forEach((l) => notes.push(`Ignored "${l}": no mod or bench craft makes it.`));
+  $("notes").innerHTML = notes.map((n) => `<li>${esc(n)}</li>`).join("");
+
+  $("reqs").innerHTML = `<tr><th>Side</th><th>Line</th><th class="num">Chance per roll</th></tr>` +
+    r.requirements.map((q) => `<tr><td><span class="side">${q.side}</span></td><td>${esc(q.line)}</td>` +
+      `<td class="num">${q.bench ? "bench craft" : (100 * q.weight / q.sideWeight).toFixed(1) + "%"}</td></tr>`).join("");
+
+  const has = (id, rows) => { $(id).parentElement.style.display = rows ? "" : "none"; };
+  if (p) {
+    $("steps").innerHTML = `<tr><th>When the item is</th><th>Do this</th><th class="num">Times, on average</th></tr>` +
+      p.steps.map((s) => `<tr><td>${esc(s.state)}</td><td>${esc(s.action)}</td><td class="num">${num(s.times)}</td></tr>`).join("");
+    $("usage").innerHTML = `<tr><th>Currency</th><th class="num">Count</th><th class="num">Cost</th></tr>` +
+      p.usage.map((u) => `<tr><td>${esc(u.name)}</td><td class="num">${num(u.count)}</td><td class="num">${fmt(u.chaos)}</td></tr>`).join("");
+    $("alts").innerHTML = `<tr><th>First move</th><th class="num">Expected total</th></tr>` +
+      p.alternatives.map((a) => `<tr><td>${esc(a.action)}</td><td class="num">${fmt(a.chaos)}</td></tr>`).join("");
+  }
+  ["steps", "usage", "alts"].forEach((id) => has(id, !!p));
+  $("pricesNote").textContent = `Prices: ${r.pricesSource}, ${r.league}, ${r.pricesAsOf}. Costs are averages: a craft can take much longer with bad luck.`;
+  $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+const qs = new URLSearchParams(location.search);
+if (qs.get("build")) { $("buildInput").value = qs.get("build"); loadBuild(); }
+</script>
+</body>
+</html>
