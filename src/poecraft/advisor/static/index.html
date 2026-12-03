@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Advisor</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1c1a; --muted: #6b6760; --line: #e4e1da;
+    --accent: #a0522d; --accent-soft: #f4e7df; --good: #2f7d4f; --bad: #b3412e; --chip: #efede8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141312; --panel: #1d1c1a; --ink: #ece9e3; --muted: #a29d94; --line: #34312d;
+      --accent: #d98b5f; --accent-soft: #3a2a20; --good: #6cc48f; --bad: #ef8a76; --chip: #2a2825; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 28px 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  textarea { width: 100%; min-height: 72px; resize: vertical; padding: 10px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 13px ui-monospace, monospace; }
+  button, select { font: inherit; border-radius: 8px; border: 1px solid var(--line); background: var(--panel);
+    color: var(--ink); padding: 8px 14px; cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: .55; cursor: default; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; background: transparent; }
+  .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  label.inline { display: flex; gap: 6px; align-items: center; color: var(--muted); }
+  .build { display: flex; gap: 24px; flex-wrap: wrap; align-items: baseline; }
+  .build strong { font-size: 17px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
+  .stat { background: var(--bg); border-radius: 8px; padding: 8px 10px; }
+  .stat .k { color: var(--muted); font-size: 12px; }
+  .stat .v { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .status { color: var(--muted); min-height: 1.4em; }
+  .error { color: var(--bad); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .filters button { padding: 4px 12px; border-radius: 999px; background: var(--chip); border-color: transparent; font-size: 13px; }
+  .filters button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .tier { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 6px; }
+  .sug { display: grid; grid-template-columns: 96px 1fr 150px; gap: 14px; padding: 12px 14px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--panel); margin-bottom: 8px; }
+  .cost { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cost small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+  .title { font-weight: 600; }
+  .kind { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: var(--chip);
+    color: var(--muted); margin-right: 6px; vertical-align: 1px; }
+  .detail { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .warn { color: var(--bad); font-size: 13px; margin-top: 4px; }
+  .gain { text-align: right; font-variant-numeric: tabular-nums; }
+  .gain .big { font-size: 18px; font-weight: 700; }
+  .deltas { font-size: 12px; color: var(--muted); }
+  .up { color: var(--good); } .down { color: var(--bad); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  .notes li { color: var(--muted); }
+  .hidden { display: none; }
+  @media (max-width: 640px) {
+    .sug { grid-template-columns: 1fr; gap: 6px; }
+    .gain { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Build Advisor</h1>
+  <p class="sub">Paste a Path of Building build, pick a goal, and get changes ranked by cost. Every number comes from Path of Building's own calculations.</p>
+
+  <section class="panel">
+    <textarea id="buildInput" placeholder="Paste a PoB export code or a pobb.in / pastebin link"></textarea>
+    <div class="row">
+      <button class="primary" id="loadBtn">Load build</button>
+      <span class="status" id="loadStatus"></span>
+    </div>
+  </section>
+
+  <section id="buildPanel" class="panel hidden" style="margin-top:16px">
+    <div class="build">
+      <strong id="buildName"></strong>
+      <span id="buildSkill" class="sub" style="margin:0"></span>
+    </div>
+    <div class="row">
+      <label class="inline">Loadout <select id="loadout"></select></label>
+    </div>
+    <div class="row">
+      <div class="seg" id="goals" role="group" aria-label="Goal"></div>
+      <label class="inline"><input type="checkbox" id="uniques" checked> Include items to buy</label>
+      <button class="primary" id="adviseBtn">Find improvements</button>
+    </div>
+    <p class="status" id="adviseStatus"></p>
+  </section>
+
+  <section id="results" class="hidden">
+    <h2>Current numbers</h2>
+    <div class="stats" id="baseStats"></div>
+    <ul class="notes" id="notes"></ul>
+
+    <h2>Suggested changes, cheapest first</h2>
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+
+    <h2>Your support gems, by what they add</h2>
+    <div class="panel"><table id="supports"></table></div>
+    <p class="sub" id="pricesNote" style="margin-top:12px"></p>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const STAT_LABELS = { DPS: "Damage (DPS)", TotalEHP: "Effective HP", Life: "Life", EnergyShield: "Energy shield",
+  SecondMinimalMaximumHitTaken: "Max hit taken", ChaosResist: "Chaos res" };
+const KIND_LABELS = { passive_add: "Passive", passive_swap: "Passive swap", passive_refund: "Refund",
+  gem_swap: "Gem", unique: "Item" };
+const FILTERS = [["all", "All"], ["passive", "Passives"], ["gem", "Gems"], ["unique", "Items"]];
+let goal = "dps", report = null, filter = "all", divine = 100;
+
+function fmtNum(v) {
+  if (v == null) return "–";
+  const a = Math.abs(v);
+  if (a >= 1e6) return (v / 1e6).toFixed(a >= 1e8 ? 0 : 1) + "M";
+  if (a >= 1e4) return (v / 1e3).toFixed(0) + "k";
+  return Math.round(v).toLocaleString();
+}
+function fmtPct(x) { return (x >= 0 ? "+" : "") + (x * 100).toFixed(1) + "%"; }
+function fmtCost(c) {
+  if (!c) return { main: "Free", small: "" };
+  if (c >= divine) return { main: (c / divine).toFixed(c >= 10 * divine ? 0 : 1) + " div", small: Math.round(c).toLocaleString() + " chaos" };
+  return { main: (c < 10 ? c.toFixed(1) : Math.round(c)) + " chaos", small: "" };
+}
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.detail || r.statusText);
+  return j;
+}
+
+async function initGoals() {
+  const goals = await api("/api/goals");
+  $("goals").innerHTML = goals.map((g) => `<button data-goal="${g.key}" aria-pressed="${g.key === goal}">${esc(g.label)}</button>`).join("");
+  $("goals").onclick = (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    goal = b.dataset.goal;
+    [...$("goals").children].forEach((x) => x.setAttribute("aria-pressed", x === b));
+  };
+}
+
+$("loadBtn").onclick = async () => {
+  const text = $("buildInput").value.trim();
+  if (!text) return;
+  $("loadBtn").disabled = true;
+  $("loadStatus").className = "status";
+  $("loadStatus").textContent = "Loading build in Path of Building (first run downloads it, about a minute)…";
+  try {
+    const res = await api("/api/load", { build: text });
+    const i = res.info;
+    $("buildName").textContent = `Level ${i.level} ${i.ascendancy || i.className}`;
+    $("buildSkill").textContent = i.mainSkill ? `Main skill: ${i.mainSkill}` : "";
+    const sel = $("loadout");
+    sel.innerHTML = i.loadouts.length
+      ? i.loadouts.map((l) => `<option value="${esc(l.id)}" ${l.id === i.activeLoadout ? "selected" : ""}>${esc(l.title)}</option>`).join("")
+      : `<option value="">${esc(i.itemSetTitle || "Default")}</option>`;
+    sel.disabled = !i.loadouts.length;
+    $("buildPanel").classList.remove("hidden");
+    $("loadStatus").textContent = `Loaded. Prices: ${res.league}${res.pricesAsOf ? ", " + new Date(res.pricesAsOf).toLocaleString() : ""}.`;
+    if (res.pricesNote) $("loadStatus").textContent += " " + res.pricesNote;
+  } catch (err) {
+    $("loadStatus").className = "status error";
+    $("loadStatus").textContent = err.message;
+  } finally { $("loadBtn").disabled = false; }
+};
+
+$("adviseBtn").onclick = async () => {
+  $("adviseBtn").disabled = true;
+  $("adviseStatus").className = "status";
+  $("adviseStatus").textContent = "Starting…";
+  const started = Date.now();
+  try {
+    const { job } = await api("/api/advise", { goal, loadout: $("loadout").value || null, include_uniques: $("uniques").checked });
+    for (;;) {
+      await new Promise((r) => setTimeout(r, 800));
+      const j = await api(`/api/jobs/${job}`);
+      if (j.status === "done") { report = j.report; break; }
+      if (j.status === "error") throw new Error(j.error);
+      $("adviseStatus").textContent = `${j.progress}… ${Math.round((Date.now() - started) / 1000)}s`;
+    }
+    $("adviseStatus").textContent = `Done in ${Math.round((Date.now() - started) / 1000)}s. Switching goal on the same loadout is instant.`;
+    render();
+  } catch (err) {
+    $("adviseStatus").className = "status error";
+    $("adviseStatus").textContent = err.message;
+  } finally { $("adviseBtn").disabled = false; }
+};
+
+function render() {
+  divine = report.divine_chaos || 100;
+  $("results").classList.remove("hidden");
+  $("baseStats").innerHTML = Object.entries(STAT_LABELS).filter(([k]) => k in report.base)
+    .map(([k, l]) => `<div class="stat"><div class="k">${l}</div><div class="v">${k === "ChaosResist" ? Math.round(report.base[k]) + "%" : fmtNum(report.base[k])}</div></div>`).join("");
+  $("notes").innerHTML = report.notes.map((n) => `<li>${esc(n)}</li>`).join("");
+  $("filters").innerHTML = FILTERS.map(([k, l]) => `<button data-f="${k}" aria-pressed="${k === filter}">${l}</button>`).join("");
+  $("filters").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; filter = b.dataset.f; render(); };
+
+  const shown = report.suggestions.filter((s) => filter === "all" || s.kind.startsWith(filter));
+  const tiers = [["Free", (s) => !s.cost_chaos], ["Under 1 divine", (s) => s.cost_chaos > 0 && s.cost_chaos < divine],
+    ["1 to 10 divine", (s) => s.cost_chaos >= divine && s.cost_chaos < 10 * divine], ["Big ticket: 10+ divine", (s) => s.cost_chaos >= 10 * divine]];
+  let html = "";
+  for (const [name, test] of tiers) {
+    const items = shown.filter(test);
+    if (!items.length) continue;
+    html += `<div class="tier">${name}</div>` + items.map(card).join("");
+  }
+  $("list").innerHTML = html || `<p class="sub">No changes found that improve this goal by at least 0.5%.</p>`;
+
+  const goalKey = report.goal;
+  const sup = [...report.supports].sort((a, b) => b.worth - a.worth);
+  $("supports").innerHTML = `<tr><th>Skill</th><th>Support</th><th>Level / quality</th><th>Adds to goal</th></tr>` +
+    sup.map((s) => `<tr><td>${esc(s.group)}</td><td>${esc(s.name)}</td><td>${s.level} / ${s.quality}</td><td class="${s.worth > 0 ? "up" : ""}">${fmtPct(s.worth)}</td></tr>`).join("");
+  $("pricesNote").textContent = report.prices_as_of
+    ? `Prices from poe.ninja (${report.league}), ${new Date(report.prices_as_of).toLocaleString()}. 1 divine = ${Math.round(divine)} chaos. Passive refunds are priced in Orbs of Regret.`
+    : "";
+}
+
+function card(s) {
+  const c = fmtCost(s.cost_chaos);
+  const d = Object.entries(s.changes).filter(([k, v]) => Math.abs(v) >= 0.0005 && STAT_LABELS[k])
+    .map(([k, v]) => `<span class="${v > 0 ? "up" : "down"}">${STAT_LABELS[k]} ${fmtPct(v)}</span>`).join(" · ");
+  const pts = s.points ? ` · ${s.points > 0 ? s.points + " point" + (s.points > 1 ? "s" : "") : Math.abs(s.points) + " point" + (s.points < -1 ? "s" : "") + " freed"}` : "";
+  return `<div class="sug">
+    <div class="cost">${c.main}${c.small ? `<small>${c.small}</small>` : ""}${s.cost_note ? `<small>${esc(s.cost_note)}</small>` : ""}</div>
+    <div><div class="title"><span class="kind">${KIND_LABELS[s.kind] || s.kind}</span>${esc(s.title)}</div>
+      <div class="detail">${esc(s.detail)}${pts}</div>
+      ${s.warnings.length ? `<div class="warn">${s.warnings.map(esc).join("; ")}</div>` : ""}</div>
+    <div class="gain"><div class="big ${s.score >= 0 ? "up" : "down"}">${fmtPct(s.score)}</div><div class="deltas">${d}</div></div>
+  </div>`;
+}
+
+initGoals();
+</script>
+</body>
+</html>

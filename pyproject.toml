@@ -8,16 +8,26 @@ version = "0.1.0"
 description = "Path of Exile companion: find the cheapest way to get an item (buy it or craft it) at current prices."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["numpy>=1.26", "scipy>=1.11"]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "lupa>=2.4",  # bundles LuaJIT; runs Path of Building's calc engine for the build advisor
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 
 [project.scripts]
 poecraft = "poecraft.cli:main"
+poecraft-advisor = "poecraft.advisor.web:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+poecraft = ["pobcalc/lua/*.lua", "advisor/static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

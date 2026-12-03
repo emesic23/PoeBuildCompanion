@@ -1,0 +1,8266 @@
+{
+"divine_chaos": 170.3,
+"fetched_utc": "2026-12-03T05:17:12.692Z",
+"gems": {
+"Absolution": [
+1,
+1,
+0
+],
+"Absolution of Inspiring": [
+4,
+1,
+0
+],
+"Added Chaos Damage Support": [
+2,
+1,
+0
+],
+"Added Cold Damage Support": [
+1,
+1,
+0
+],
+"Added Fire Damage Support": [
+1,
+1,
+0
+],
+"Added Lightning Damage Support": [
+1,
+1,
+0
+],
+"Additional Accuracy Support": [
+1,
+1,
+0
+],
+"Advanced Traps Support": [
+0.8,
+1,
+0
+],
+"Alchemist's Mark": [
+1,
+1,
+0
+],
+"Ambush": [
+1,
+1,
+0
+],
+"Ancestral Call Support": [
+1,
+1,
+0
+],
+"Ancestral Cry": [
+1,
+1,
+0
+],
+"Anger": [
+1,
+1,
+0
+],
+"Animate Guardian": [
+1,
+1,
+0
+],
+"Animate Guardian of Smiting": [
+15,
+1,
+0
+],
+"Animate Weapon": [
+1,
+1,
+20
+],
+"Animate Weapon of Ranged Arms": [
+195,
+1,
+0
+],
+"Animate Weapon of Self Reflection": [
+1,
+1,
+0
+],
+"Annihilation Support": [
+4,
+1,
+0
+],
+"Arc": [
+1,
+1,
+0
+],
+"Arc of Oscillating": [
+17,
+1,
+0
+],
+"Arc of Surging": [
+1,
+1,
+0
+],
+"Arcane Cloak": [
+1,
+1,
+0
+],
+"Arcane Link": [
+1,
+1,
+0
+],
+"Arcane Surge Support": [
+1,
+1,
+0
+],
+"Arcanist Brand": [
+1,
+1,
+0
+],
+"Archmage Support": [
+1,
+1,
+0
+],
+"Arctic Armour": [
+1,
+1,
+0
+],
+"Armageddon Brand": [
+1,
+1,
+0
+],
+"Armageddon Brand of Recall": [
+1,
+1,
+0
+],
+"Armageddon Brand of Volatility": [
+1,
+1,
+0
+],
+"Arrogance Support": [
+1,
+1,
+0
+],
+"Arrow Nova Support": [
+0.9,
+1,
+0
+],
+"Artillery Ballista": [
+1,
+1,
+20
+],
+"Artillery Ballista of Cross Strafe": [
+1,
+1,
+0
+],
+"Artillery Ballista of Focus Fire": [
+1,
+1,
+0
+],
+"Assassin's Mark": [
+3,
+1,
+0
+],
+"Autoexertion": [
+1,
+1,
+0
+],
+"Automation": [
+1,
+1,
+0
+],
+"Awakened Empower Support": [
+14663,
+1,
+0
+],
+"Awakened Enhance Support": [
+4496,
+1,
+0
+],
+"Awakened Enlighten Support": [
+16178,
+1,
+0
+],
+"Ball Lightning": [
+1,
+1,
+0
+],
+"Ball Lightning of Orbiting": [
+10.6,
+1,
+0
+],
+"Ball Lightning of Static": [
+20,
+1,
+0
+],
+"Ballista Totem Support": [
+1,
+1,
+0
+],
+"Bane": [
+1,
+1,
+0
+],
+"Bane of Condemnation": [
+4,
+1,
+0
+],
+"Barrage": [
+1,
+1,
+20
+],
+"Barrage Support": [
+1,
+1,
+0
+],
+"Barrage of Volley Fire": [
+4,
+1,
+0
+],
+"Battlemage's Cry": [
+1,
+1,
+0
+],
+"Bear Trap": [
+1,
+1,
+0
+],
+"Bear Trap of Skewers": [
+1,
+1,
+0
+],
+"Behead Support": [
+1,
+1,
+0
+],
+"Berserk": [
+1,
+1,
+0
+],
+"Blade Blast": [
+1,
+1,
+0
+],
+"Blade Blast of Dagger Detonation": [
+1,
+1,
+0
+],
+"Blade Blast of Unloading": [
+5,
+1,
+0
+],
+"Blade Flurry": [
+1,
+1,
+0
+],
+"Blade Flurry of Incision": [
+1,
+1,
+0
+],
+"Blade Trap": [
+1,
+1,
+0
+],
+"Blade Trap of Greatswords": [
+1,
+1,
+0
+],
+"Blade Trap of Laceration": [
+1,
+1,
+0
+],
+"Blade Vortex": [
+1,
+1,
+0
+],
+"Blade Vortex of the Scythe": [
+2,
+1,
+0
+],
+"Bladefall": [
+1,
+1,
+0
+],
+"Bladefall of Impaling": [
+15,
+1,
+0
+],
+"Bladefall of Trarthus": [
+10,
+1,
+0
+],
+"Bladefall of Volleys": [
+3,
+1,
+0
+],
+"Bladestorm": [
+1,
+1,
+20
+],
+"Bladestorm of Uncertainty": [
+6.1,
+1,
+0
+],
+"Blasphemy Support": [
+1,
+20,
+0
+],
+"Blast Rain": [
+1,
+1,
+0
+],
+"Blast Rain of Trarthus": [
+1,
+1,
+0
+],
+"Blastchain Mine Support": [
+0.8,
+1,
+0
+],
+"Blazing Salvo": [
+0.7,
+1,
+0
+],
+"Blessed Call Support": [
+1,
+1,
+0
+],
+"Blight": [
+1,
+1,
+20
+],
+"Blight of Atrophy": [
+1,
+1,
+0
+],
+"Blight of Contagion": [
+8.6,
+1,
+0
+],
+"Blind Support": [
+0.9,
+1,
+0
+],
+"Blink Arrow": [
+1,
+1,
+0
+],
+"Blink Arrow of Bombarding Clones": [
+10,
+1,
+0
+],
+"Blink Arrow of Prismatic Clones": [
+3,
+1,
+0
+],
+"Block Chance Reduction Support": [
+17,
+1,
+0
+],
+"Blood Rage": [
+1,
+1,
+0
+],
+"Blood and Sand": [
+1,
+1,
+0
+],
+"Bloodlust Support": [
+1,
+1,
+0
+],
+"Bloodsoaked Banner Support": [
+3,
+1,
+0
+],
+"Bloodthirst Support": [
+0.7,
+1,
+0
+],
+"Bodyswap": [
+1,
+1,
+0
+],
+"Bodyswap of Sacrifice": [
+3,
+1,
+0
+],
+"Bone Offering": [
+1,
+1,
+0
+],
+"Bonechill Support": [
+1,
+1,
+0
+],
+"Boneshatter": [
+1,
+1,
+0
+],
+"Boneshatter of Carnage": [
+1,
+1,
+0
+],
+"Boneshatter of Complex Trauma": [
+10,
+1,
+0
+],
+"Bonespire Support": [
+2,
+1,
+0
+],
+"Brand Recall": [
+1,
+1,
+0
+],
+"Brutality Support": [
+2,
+1,
+0
+],
+"Burning Arrow": [
+1,
+1,
+0
+],
+"Burning Arrow of Vigour": [
+11.6,
+1,
+0
+],
+"Burning Damage Support": [
+1,
+1,
+0
+],
+"Cast On Critical Strike Support": [
+1,
+1,
+0
+],
+"Cast on Death Support": [
+2,
+1,
+20
+],
+"Cast on Melee Kill Support": [
+0.7,
+1,
+0
+],
+"Cast on Ward Break Support": [
+65,
+1,
+0
+],
+"Cast when Damage Taken Support": [
+1,
+1,
+0
+],
+"Cast when Stunned Support": [
+1,
+1,
+0
+],
+"Cast while Channelling Support": [
+1,
+1,
+0
+],
+"Caustic Arrow": [
+1,
+1,
+20
+],
+"Caustic Arrow of Poison": [
+1,
+1,
+0
+],
+"Chain Hook": [
+1,
+1,
+20
+],
+"Chain Hook of Trarthus": [
+1,
+1,
+0
+],
+"Chain Support": [
+1,
+1,
+0
+],
+"Chance to Bleed Support": [
+1,
+1,
+0
+],
+"Chance to Flee Support": [
+1,
+20,
+0
+],
+"Chance to Poison Support": [
+1,
+1,
+0
+],
+"Charged Dash": [
+1,
+1,
+0
+],
+"Charged Dash of Projection": [
+1,
+1,
+0
+],
+"Charged Mines Support": [
+1,
+1,
+0
+],
+"Charged Traps Support": [
+1,
+1,
+0
+],
+"Clarity": [
+1,
+1,
+0
+],
+"Cleave": [
+0.8,
+1,
+0
+],
+"Cleave of Rage": [
+1,
+1,
+0
+],
+"Close Combat Support": [
+1,
+1,
+0
+],
+"Cluster Traps Support": [
+0.7,
+1,
+0
+],
+"Cobra Lash": [
+1,
+1,
+0
+],
+"Cold Penetration Support": [
+1,
+1,
+0
+],
+"Cold Snap": [
+1,
+1,
+0
+],
+"Cold Snap of Power": [
+5,
+1,
+0
+],
+"Cold to Fire Support": [
+1,
+1,
+0
+],
+"Combustion Support": [
+1,
+1,
+0
+],
+"Communion Support": [
+2,
+1,
+0
+],
+"Companionship Support": [
+12,
+1,
+0
+],
+"Concentrated Effect Support": [
+1,
+1,
+0
+],
+"Conductivity": [
+1,
+1,
+0
+],
+"Conflagration": [
+1,
+1,
+0
+],
+"Congregation Support": [
+745,
+1,
+0
+],
+"Consecrated Path": [
+1,
+1,
+0
+],
+"Consecrated Path of Endurance": [
+80,
+1,
+0
+],
+"Contagion": [
+1,
+1,
+0
+],
+"Contagion of Subsiding": [
+1,
+1,
+0
+],
+"Contagion of Transference": [
+2,
+1,
+0
+],
+"Controlled Blaze Support": [
+0.9,
+1,
+0
+],
+"Controlled Destruction Support": [
+1,
+1,
+0
+],
+"Conversion Trap": [
+1,
+1,
+20
+],
+"Convocation": [
+1,
+1,
+0
+],
+"Cooldown Recovery Support": [
+99.1,
+1,
+0
+],
+"Corrupting Cry Support": [
+0.7,
+1,
+0
+],
+"Corrupting Fever": [
+1,
+1,
+0
+],
+"Crackling Lance": [
+1,
+1,
+0
+],
+"Crackling Lance of Branching": [
+4,
+1,
+0
+],
+"Crackling Lance of Disintegration": [
+7,
+1,
+0
+],
+"Creeping Frost": [
+1,
+1,
+0
+],
+"Creeping Frost of Floes": [
+5,
+1,
+0
+],
+"Cremation": [
+1,
+1,
+0
+],
+"Cremation of Exhuming": [
+1,
+1,
+0
+],
+"Cremation of the Volcano": [
+10,
+1,
+0
+],
+"Critical Strike Affliction Support": [
+1,
+1,
+0
+],
+"Cruelty Support": [
+3,
+1,
+0
+],
+"Crushing Fist": [
+1,
+1,
+0
+],
+"Crystalfall Support": [
+5,
+1,
+0
+],
+"Cull the Weak Support": [
+5,
+1,
+0
+],
+"Culling Strike Support": [
+1,
+1,
+0
+],
+"Cursed Ground Support": [
+1,
+1,
+0
+],
+"Cyclone": [
+1,
+1,
+0
+],
+"Cyclone of Tumult": [
+200,
+1,
+0
+],
+"Damage on Full Life Support": [
+1,
+1,
+0
+],
+"Dark Bargain": [
+1,
+1,
+0
+],
+"Dark Bargain of Trarthus": [
+1,
+1,
+0
+],
+"Dash": [
+1,
+1,
+0
+],
+"Deadly Ailments Support": [
+1,
+1,
+0
+],
+"Decay Support": [
+1,
+1,
+0
+],
+"Decoy Totem": [
+1,
+1,
+0
+],
+"Defiance Banner": [
+1,
+1,
+0
+],
+"Desecrate": [
+1,
+1,
+0
+],
+"Despair": [
+1,
+1,
+0
+],
+"Destructive Link": [
+1,
+1,
+0
+],
+"Determination": [
+1,
+1,
+0
+],
+"Detonate Dead": [
+1,
+1,
+20
+],
+"Detonate Dead of Chain Reaction": [
+1,
+1,
+0
+],
+"Detonate Dead of Scavenging": [
+25,
+1,
+0
+],
+"Detonate Mines": [
+1,
+1,
+0
+],
+"Devour Support": [
+1,
+1,
+0
+],
+"Devouring Totem": [
+0.7,
+1,
+0
+],
+"Discharge": [
+1,
+1,
+20
+],
+"Discharge of Misery": [
+3,
+1,
+0
+],
+"Discipline": [
+1,
+1,
+0
+],
+"Divine Blast": [
+1,
+1,
+0
+],
+"Divine Blast of Radiance": [
+2,
+1,
+0
+],
+"Divine Ire": [
+1,
+1,
+20
+],
+"Divine Ire of Disintegration": [
+1,
+1,
+0
+],
+"Divine Ire of Holy Lightning": [
+1,
+1,
+0
+],
+"Divine Retribution": [
+1,
+1,
+0
+],
+"Divine Sentinel Support": [
+2,
+1,
+0
+],
+"Dominating Blow": [
+1,
+20,
+0
+],
+"Dominating Blow of Inspiring": [
+10,
+1,
+0
+],
+"Double Strike": [
+1,
+1,
+0
+],
+"Double Strike of Impaling": [
+1,
+1,
+0
+],
+"Double Strike of Momentum": [
+14,
+1,
+0
+],
+"Dread Banner": [
+1,
+1,
+0
+],
+"Dual Strike": [
+1,
+1,
+20
+],
+"Dual Strike of Ambidexterity": [
+185.5,
+1,
+20
+],
+"Earthquake": [
+1,
+1,
+20
+],
+"Earthquake of Amplification": [
+1,
+1,
+0
+],
+"Earthshatter": [
+1,
+1,
+0
+],
+"Earthshatter of Fragility": [
+1,
+1,
+0
+],
+"Earthshatter of Prominence": [
+1,
+1,
+0
+],
+"Eclipse Support": [
+6642,
+1,
+0
+],
+"Efficacy Support": [
+2.3,
+1,
+0
+],
+"Eldritch Blasphemy Support": [
+4,
+1,
+0
+],
+"Elemental Army Support": [
+1,
+1,
+0
+],
+"Elemental Damage with Attacks Support": [
+1,
+1,
+0
+],
+"Elemental Focus Support": [
+1,
+1,
+0
+],
+"Elemental Hit": [
+1,
+1,
+0
+],
+"Elemental Hit of the Spectrum": [
+19,
+1,
+0
+],
+"Elemental Penetration Support": [
+160.2,
+1,
+0
+],
+"Elemental Proliferation Support": [
+1,
+1,
+20
+],
+"Elemental Weakness": [
+1,
+1,
+0
+],
+"Empower Support": [
+5,
+1,
+0
+],
+"Endurance Charge on Melee Stun Support": [
+2,
+1,
+0
+],
+"Enduring Cry": [
+1,
+1,
+0
+],
+"Energy Blade": [
+1,
+1,
+0
+],
+"Energy Leech Support": [
+1,
+1,
+0
+],
+"Enfeeble": [
+1,
+1,
+0
+],
+"Enhance Support": [
+4,
+1,
+0
+],
+"Enlighten Support": [
+17.8,
+1,
+0
+],
+"Ensnaring Arrow": [
+1,
+1,
+20
+],
+"Essence Drain": [
+1,
+1,
+0
+],
+"Essence Drain of Desperation": [
+1,
+1,
+0
+],
+"Essence Drain of Wickedness": [
+6,
+1,
+0
+],
+"Eternal Blessing Support": [
+2,
+1,
+0
+],
+"Ethereal Knives": [
+1,
+1,
+0
+],
+"Ethereal Knives of Lingering Blades": [
+4,
+1,
+0
+],
+"Ethereal Knives of the Massacre": [
+666.9,
+1,
+0
+],
+"Eviscerate": [
+1,
+1,
+0
+],
+"Excommunicate Support": [
+0.7,
+20,
+0
+],
+"Exemplar Support": [
+1,
+1,
+0
+],
+"Expert Retaliation Support": [
+1,
+1,
+0
+],
+"Explosive Arrow": [
+1,
+1,
+0
+],
+"Explosive Concoction": [
+1,
+1,
+0
+],
+"Explosive Concoction of Destruction": [
+1,
+1,
+0
+],
+"Explosive Trap": [
+1,
+1,
+20
+],
+"Explosive Trap of Magnitude": [
+1,
+1,
+0
+],
+"Explosive Trap of Shrapnel": [
+1,
+1,
+0
+],
+"Exsanguinate": [
+1,
+1,
+0
+],
+"Exsanguinate of Transmission": [
+10,
+1,
+0
+],
+"Eye of Winter": [
+1,
+1,
+0
+],
+"Eye of Winter of Finality": [
+1,
+1,
+0
+],
+"Eye of Winter of Transience": [
+1,
+1,
+0
+],
+"Faster Attacks Support": [
+1,
+1,
+0
+],
+"Faster Casting Support": [
+1,
+1,
+0
+],
+"Faster Projectiles Support": [
+1,
+1,
+0
+],
+"Feeding Frenzy Support": [
+1,
+1,
+0
+],
+"Fire Penetration Support": [
+1,
+1,
+0
+],
+"Fire Trap": [
+1,
+1,
+0
+],
+"Fire Trap of Blasting": [
+1,
+1,
+0
+],
+"Fireball": [
+1,
+1,
+0
+],
+"Fireball of Radiation": [
+24,
+1,
+0
+],
+"Firestorm": [
+1,
+1,
+0
+],
+"Firestorm of Meteors": [
+5,
+1,
+0
+],
+"Firestorm of Pelting": [
+80,
+1,
+0
+],
+"Fissure Support": [
+2,
+1,
+0
+],
+"Fist of War Support": [
+1,
+1,
+0
+],
+"Flame Dash": [
+1,
+1,
+0
+],
+"Flame Dash of Return": [
+9,
+1,
+0
+],
+"Flame Link": [
+1,
+1,
+0
+],
+"Flame Surge": [
+1,
+1,
+0
+],
+"Flame Surge of Combusting": [
+14,
+1,
+0
+],
+"Flame Wall": [
+1,
+1,
+0
+],
+"Flameblast": [
+1,
+1,
+20
+],
+"Flameblast of Celerity": [
+2,
+1,
+0
+],
+"Flameblast of Contraction": [
+2,
+1,
+0
+],
+"Flamethrower Trap": [
+1,
+1,
+0
+],
+"Flamethrower Trap of Stability": [
+1,
+1,
+0
+],
+"Flamewood Support": [
+1,
+1,
+0
+],
+"Flammability": [
+1,
+1,
+0
+],
+"Flesh Offering": [
+1,
+1,
+0
+],
+"Flesh and Stone": [
+2,
+1,
+0
+],
+"Flicker Strike": [
+1,
+1,
+0
+],
+"Flicker Strike of Power": [
+3,
+1,
+0
+],
+"Focused Ballista Support": [
+1,
+1,
+0
+],
+"Focused Channelling Support": [
+1,
+1,
+0
+],
+"Forbidden Rite": [
+1,
+1,
+0
+],
+"Forbidden Rite of Soul Sacrifice": [
+15,
+1,
+0
+],
+"Fork Support": [
+1,
+1,
+0
+],
+"Fortify Support": [
+1,
+1,
+0
+],
+"Foulgrasp Support": [
+2,
+1,
+0
+],
+"Freezing Pulse": [
+0.8,
+1,
+0
+],
+"Frenzy": [
+1,
+1,
+0
+],
+"Frenzy of Onslaught": [
+5,
+1,
+0
+],
+"Fresh Meat Support": [
+1,
+1,
+0
+],
+"Frigid Bond Support": [
+1,
+1,
+0
+],
+"Frost Blades": [
+1,
+1,
+20
+],
+"Frost Blades of Katabasis": [
+1,
+1,
+0
+],
+"Frost Bomb": [
+1,
+1,
+0
+],
+"Frost Bomb of Forthcoming": [
+1,
+1,
+0
+],
+"Frost Bomb of Instability": [
+1,
+1,
+0
+],
+"Frost Shield": [
+1,
+1,
+0
+],
+"Frost Wall": [
+1,
+1,
+20
+],
+"Frostbite": [
+1,
+1,
+0
+],
+"Frostblink": [
+1,
+1,
+0
+],
+"Frostblink of Wintry Blast": [
+500,
+1,
+0
+],
+"Frostbolt": [
+1,
+1,
+0
+],
+"Frostmage Support": [
+23,
+1,
+0
+],
+"Frozen Legion": [
+1,
+1,
+0
+],
+"Frozen Legion of Rallying": [
+1,
+1,
+0
+],
+"Galvanic Arrow": [
+1,
+1,
+0
+],
+"Galvanic Arrow of Energy": [
+1,
+1,
+0
+],
+"Galvanic Arrow of Surging": [
+1,
+1,
+0
+],
+"Galvanic Field": [
+1,
+1,
+0
+],
+"Galvanic Field of Intensity": [
+1,
+1,
+0
+],
+"General's Cry": [
+1,
+1,
+0
+],
+"Generosity Support": [
+1,
+1,
+0
+],
+"Glacial Cascade": [
+1,
+1,
+0
+],
+"Glacial Cascade of the Fissure": [
+4,
+1,
+0
+],
+"Glacial Hammer": [
+1,
+1,
+0
+],
+"Glacial Hammer of Shattering": [
+2,
+1,
+0
+],
+"Glacial Shield Swipe": [
+1,
+1,
+0
+],
+"Gluttony Support": [
+2,
+1,
+0
+],
+"Grace": [
+1,
+1,
+0
+],
+"Greater Ancestral Call Support": [
+4683,
+1,
+0
+],
+"Greater Chain Support": [
+10,
+1,
+0
+],
+"Greater Devour Support": [
+3,
+1,
+0
+],
+"Greater Fork Support": [
+5,
+1,
+0
+],
+"Greater Kinetic Instability Support": [
+2,
+1,
+0
+],
+"Greater Multiple Projectiles Support": [
+1,
+1,
+0
+],
+"Greater Multistrike Support": [
+266,
+1,
+0
+],
+"Greater Spell Cascade Support": [
+16,
+1,
+0
+],
+"Greater Spell Echo Support": [
+16178,
+1,
+0
+],
+"Greater Unleash Support": [
+8,
+1,
+0
+],
+"Greater Volley Support": [
+2,
+1,
+0
+],
+"Ground Slam": [
+1,
+1,
+0
+],
+"Ground Slam of Earthshaking": [
+57.1,
+1,
+0
+],
+"Guardian's Blessing Support": [
+1,
+1,
+0
+],
+"Hallow Support": [
+0.2,
+1,
+0
+],
+"Haste": [
+1,
+1,
+0
+],
+"Hatred": [
+1,
+1,
+0
+],
+"Heavy Strike": [
+1,
+1,
+20
+],
+"Heavy Strike of Trarthus": [
+8,
+1,
+0
+],
+"Herald of Agony": [
+1,
+1,
+0
+],
+"Herald of Ash": [
+1,
+1,
+0
+],
+"Herald of Ice": [
+1,
+1,
+0
+],
+"Herald of Purity": [
+1,
+1,
+0
+],
+"Herald of Thunder": [
+1,
+1,
+0
+],
+"Hex Bloom Support": [
+1,
+1,
+0
+],
+"Hexblast": [
+1,
+1,
+20
+],
+"Hexblast of Contradiction": [
+5,
+1,
+0
+],
+"Hexblast of Havoc": [
+1.5,
+1,
+0
+],
+"Hexpass Support": [
+4,
+1,
+0
+],
+"Hextoad Support": [
+3,
+1,
+0
+],
+"Hextouch Support": [
+1,
+1,
+0
+],
+"High-Impact Mine Support": [
+1,
+1,
+0
+],
+"Hiveborn Support": [
+2,
+1,
+0
+],
+"Holy Flame Totem": [
+1,
+1,
+0
+],
+"Holy Flame Totem of Ire": [
+1,
+1,
+0
+],
+"Holy Hammers": [
+1,
+1,
+0
+],
+"Holy Hammers of Spirals": [
+3,
+1,
+0
+],
+"Holy Strike": [
+1,
+1,
+0
+],
+"Holy Sweep": [
+1,
+1,
+0
+],
+"Holy Sweep of Hammerfalls": [
+2.4,
+1,
+0
+],
+"Hydrosphere": [
+1,
+1,
+0
+],
+"Hypothermia Support": [
+1,
+1,
+0
+],
+"Ice Bite Support": [
+1,
+1,
+0
+],
+"Ice Crash": [
+1,
+1,
+20
+],
+"Ice Crash of Cadence": [
+3.1,
+1,
+0
+],
+"Ice Nova": [
+1,
+1,
+0
+],
+"Ice Nova of Deep Freeze": [
+3,
+1,
+0
+],
+"Ice Nova of Frostbolts": [
+7,
+1,
+0
+],
+"Ice Shot": [
+1,
+1,
+20
+],
+"Ice Shot of Penetration": [
+14,
+1,
+0
+],
+"Ice Spear": [
+1,
+1,
+0
+],
+"Ice Spear of Splitting": [
+2,
+1,
+0
+],
+"Ice Trap": [
+1,
+1,
+20
+],
+"Ice Trap of Hollowness": [
+1,
+1,
+0
+],
+"Icicle Mine": [
+1,
+1,
+0
+],
+"Icicle Mine of Fanning": [
+9,
+1,
+0
+],
+"Icicle Mine of Sabotage": [
+1,
+1,
+0
+],
+"Ignite Proliferation Support": [
+1,
+1,
+0
+],
+"Immolate Support": [
+1,
+1,
+0
+],
+"Immortal Call": [
+1,
+1,
+0
+],
+"Impale Support": [
+1,
+1,
+0
+],
+"Impending Doom Support": [
+1,
+1,
+0
+],
+"Incinerate": [
+1,
+1,
+20
+],
+"Incinerate of Expanse": [
+1,
+1,
+0
+],
+"Incinerate of Venting": [
+10,
+1,
+0
+],
+"Increased Area of Effect Support": [
+1,
+1,
+0
+],
+"Increased Critical Damage Support": [
+1,
+1,
+0
+],
+"Increased Critical Strikes Support": [
+1,
+1,
+0
+],
+"Infernal Blow": [
+1,
+1,
+0
+],
+"Infernal Blow of Immolation": [
+1,
+1,
+0
+],
+"Infernal Cry": [
+1,
+1,
+0
+],
+"Infernal Legion Support": [
+1,
+20,
+0
+],
+"Infused Channelling Support": [
+1,
+1,
+0
+],
+"Innervate Support": [
+1,
+1,
+0
+],
+"Inspiration Support": [
+1,
+1,
+0
+],
+"Intensify Support": [
+2,
+1,
+0
+],
+"Intimidating Cry": [
+1,
+1,
+0
+],
+"Intuitive Link": [
+1,
+1,
+0
+],
+"Invention Support": [
+2,
+1,
+0
+],
+"Invert the Rules Support": [
+20,
+1,
+0
+],
+"Iron Grip Support": [
+1,
+1,
+0
+],
+"Iron Will Support": [
+0.8,
+1,
+0
+],
+"Item Rarity Support": [
+2,
+1,
+0
+],
+"Kinetic Blast": [
+1,
+1,
+0
+],
+"Kinetic Blast of Clustering": [
+80,
+1,
+0
+],
+"Kinetic Bolt": [
+1,
+1,
+0
+],
+"Kinetic Bolt of Fragmentation": [
+3.4,
+1,
+0
+],
+"Kinetic Fusillade": [
+1,
+1,
+0
+],
+"Kinetic Fusillade of Detonation": [
+1,
+1,
+0
+],
+"Kinetic Instability Support": [
+1,
+1,
+0
+],
+"Kinetic Rain": [
+1,
+1,
+0
+],
+"Kinetic Rain of Impact": [
+3,
+1,
+0
+],
+"Knockback Support": [
+0.8,
+1,
+0
+],
+"Lacerate": [
+1,
+1,
+0
+],
+"Lacerate of Butchering": [
+15,
+1,
+0
+],
+"Lacerate of Haemorrhage": [
+5,
+1,
+0
+],
+"Lancing Steel": [
+1,
+1,
+20
+],
+"Lancing Steel of Spraying": [
+17.6,
+1,
+0
+],
+"Leap Slam": [
+1,
+1,
+0
+],
+"Leap Slam of Groundbreaking": [
+15,
+1,
+0
+],
+"Less Duration Support": [
+1.2,
+1,
+0
+],
+"Lethal Dose Support": [
+2,
+1,
+0
+],
+"Life Gain on Hit Support": [
+1,
+1,
+0
+],
+"Life Leech Support": [
+1,
+1,
+0
+],
+"Lifetap Support": [
+1,
+1,
+0
+],
+"Lightning Arrow": [
+1,
+1,
+0
+],
+"Lightning Arrow of Electrocution": [
+1,
+1,
+0
+],
+"Lightning Conduit": [
+1,
+1,
+0
+],
+"Lightning Conduit of the Heavens": [
+4,
+1,
+0
+],
+"Lightning Penetration Support": [
+2,
+1,
+0
+],
+"Lightning Spire Trap": [
+1,
+1,
+20
+],
+"Lightning Spire Trap of Overloading": [
+1,
+1,
+0
+],
+"Lightning Spire Trap of Zapping": [
+1,
+1,
+0
+],
+"Lightning Strike": [
+1,
+1,
+0
+],
+"Lightning Strike of Arcing": [
+20,
+1,
+0
+],
+"Lightning Tendrils": [
+1,
+1,
+0
+],
+"Lightning Tendrils of Eccentricity": [
+322.5,
+1,
+0
+],
+"Lightning Tendrils of Escalation": [
+98.9,
+1,
+0
+],
+"Lightning Trap": [
+1,
+1,
+20
+],
+"Lightning Trap of Sparking": [
+4,
+1,
+0
+],
+"Lightning Warp": [
+1,
+1,
+0
+],
+"Living Lightning Support": [
+1,
+1,
+0
+],
+"Locus Mine Support": [
+0.5,
+1,
+0
+],
+"Machinations Support": [
+3,
+1,
+0
+],
+"Maim Support": [
+1,
+1,
+0
+],
+"Malevolence": [
+1,
+1,
+0
+],
+"Mana Leech Support": [
+1,
+1,
+0
+],
+"Mana-Infused Staff": [
+1,
+1,
+0
+],
+"Manabond": [
+1,
+1,
+0
+],
+"Manaforged Arrows Support": [
+1,
+1,
+0
+],
+"Mark On Hit Support": [
+1,
+1,
+0
+],
+"Meat Shield Support": [
+3.7,
+1,
+0
+],
+"Melee Physical Damage Support": [
+1,
+1,
+0
+],
+"Melee Splash Support": [
+1,
+1,
+0
+],
+"Minefield Support": [
+1,
+1,
+0
+],
+"Minion Damage Support": [
+1,
+1,
+0
+],
+"Minion Life Support": [
+1,
+1,
+0
+],
+"Minion Speed Support": [
+1,
+1,
+0
+],
+"Mirage Archer Support": [
+1,
+20,
+0
+],
+"Mirror Arrow": [
+1,
+1,
+20
+],
+"Mirror Arrow of Bombarding Clones": [
+9,
+1,
+0
+],
+"Mirror Arrow of Prismatic Clones": [
+5,
+1,
+0
+],
+"Molten Shell": [
+1,
+1,
+0
+],
+"Molten Strike": [
+0.9,
+1,
+0
+],
+"Molten Strike of the Zenith": [
+10,
+1,
+0
+],
+"Momentum Support": [
+1,
+1,
+0
+],
+"More Duration Support": [
+1.7,
+1,
+0
+],
+"Multiple Projectiles Support": [
+1,
+1,
+0
+],
+"Multiple Totems Support": [
+1,
+1,
+0
+],
+"Multiple Traps Support": [
+0.5,
+1,
+0
+],
+"Multistrike Support": [
+1,
+1,
+0
+],
+"Nightblade Support": [
+1,
+1,
+0
+],
+"Orb of Storms": [
+1,
+20,
+0
+],
+"Orb of Storms of Squalls": [
+2,
+1,
+0
+],
+"Overcharge Support": [
+1,
+1,
+0
+],
+"Overexertion Support": [
+1,
+1,
+0
+],
+"Overheat Support": [
+2,
+1,
+0
+],
+"Overloaded Intensity Support": [
+13,
+1,
+0
+],
+"Pacifism Support": [
+2.5,
+1,
+0
+],
+"Pact of Beidat": [
+7,
+1,
+0
+],
+"Pact of Ghorr": [
+3,
+1,
+0
+],
+"Pact of K'Tash": [
+2,
+1,
+0
+],
+"Pact of Lycia": [
+24,
+1,
+0
+],
+"Penance Brand": [
+1,
+1,
+0
+],
+"Penance Brand of Conduction": [
+1,
+1,
+0
+],
+"Penance Brand of Dissipation": [
+4,
+1,
+0
+],
+"Perforate": [
+1,
+1,
+20
+],
+"Perforate of Bloodshed": [
+2,
+1,
+0
+],
+"Perforate of Duality": [
+2,
+1,
+0
+],
+"Pestilent Strike": [
+1,
+1,
+20
+],
+"Petrified Blood": [
+1,
+1,
+0
+],
+"Phase Run": [
+1,
+1,
+0
+],
+"Physical to Lightning Support": [
+1,
+1,
+0
+],
+"Pierce Support": [
+1,
+1,
+0
+],
+"Pinpoint Support": [
+2,
+1,
+0
+],
+"Plague Bearer": [
+1,
+1,
+0
+],
+"Poacher's Mark": [
+1,
+1,
+0
+],
+"Point Blank Support": [
+0.8,
+1,
+0
+],
+"Poisonous Concoction": [
+1,
+1,
+0
+],
+"Poisonous Concoction of Bouncing": [
+24.8,
+1,
+0
+],
+"Portal": [
+5,
+1,
+0
+],
+"Power Charge On Critical Support": [
+1,
+1,
+0
+],
+"Power Siphon": [
+1,
+1,
+0
+],
+"Power Siphon of the Archmage": [
+1,
+1,
+0
+],
+"Precision": [
+1,
+1,
+0
+],
+"Predator Support": [
+1,
+1,
+0
+],
+"Pride": [
+1,
+1,
+0
+],
+"Prismatic Burst Support": [
+1,
+1,
+0
+],
+"Protective Link": [
+1,
+1,
+0
+],
+"Pulverise Support": [
+4,
+1,
+0
+],
+"Puncture": [
+1,
+1,
+0
+],
+"Puncture of Shanking": [
+1,
+1,
+0
+],
+"Punishment": [
+1,
+1,
+0
+],
+"Purifying Flame": [
+1,
+1,
+20
+],
+"Purifying Flame of Revelations": [
+15,
+1,
+0
+],
+"Purity of Elements": [
+1,
+1,
+0
+],
+"Purity of Fire": [
+1,
+1,
+0
+],
+"Purity of Ice": [
+1,
+1,
+0
+],
+"Purity of Lightning": [
+1,
+1,
+0
+],
+"Pyre Support": [
+3,
+1,
+0
+],
+"Pyroclast Mine": [
+1,
+1,
+20
+],
+"Pyroclast Mine of Sabotage": [
+4,
+1,
+0
+],
+"Rage Support": [
+1,
+1,
+0
+],
+"Rage Vortex": [
+1,
+1,
+0
+],
+"Rage Vortex of Berserking": [
+40,
+1,
+0
+],
+"Rain of Arrows": [
+1,
+1,
+20
+],
+"Rain of Arrows of Artillery": [
+1,
+1,
+0
+],
+"Rain of Arrows of Saturation": [
+9.7,
+1,
+0
+],
+"Raise Spectre": [
+2.6,
+1,
+0
+],
+"Raise Spectre of Transience": [
+1,
+1,
+0
+],
+"Raise Zombie": [
+1,
+1,
+0
+],
+"Raise Zombie of Falling": [
+15,
+1,
+0
+],
+"Raise Zombie of Slamming": [
+4.9,
+1,
+0
+],
+"Rallying Cry": [
+1,
+1,
+0
+],
+"Reap": [
+1,
+1,
+0
+],
+"Reap of Butchery": [
+220,
+1,
+0
+],
+"Reave": [
+1,
+1,
+0
+],
+"Reave of Refraction": [
+21,
+1,
+0
+],
+"Rejuvenation Totem": [
+1,
+1,
+20
+],
+"Returning Projectiles Support": [
+1,
+1,
+0
+],
+"Righteous Fire": [
+1,
+1,
+0
+],
+"Righteous Fire of Arcane Devotion": [
+340.6,
+1,
+0
+],
+"Rolling Magma": [
+1,
+1,
+0
+],
+"Rupture Support": [
+1,
+1,
+0
+],
+"Ruthless Support": [
+1,
+1,
+0
+],
+"Sacred Wisps Support": [
+1,
+1,
+0
+],
+"Sacrifice Support": [
+2,
+1,
+0
+],
+"Sadism Support": [
+1,
+1,
+0
+],
+"Scorching Ray": [
+1,
+1,
+0
+],
+"Scorching Ray of Immolation": [
+60,
+1,
+0
+],
+"Scornful Herald Support": [
+4,
+1,
+0
+],
+"Scourge Arrow": [
+1,
+1,
+20
+],
+"Scourge Arrow of Menace": [
+5,
+1,
+0
+],
+"Searing Bond": [
+1,
+1,
+20
+],
+"Searing Bond of Detonation": [
+2,
+1,
+0
+],
+"Second Wind Support": [
+1,
+1,
+0
+],
+"Seismic Cry": [
+1,
+1,
+0
+],
+"Seismic Trap": [
+0.8,
+1,
+0
+],
+"Seismic Trap of Swells": [
+1,
+1,
+0
+],
+"Shattering Steel": [
+1,
+1,
+20
+],
+"Shattering Steel of Ammunition": [
+1,
+1,
+0
+],
+"Shield Charge": [
+1,
+1,
+0
+],
+"Shield Crush": [
+1,
+1,
+0
+],
+"Shield Crush of the Chieftain": [
+3,
+1,
+0
+],
+"Shield of Light": [
+1,
+1,
+0
+],
+"Shock Nova": [
+1,
+1,
+0
+],
+"Shock Nova of Procession": [
+5,
+1,
+0
+],
+"Shockwave Support": [
+1,
+20,
+0
+],
+"Shockwave Totem": [
+1,
+1,
+20
+],
+"Shockwave Totem of Authority": [
+1,
+1,
+0
+],
+"Shrapnel Ballista": [
+1,
+1,
+0
+],
+"Shrapnel Ballista of Steel": [
+1,
+1,
+0
+],
+"Siege Ballista": [
+1,
+20,
+0
+],
+"Siege Ballista of Splintering": [
+1,
+1,
+0
+],
+"Siege Ballista of Trarthus": [
+1,
+1,
+0
+],
+"Sigil of Power": [
+1,
+1,
+0
+],
+"Siphoning Trap": [
+1,
+1,
+20
+],
+"Siphoning Trap of Pain": [
+1,
+1,
+0
+],
+"Slower Projectiles Support": [
+1,
+1,
+0
+],
+"Smite": [
+1,
+1,
+0
+],
+"Smite of Divine Judgement": [
+180,
+1,
+0
+],
+"Smoke Mine": [
+1,
+1,
+0
+],
+"Snipe": [
+1,
+1,
+0
+],
+"Sniper's Mark": [
+1,
+1,
+0
+],
+"Somatic Shell": [
+1,
+1,
+0
+],
+"Soul Link": [
+1,
+1,
+0
+],
+"Soulrend": [
+1,
+1,
+0
+],
+"Soulrend of Reaping": [
+4.6,
+1,
+0
+],
+"Soulrend of the Spiral": [
+7.2,
+1,
+0
+],
+"Spark": [
+1,
+1,
+0
+],
+"Spark of Unpredictability": [
+1,
+1,
+0
+],
+"Spark of the Nova": [
+40,
+1,
+0
+],
+"Spectral Helix": [
+1,
+1,
+0
+],
+"Spectral Helix of Trarthus": [
+1,
+1,
+0
+],
+"Spectral Shield Throw": [
+1,
+1,
+0
+],
+"Spectral Shield Throw of Shattering": [
+1,
+1,
+0
+],
+"Spectral Shield Throw of Trarthus": [
+2,
+1,
+0
+],
+"Spectral Throw": [
+1,
+1,
+0
+],
+"Spectral Throw of Materialising": [
+1,
+1,
+0
+],
+"Spectral Throw of Trarthus": [
+1,
+1,
+0
+],
+"Spell Cascade Support": [
+1,
+1,
+0
+],
+"Spell Echo Support": [
+1,
+1,
+0
+],
+"Spell Totem Support": [
+1,
+1,
+0
+],
+"Spellblade Support": [
+4,
+1,
+0
+],
+"Spellslinger": [
+1,
+1,
+0
+],
+"Spirit Offering": [
+1,
+1,
+0
+],
+"Split Arrow": [
+1,
+1,
+0
+],
+"Split Arrow of Splitting": [
+1,
+1,
+0
+],
+"Splitting Steel": [
+1,
+1,
+0
+],
+"Splitting Steel of Ammunition": [
+1,
+1,
+0
+],
+"Static Strike": [
+1,
+1,
+0
+],
+"Static Strike of Gathering Lightning": [
+196.5,
+1,
+0
+],
+"Steelskin": [
+1,
+1,
+0
+],
+"Storm Brand": [
+1,
+1,
+0
+],
+"Storm Brand of Indecision": [
+2,
+1,
+0
+],
+"Storm Burst": [
+1,
+1,
+0
+],
+"Storm Burst of Repulsion": [
+340.6,
+1,
+0
+],
+"Storm Call": [
+1,
+1,
+0
+],
+"Storm Call of Trarthus": [
+1,
+1,
+0
+],
+"Storm Rain": [
+1,
+1,
+0
+],
+"Storm Rain of the Conduit": [
+3,
+1,
+0
+],
+"Storm Rain of the Fence": [
+1,
+1,
+0
+],
+"Stormbind": [
+1,
+1,
+0
+],
+"Stormbind of Teleportation": [
+1,
+1,
+0
+],
+"Stormblast Mine": [
+1,
+1,
+0
+],
+"Stun Support": [
+1,
+20,
+0
+],
+"Summon Carrion Golem": [
+1,
+1,
+0
+],
+"Summon Carrion Golem of Hordes": [
+15,
+1,
+0
+],
+"Summon Carrion Golem of Scavenging": [
+9,
+1,
+0
+],
+"Summon Chaos Golem": [
+1,
+1,
+0
+],
+"Summon Chaos Golem of Hordes": [
+1,
+1,
+0
+],
+"Summon Chaos Golem of the Maelstr\u00f6m": [
+3,
+1,
+0
+],
+"Summon Flame Golem": [
+1,
+1,
+0
+],
+"Summon Flame Golem of Hordes": [
+76.5,
+1,
+0
+],
+"Summon Flame Golem of the Meteor": [
+1,
+1,
+0
+],
+"Summon Holy Relic": [
+1,
+1,
+0
+],
+"Summon Holy Relic of Conviction": [
+25,
+1,
+0
+],
+"Summon Ice Golem": [
+1,
+1,
+0
+],
+"Summon Ice Golem of Hordes": [
+1,
+1,
+0
+],
+"Summon Ice Golem of Shattering": [
+1,
+1,
+0
+],
+"Summon Lightning Golem": [
+1,
+1,
+0
+],
+"Summon Lightning Golem of Hordes": [
+2,
+1,
+0
+],
+"Summon Phantasm Support": [
+1,
+1,
+0
+],
+"Summon Raging Spirit": [
+1,
+1,
+20
+],
+"Summon Raging Spirit of Enormity": [
+4,
+1,
+0
+],
+"Summon Reaper": [
+1,
+1,
+0
+],
+"Summon Reaper of Eviscerating": [
+1,
+1,
+0
+],
+"Summon Reaper of Revenants": [
+4.5,
+1,
+0
+],
+"Summon Skeletons": [
+1,
+1,
+0
+],
+"Summon Skeletons of Archers": [
+4,
+1,
+0
+],
+"Summon Skeletons of Mages": [
+56.8,
+1,
+0
+],
+"Summon Skitterbots": [
+1,
+1,
+0
+],
+"Summon Stone Golem": [
+1,
+1,
+0
+],
+"Summon Stone Golem of Hordes": [
+4,
+1,
+0
+],
+"Summon Stone Golem of Safeguarding": [
+340.6,
+1,
+0
+],
+"Sunder": [
+1,
+1,
+0
+],
+"Sunder of Earthbreaking": [
+2.9,
+1,
+0
+],
+"Sunder of Trarthus": [
+1,
+1,
+0
+],
+"Swift Affliction Support": [
+4,
+1,
+0
+],
+"Swift Assembly Support": [
+1,
+20,
+0
+],
+"Swiftbrand Support": [
+1,
+1,
+0
+],
+"Swordstorm": [
+1,
+1,
+0
+],
+"Tectonic Slam": [
+1,
+1,
+0
+],
+"Tectonic Slam of Cataclysm": [
+4.4,
+1,
+0
+],
+"Tempest Shield": [
+1,
+1,
+0
+],
+"Temporal Chains": [
+1,
+1,
+0
+],
+"Temporal Rift": [
+1,
+1,
+0
+],
+"Thunderstorm": [
+1,
+1,
+0
+],
+"Tornado": [
+1,
+1,
+0
+],
+"Tornado Shot": [
+1,
+1,
+0
+],
+"Tornado Shot of Cloudburst": [
+1,
+1,
+0
+],
+"Tornado of Elemental Turbulence": [
+20,
+1,
+0
+],
+"Toxic Rain": [
+1,
+1,
+0
+],
+"Toxic Rain of Sporeburst": [
+1,
+1,
+0
+],
+"Toxic Rain of Withering": [
+8,
+1,
+0
+],
+"Transfusion Support": [
+3,
+1,
+0
+],
+"Trap Support": [
+1,
+1,
+0
+],
+"Trap and Mine Damage Support": [
+1,
+1,
+0
+],
+"Trauma Support": [
+1,
+1,
+0
+],
+"Trinity Support": [
+3,
+1,
+0
+],
+"Unbound Ailments Support": [
+2,
+1,
+0
+],
+"Unearth": [
+1,
+1,
+20
+],
+"Unholy Trinity Support": [
+2,
+1,
+0
+],
+"Unleash Support": [
+1,
+1,
+0
+],
+"Urgent Orders Support": [
+1,
+1,
+0
+],
+"Vaal Sacrifice Support": [
+2,
+1,
+0
+],
+"Vaal Temptation Support": [
+5,
+1,
+0
+],
+"Vampiric Link": [
+1,
+1,
+0
+],
+"Vengeful Cry": [
+1,
+1,
+0
+],
+"Venom Gyre": [
+1,
+1,
+20
+],
+"Vicious Projectiles Support": [
+1,
+1,
+0
+],
+"Vigilant Strike": [
+1,
+1,
+20
+],
+"Vile Toxins Support": [
+1,
+1,
+0
+],
+"Viper Strike": [
+1,
+1,
+0
+],
+"Viper Strike of the Mamba": [
+23,
+1,
+0
+],
+"Vitality": [
+1,
+1,
+0
+],
+"Void Manipulation Support": [
+1,
+1,
+0
+],
+"Void Shockwave Support": [
+7,
+1,
+0
+],
+"Void Sphere": [
+1,
+1,
+20
+],
+"Void Sphere of Rending": [
+5,
+1,
+0
+],
+"Voidstorm Support": [
+3,
+1,
+0
+],
+"Volatile Dead": [
+1,
+1,
+0
+],
+"Volatile Dead of Confinement": [
+1,
+1,
+0
+],
+"Volatile Dead of Seething": [
+30,
+1,
+0
+],
+"Volatility Support": [
+4.4,
+1,
+0
+],
+"Volcanic Fissure": [
+1,
+1,
+0
+],
+"Volcanic Fissure of Snaking": [
+150,
+1,
+20
+],
+"Volley Support": [
+1,
+1,
+0
+],
+"Voltaxic Burst": [
+1,
+1,
+0
+],
+"Vortex": [
+1,
+1,
+0
+],
+"Vortex of Projection": [
+3,
+1,
+0
+],
+"Vulnerability": [
+1,
+1,
+0
+],
+"Wall of Force": [
+1,
+1,
+0
+],
+"War Banner": [
+1,
+1,
+0
+],
+"Warlord's Mark": [
+1,
+1,
+0
+],
+"Wave of Conviction": [
+1,
+1,
+0
+],
+"Wave of Conviction of Trarthus": [
+5,
+1,
+0
+],
+"Whirling Blades": [
+3,
+1,
+0
+],
+"Wild Strike": [
+1,
+1,
+20
+],
+"Wild Strike of Extremes": [
+3,
+1,
+0
+],
+"Windburst Support": [
+1,
+1,
+0
+],
+"Winter Orb": [
+1,
+1,
+0
+],
+"Wintertide Brand": [
+1,
+1,
+0
+],
+"Wither": [
+1,
+1,
+0
+],
+"Withering Step": [
+1,
+1,
+0
+],
+"Withering Touch Support": [
+1,
+1,
+0
+],
+"Wrath": [
+1,
+1,
+0
+],
+"Zealotry": [
+1,
+1,
+0
+]
+},
+"league": "Covens",
+"regret_chaos": 2,
+"source": "poe.ninja stash item overview (uniques without links or Foulborn mods, cheapest variant with 2+ listings; gems uncorrupted cheapest with 3+ listings); divine_chaos from the currency exchange overview (same snapshot as prices_covens_2026-12-03.json)",
+"uniques": {
+"Abberath's Hooves": [
+11,
+402
+],
+"Abberath's Horn": [
+1,
+1332
+],
+"Abhorrent Interrogation": [
+8.5,
+190
+],
+"Abyssus": [
+4,
+2413
+],
+"Actum": [
+8,
+64
+],
+"Admiral's Arrogance": [
+170.3,
+537
+],
+"Advancing Fortress": [
+1,
+749
+],
+"Aegis Aurora": [
+60,
+1334
+],
+"Agnerod East": [
+3,
+517
+],
+"Agnerod North": [
+3,
+501
+],
+"Agnerod South": [
+3,
+489
+],
+"Agnerod West": [
+3,
+811
+],
+"Ahkeli's Meadow": [
+170.3,
+35
+],
+"Ahkeli's Mountain": [
+80,
+79
+],
+"Ahkeli's Valley": [
+48,
+114
+],
+"Ahn's Contempt": [
+1,
+1239
+],
+"Ahn's Heritage": [
+1,
+836
+],
+"Ahn's Might": [
+1,
+1068
+],
+"Ahuana's Bite": [
+1,
+1114
+],
+"Akoya's Gaze": [
+2,
+111
+],
+"Al Dhih": [
+1,
+1025
+],
+"Alberon's Warpath": [
+1,
+1495
+],
+"Algor Mortis": [
+1.1,
+1149
+],
+"Allelopathy": [
+2,
+432
+],
+"Allure": [
+1,
+2111
+],
+"Alpha's Howl": [
+16.6,
+322
+],
+"Amanamu's Gaze": [
+73,
+1267
+],
+"Ambition": [
+340.6,
+135
+],
+"Ambu's Charge": [
+1,
+537
+],
+"Anathema": [
+34,
+1897
+],
+"Ancestral Vision": [
+10,
+1944
+],
+"Ancient Skull": [
+3,
+2499
+],
+"Andvarius": [
+1,
+874
+],
+"Annihilation's Approach": [
+54.4,
+212
+],
+"Apep's Rage": [
+1,
+888
+],
+"Apep's Slumber": [
+2,
+114
+],
+"Apep's Supremacy": [
+8,
+116
+],
+"Apex Mode": [
+1022,
+262
+],
+"Arakaali's Fang": [
+29,
+228
+],
+"Araku Tiki": [
+1,
+2136
+],
+"Arborix": [
+8,
+50
+],
+"Architect's Hand": [
+50,
+196
+],
+"Arn's Anguish": [
+13,
+1288
+],
+"Ascent From Flesh": [
+1,
+1688
+],
+"Asenath's Gentle Touch": [
+5,
+2612
+],
+"Asenath's Mark": [
+5,
+199
+],
+"Ashcaller": [
+5,
+502
+],
+"Ashes of the Stars": [
+15,
+2826
+],
+"Ashrend": [
+1,
+937
+],
+"Asphyxia's Wrath": [
+1,
+714
+],
+"Assailum": [
+3,
+544
+],
+"Astral Projector": [
+13,
+252
+],
+"Astramentis": [
+10,
+1266
+],
+"Atziri's Acuity": [
+199.7,
+75
+],
+"Atziri's Disfavour": [
+293,
+116
+],
+"Atziri's Foible": [
+3,
+1380
+],
+"Atziri's Promise": [
+3,
+1734
+],
+"Atziri's Reflection": [
+20,
+354
+],
+"Atziri's Reign": [
+1,
+443
+],
+"Atziri's Rule": [
+7,
+89
+],
+"Atziri's Splendour": [
+9.2,
+42
+],
+"Atziri's Step": [
+4,
+339
+],
+"Augyre": [
+3,
+723
+],
+"Aukuna's Will": [
+1,
+1363
+],
+"Aul's Uprising": [
+15,
+3750
+],
+"Aurseize": [
+30,
+695
+],
+"Aurumvorax": [
+1,
+954
+],
+"Auxium": [
+2,
+554
+],
+"Axiom Perpetuum": [
+3,
+449
+],
+"Azadi Crest": [
+80,
+674
+],
+"Badge of the Brotherhood": [
+45,
+492
+],
+"Balefire": [
+1,
+998
+],
+"Baleful Dominion": [
+2044,
+74
+],
+"Bane of the Apostate": [
+1,
+1796
+],
+"Bated Breath": [
+1,
+1055
+],
+"Beacon of Madness": [
+3,
+931
+],
+"Bear's Girdle": [
+2,
+546
+],
+"Beauty": [
+45,
+509
+],
+"Belly of the Beast": [
+4,
+1949
+],
+"Belt of the Deceiver": [
+1,
+2310
+],
+"Beltimber Blade": [
+3,
+209
+],
+"Berek's Grip": [
+3,
+3228
+],
+"Berek's Pass": [
+3,
+3137
+],
+"Berek's Respite": [
+8,
+2681
+],
+"Betrayal's Sting": [
+14.2,
+3034
+],
+"Binds of Bloody Vengeance": [
+22,
+464
+],
+"Bino's Kitchen Knife": [
+170.3,
+760
+],
+"Bisco's Leash": [
+2,
+1147
+],
+"Bitter Instinct": [
+5,
+776
+],
+"Bitterbind Point": [
+40,
+1033
+],
+"Bitterdream": [
+2,
+363
+],
+"Black Sun Crest": [
+4,
+1719
+],
+"Black Zenith": [
+22.5,
+133
+],
+"Blackflame": [
+7,
+213
+],
+"Blackgleam": [
+1,
+618
+],
+"Blackheart": [
+5,
+955
+],
+"Blasphemer's Grasp": [
+3,
+315
+],
+"Blightwell": [
+3,
+255
+],
+"Blood Price": [
+4,
+232
+],
+"Blood of Corruption": [
+1,
+266
+],
+"Blood of the Karui": [
+1,
+1635
+],
+"Bloodbond": [
+1,
+1692
+],
+"Bloodgrip": [
+1,
+1155
+],
+"Bloodnotch": [
+5,
+2229
+],
+"Bloodplay": [
+1,
+778
+],
+"Bloodseeker": [
+190,
+179
+],
+"Bloodsoaked Medallion": [
+1,
+2546
+],
+"Blunderbore": [
+12,
+4324
+],
+"Bonemeld": [
+3,
+1463
+],
+"Bones of Ullr": [
+1,
+1762
+],
+"Bottled Faith": [
+3917,
+310
+],
+"Bound By Destiny": [
+10,
+18444
+],
+"Bound Fate": [
+1,
+1131
+],
+"Brain Rattler": [
+3,
+213
+],
+"Bramblejack": [
+1,
+710
+],
+"Breath of the Council": [
+1,
+1458
+],
+"Breathstealer": [
+30,
+741
+],
+"Brightbeak": [
+1,
+1080
+],
+"Brinerot Flag": [
+1,
+106
+],
+"Brinerot Mark": [
+2,
+165
+],
+"Brinerot Whalers": [
+1,
+225
+],
+"Briskwrap": [
+1,
+942
+],
+"Broken Faith": [
+9,
+64
+],
+"Bronn's Lithe": [
+1,
+1493
+],
+"Brutal Restraint": [
+28.5,
+130129
+],
+"Brute Force Solution": [
+1,
+1336
+],
+"Brutus' Lead Sprinkler": [
+3,
+818
+],
+"Bubonic Trail": [
+2,
+1695
+],
+"Cadigan's Authority": [
+50,
+105
+],
+"Cadigan's Crown": [
+30,
+87
+],
+"Calamitous Visions": [
+15,
+272
+],
+"Call of the Brotherhood": [
+17,
+517
+],
+"Call of the Void": [
+11,
+280
+],
+"Callinellus Malleus": [
+1,
+643
+],
+"Cameria's Avarice": [
+70,
+23
+],
+"Cameria's Maul": [
+1,
+799
+],
+"Cane of Kulemak": [
+50,
+6073
+],
+"Cane of Unravelling": [
+1,
+1716
+],
+"Carcass Jack": [
+2,
+1162
+],
+"Careful Planning": [
+2,
+1080
+],
+"Carnage Heart": [
+1,
+6658
+],
+"Ceaseless Feast": [
+5,
+435
+],
+"Ceinture of Benevolence": [
+1,
+1334
+],
+"Cerberus Limb": [
+1,
+329
+],
+"Chain of Endurance": [
+1,
+2529
+],
+"Chains of Command": [
+8,
+975
+],
+"Chains of Emancipation": [
+2,
+74
+],
+"Chalice of Horrors": [
+1,
+932
+],
+"Chernobog's Pillar": [
+1,
+1607
+],
+"Cherrubim's Maleficence": [
+1,
+1410
+],
+"Chill of Corruption": [
+1,
+229
+],
+"Chin Sol": [
+1,
+936
+],
+"Chitus' Apex": [
+4,
+661
+],
+"Chober Chaber": [
+1,
+1016
+],
+"Choir of the Storm": [
+7.2,
+55
+],
+"Cinderswallow Urn": [
+340.6,
+2743
+],
+"Circle of Ambition": [
+15,
+10862
+],
+"Circle of Anguish": [
+2,
+13552
+],
+"Circle of Fear": [
+3,
+12914
+],
+"Circle of Guilt": [
+5,
+13065
+],
+"Circle of Nostalgia": [
+3,
+14260
+],
+"Circle of Regret": [
+2,
+13244
+],
+"Clayshaper": [
+1,
+1262
+],
+"Cloak of Defiance": [
+15,
+545
+],
+"Cloak of Flame": [
+8,
+2423
+],
+"Cloak of Tawm'r Isley": [
+39.6,
+28
+],
+"Coiling Whisper": [
+60,
+237
+],
+"Cold Iron Point": [
+3,
+319
+],
+"Combat Focus": [
+28,
+80
+],
+"Command of the Pit": [
+30,
+172
+],
+"Cooperation": [
+1703,
+135
+],
+"Coralito's Signature": [
+1,
+1504
+],
+"Corpse Rose": [
+1,
+2406
+],
+"Corpsewalker": [
+5,
+261
+],
+"Coruscating Elixir": [
+8,
+1156
+],
+"Cospri's Malice": [
+8,
+305
+],
+"Cospri's Will": [
+4,
+424
+],
+"Coward's Chains": [
+9,
+187
+],
+"Coward's Legacy": [
+28.4,
+148
+],
+"Cowards' Wail": [
+2,
+656
+],
+"Cowl of the Ceraunophile": [
+81,
+103
+],
+"Cowl of the Cryophile": [
+2554,
+23
+],
+"Cowl of the Thermophile": [
+340.6,
+67
+],
+"Craghead": [
+1,
+312
+],
+"Craiceann's Carapace": [
+6.5,
+236
+],
+"Craiceann's Chitin": [
+2,
+115
+],
+"Craiceann's Pincers": [
+3,
+93
+],
+"Craiceann's Tracks": [
+3,
+90
+],
+"Crest of Desire": [
+80,
+195
+],
+"Crest of Perandus": [
+3,
+630
+],
+"Crown of Eyes": [
+9,
+1458
+],
+"Crown of Thorns": [
+15,
+1008
+],
+"Crown of the Inward Eye": [
+40,
+568
+],
+"Crown of the Pale King": [
+1,
+659
+],
+"Crown of the Tyrant": [
+6471,
+42
+],
+"Crystallised Omniscience": [
+35,
+245
+],
+"Curio of Absorption": [
+23.5,
+323
+],
+"Curio of Consumption": [
+40,
+296
+],
+"Curio of Decay": [
+60,
+271
+],
+"Curio of Potential": [
+7,
+766
+],
+"Curiosity": [
+40,
+377
+],
+"Curtain Call": [
+1,
+1175
+],
+"Cybil's Paw": [
+1,
+1464
+],
+"Cyclopean Coil": [
+3,
+722
+],
+"Dance of the Offered": [
+2,
+158
+],
+"Daresso's Courage": [
+2,
+282
+],
+"Daresso's Defiance": [
+2,
+777
+],
+"Daresso's Passion": [
+1,
+820
+],
+"Daresso's Salute": [
+1,
+3587
+],
+"Darkness Enthroned": [
+2,
+2924
+],
+"Darkray Vectors": [
+4,
+917
+],
+"Darkscorn": [
+6,
+154
+],
+"Dawnbreaker": [
+3,
+7488
+],
+"Dawnstrider": [
+2,
+1157
+],
+"Dead Reckoning": [
+1,
+591
+],
+"Death Rush": [
+10,
+1084
+],
+"Death's Door": [
+4258,
+30
+],
+"Death's Hand": [
+1,
+721
+],
+"Death's Harp": [
+1,
+351
+],
+"Death's Oath": [
+3,
+2038
+],
+"Debeon's Dirge": [
+1,
+647
+],
+"Deerstalker": [
+1,
+1181
+],
+"Defiance of Destiny": [
+340.6,
+1181
+],
+"Deidbell": [
+1,
+460
+],
+"Demon Stitcher": [
+1,
+1514
+],
+"Dendrobate": [
+1,
+2746
+],
+"Destructive Aspiration": [
+3065,
+104
+],
+"Devoto's Devotion": [
+2,
+1067
+],
+"Dialla's Malefaction": [
+190,
+234
+],
+"Disintegrator": [
+15,
+88
+],
+"Dissolution of the Flesh": [
+170.3,
+494
+],
+"Divinarius": [
+240,
+418
+],
+"Divination Distillate": [
+1,
+679
+],
+"Doedre's Damning": [
+2,
+2186
+],
+"Doedre's Elixir": [
+3,
+835
+],
+"Doedre's Scorn": [
+1,
+1552
+],
+"Doedre's Skin": [
+7,
+105
+],
+"Doedre's Tenure": [
+4,
+1136
+],
+"Doedre's Tongue": [
+1,
+2666
+],
+"Doomfletch": [
+1,
+327
+],
+"Doomsower": [
+2,
+124
+],
+"Doon Cuebiyari": [
+2,
+349
+],
+"Doppelg\u00e4nger Guise": [
+851.5,
+277
+],
+"Doryani's Catalyst": [
+2,
+113
+],
+"Doryani's Delusion": [
+20,
+848
+],
+"Doryani's Fist": [
+10,
+896
+],
+"Doryani's Prototype": [
+220.5,
+391
+],
+"Dreadarc": [
+1,
+992
+],
+"Dreadmaidens' Sacrament": [
+1,
+4794
+],
+"Dream Fragments": [
+1,
+871
+],
+"Dreamfeather": [
+2,
+447
+],
+"Drillneck": [
+2,
+545
+],
+"Duskdawn": [
+100,
+497
+],
+"Dusktoe": [
+1,
+383
+],
+"Dyadian Dawn": [
+2,
+749
+],
+"Dyadus": [
+1,
+968
+],
+"Dying Breath": [
+10,
+596
+],
+"Dying Sun": [
+510.9,
+1178
+],
+"Earendel's Embrace": [
+1,
+1062
+],
+"Eber's Unification": [
+1,
+790
+],
+"Echoes of Creation": [
+35,
+272
+],
+"Echoforge": [
+266.2,
+420
+],
+"Eclipse Solaris": [
+25,
+812
+],
+"Edge of Madness": [
+1,
+966
+],
+"Efficient Training": [
+1,
+2056
+],
+"Elegant Hubris": [
+132.6,
+130772
+],
+"Elevore": [
+1,
+1415
+],
+"Elixir of the Unbroken Circle": [
+440,
+76
+],
+"Emberwake": [
+1,
+928
+],
+"Emperor's Cunning": [
+2384,
+9
+],
+"Emperor's Mastery": [
+35763,
+25
+],
+"Emperor's Might": [
+14986,
+11
+],
+"Emperor's Vigilance": [
+5,
+765
+],
+"Emperor's Wit": [
+1022,
+50
+],
+"Empire's Grasp": [
+1,
+1300
+],
+"Energised Armour": [
+1,
+434
+],
+"Energy From Within": [
+3,
+97
+],
+"Enmity's Embrace": [
+170.3,
+550
+],
+"Entropic Devastation": [
+45,
+199
+],
+"Ephemeral Edge": [
+851.5,
+230
+],
+"Esh's Mirror": [
+3,
+343
+],
+"Esh's Visage": [
+30,
+58
+],
+"Essence Worm": [
+1,
+1987
+],
+"Essentia Sanguis": [
+340.6,
+617
+],
+"Eternal Damnation": [
+322.4,
+9
+],
+"Ewar's Mirage": [
+1,
+941
+],
+"Expedition's End": [
+20.1,
+67
+],
+"Extinguishing Grasp": [
+3747,
+49
+],
+"Extractor Mentis": [
+1,
+2092
+],
+"Eye of Chayula": [
+1,
+913
+],
+"Eye of Innocence": [
+2,
+400
+],
+"Eye of Malice": [
+1,
+1071
+],
+"Eyes of the Greatwolf": [
+170.3,
+3876
+],
+"Ezomyte Peak": [
+1,
+1136
+],
+"Facebreaker": [
+1,
+2018
+],
+"Fairgraves' Tricorne": [
+1,
+465
+],
+"Faithguard": [
+783.4,
+50
+],
+"Faminebind": [
+1,
+1578
+],
+"Farrul's Bite": [
+5,
+462
+],
+"Farrul's Chase": [
+8,
+177
+],
+"Farrul's Fur": [
+79.1,
+310
+],
+"Farrul's Pounce": [
+6,
+187
+],
+"Fate of the Vaal": [
+4.8,
+123
+],
+"Fated End": [
+16.5,
+76
+],
+"Feastbind": [
+1,
+1502
+],
+"Femurs of the Saints": [
+1,
+3093
+],
+"Fencoil": [
+1,
+869
+],
+"Fenumus' Shroud": [
+3,
+53
+],
+"Fenumus' Spinnerets": [
+2,
+113
+],
+"Fenumus' Toxins": [
+5,
+80
+],
+"Fenumus' Weave": [
+2,
+231
+],
+"Fertile Mind": [
+1,
+1370
+],
+"Festering Resentment": [
+1533,
+236
+],
+"Festering Vengeance": [
+9877,
+49
+],
+"Fevered Mind": [
+1,
+248
+],
+"Fidelitas' Spike": [
+1,
+1129
+],
+"Firesong": [
+1,
+836
+],
+"Flamesight": [
+3,
+340
+],
+"Flesh and Spirit": [
+8,
+679
+],
+"Flesh-Eater": [
+1,
+648
+],
+"Fleshcrafter": [
+6,
+234
+],
+"Fleshrender": [
+3,
+389
+],
+"Fluid Motion": [
+1,
+750
+],
+"Font of Thunder": [
+20,
+70
+],
+"Forbidden Flame": [
+100,
+3579
+],
+"Forbidden Flesh": [
+89,
+3615
+],
+"Forbidden Shako": [
+25,
+13335
+],
+"Forbidden Taste": [
+1,
+2105
+],
+"Fortress Covenant": [
+3202,
+138
+],
+"Foulborn Anathema": [
+60,
+2
+],
+"Foulborn Astramentis": [
+26.4,
+5
+],
+"Foulborn Mageblood": [
+546472,
+4
+],
+"Foulborn Shackles of the Wretched": [
+1704,
+2
+],
+"Foulborn Timeclasp": [
+4.6,
+19
+],
+"Foxshade": [
+3,
+438
+],
+"Fractal Thoughts": [
+2,
+662
+],
+"Fragility": [
+10,
+542
+],
+"Frostbreath": [
+1,
+1039
+],
+"Fury Valve": [
+2,
+2389
+],
+"Galesight": [
+5,
+416
+],
+"Gamblesprint": [
+2,
+58
+],
+"Gang's Momentum": [
+1,
+2124
+],
+"Garb of the Ephemeral": [
+340.6,
+1896
+],
+"Garukhan's Flight": [
+35,
+225
+],
+"Geofri's Baptism": [
+1,
+618
+],
+"Geofri's Crest": [
+2,
+1548
+],
+"Geofri's Sanctuary": [
+1,
+966
+],
+"Ghostwrithe": [
+1,
+688
+],
+"Giantsbane": [
+1,
+1174
+],
+"Gifts from Above": [
+1,
+1663
+],
+"Gloomfang": [
+3,
+806
+],
+"Glorious Vanity": [
+25,
+138519
+],
+"Gluttony": [
+1,
+2201
+],
+"Goblinedge": [
+1,
+1051
+],
+"Goldrim": [
+3,
+2335
+],
+"Goldwyrm": [
+7,
+2870
+],
+"Gorebreaker": [
+1,
+994
+],
+"Goredrill": [
+1,
+949
+],
+"Gorgon's Gaze": [
+1,
+321
+],
+"Grace of the Goddess": [
+20,
+8203
+],
+"Grand Spectrum": [
+30,
+189
+],
+"Grattus Signet": [
+1,
+1918
+],
+"Gravebind": [
+35,
+936
+],
+"Graven's Secret": [
+2,
+1030
+],
+"Great Old One's Tentacles": [
+1,
+1204
+],
+"Great Old One's Ward": [
+1,
+1015
+],
+"Greed's Embrace": [
+30,
+935
+],
+"Grelwood Shank": [
+3,
+239
+],
+"Grip of the Council": [
+2,
+201
+],
+"Gruthkul's Pelt": [
+30,
+1805
+],
+"Haemophilia": [
+3,
+788
+],
+"Hale Negator": [
+4,
+178
+],
+"Hand of Heresy": [
+30,
+233
+],
+"Hand of Thought and Motion": [
+3,
+146
+],
+"Hand of Wisdom and Action": [
+2,
+77
+],
+"Hand of the Fervent": [
+6,
+82
+],
+"Hand of the Lords": [
+4,
+384
+],
+"Hands of the High Templar": [
+25,
+389
+],
+"Hateforge": [
+1362,
+65
+],
+"Haunting Memories": [
+5,
+412
+],
+"Headhunter": [
+21458,
+396
+],
+"Healthy Mind": [
+5.1,
+423
+],
+"Heartbound Loop": [
+1,
+3433
+],
+"Heartbreaker": [
+8,
+961
+],
+"Heatshiver": [
+10,
+746
+],
+"Hegemony's Era": [
+2,
+661
+],
+"Heretic's Veil": [
+8,
+171
+],
+"Heroic Tragedy": [
+25545,
+46
+],
+"Hezmana's Bloodlust": [
+2,
+236
+],
+"Hidden Potential": [
+1,
+116
+],
+"Hide of the Vendigo": [
+1,
+3800
+],
+"Hiltless": [
+1,
+739
+],
+"Hinekora's Sight": [
+1,
+1523
+],
+"Honourhome": [
+10,
+672
+],
+"Hopeshredder": [
+4.7,
+93
+],
+"Howlcrack": [
+2,
+339
+],
+"Hrimnor's Hymn": [
+1,
+713
+],
+"Hrimnor's Resolve": [
+1,
+1271
+],
+"Hrimsorrow": [
+3,
+938
+],
+"Hyaon's Fury": [
+1,
+1692
+],
+"Hyperboreus": [
+2,
+989
+],
+"Hyrri's Bite": [
+4,
+742
+],
+"Hyrri's Ire": [
+7,
+1424
+],
+"Hyrri's Truth": [
+1,
+4560
+],
+"Icefang Orbit": [
+1,
+1322
+],
+"Icetomb": [
+1,
+1124
+],
+"Ichimonji": [
+1,
+1135
+],
+"Ikiaho's Promise": [
+1,
+1556
+],
+"Immortal Flesh": [
+1,
+12096
+],
+"Immutable Force": [
+5,
+2891
+],
+"Impossible Escape": [
+5.2,
+5292
+],
+"Impresence": [
+4,
+543
+],
+"Incandescent Heart": [
+5,
+767
+],
+"Indigon": [
+20,
+424
+],
+"Inertia": [
+1,
+1781
+],
+"Inextricable Fate": [
+1,
+2635
+],
+"Infernal Mantle": [
+2,
+114
+],
+"Infractem": [
+1,
+744
+],
+"Innsbury Edge": [
+1,
+941
+],
+"Inpulsa's Broken Heart": [
+15,
+979
+],
+"Inspired Learning": [
+16.9,
+3089
+],
+"Intuitive Leap": [
+25,
+970
+],
+"Invictus Solaris": [
+2,
+217
+],
+"Inya's Epiphany": [
+2,
+213
+],
+"Iron Commander": [
+1,
+925
+],
+"Jack, the Axe": [
+2,
+1009
+],
+"Jaws of Agony": [
+1,
+727
+],
+"Jiquani's Potential": [
+340.6,
+365
+],
+"Jorrhast's Blacksteel": [
+1,
+804
+],
+"Kahuturoa's Certainty": [
+3,
+689
+],
+"Kalandra's Touch": [
+2554,
+74
+],
+"Kalisa's Grace": [
+1,
+1672
+],
+"Kaltenhalt": [
+1,
+1111
+],
+"Kaom's Binding": [
+3,
+635
+],
+"Kaom's Command": [
+20,
+155
+],
+"Kaom's Heart": [
+10,
+681
+],
+"Kaom's Primacy": [
+6.9,
+156
+],
+"Kaom's Roots": [
+11,
+854
+],
+"Kaom's Sign": [
+100,
+261
+],
+"Kaom's Spirit": [
+2,
+357
+],
+"Karui Ward": [
+4,
+925
+],
+"Khatal's Geyser": [
+17.2,
+154
+],
+"Khatal's Weeping": [
+1,
+130
+],
+"Kiara's Determination": [
+1,
+1707
+],
+"Kikazaru": [
+2,
+1678
+],
+"Kiloava's Bluster": [
+1,
+1018
+],
+"Kingmaker": [
+5450,
+75
+],
+"Kingsguard": [
+1,
+822
+],
+"Kintsugi": [
+5.8,
+170
+],
+"Kitava's Feast": [
+40,
+217
+],
+"Kitava's Teachings": [
+5,
+329
+],
+"Kitava's Thirst": [
+1,
+799
+],
+"Kondo's Pride": [
+1,
+800
+],
+"Kongming's Stratagem": [
+1,
+1531
+],
+"Kongor's Undying Rage": [
+1,
+1103
+],
+"Kurgal's Gaze": [
+3,
+774
+],
+"Lakishu's Blade": [
+1,
+960
+],
+"Last Resort": [
+2,
+191
+],
+"Lavianga's Spirit": [
+1,
+2446
+],
+"Lavianga's Wisdom": [
+1,
+891
+],
+"Law of the Wilds": [
+2,
+344
+],
+"Le Heup of All": [
+7,
+5976
+],
+"Leash of Oblation": [
+2,
+448
+],
+"Leer Cast": [
+6,
+1645
+],
+"Legacy of Fury": [
+15,
+895
+],
+"Legacy of the Rose": [
+40,
+453
+],
+"Leper's Alms": [
+1,
+1594
+],
+"Lethal Pride": [
+84.1,
+130803
+],
+"Lifesprig": [
+3,
+1463
+],
+"Light of Lunaris": [
+12,
+726
+],
+"Lightbane Raiment": [
+1,
+801
+],
+"Lightning Coil": [
+8,
+589
+],
+"Lightpoacher": [
+3,
+408
+],
+"Limbsplit": [
+2,
+299
+],
+"Lion's Roar": [
+2,
+1131
+],
+"Lioneye's Fall": [
+2,
+889
+],
+"Lioneye's Glare": [
+340.6,
+353
+],
+"Lioneye's Paws": [
+1,
+2170
+],
+"Lioneye's Remorse": [
+2,
+314
+],
+"Lioneye's Vision": [
+3,
+578
+],
+"Lochtonial Caress": [
+4,
+1119
+],
+"Loreweave": [
+100,
+386
+],
+"Lori's Lantern": [
+2,
+1101
+],
+"Lost Unity": [
+3576,
+458
+],
+"Lycosidae": [
+7,
+567
+],
+"Maata's Teaching": [
+9,
+364
+],
+"Machina Mitts": [
+7,
+337
+],
+"Mageblood": [
+11921,
+147
+],
+"Magna Eclipsis": [
+10,
+66
+],
+"Mahuxotl's Machination": [
+681.2,
+51
+],
+"Malachai's Artifice": [
+1,
+2956
+],
+"Malachai's Loop": [
+1,
+2475
+],
+"Malachai's Mark": [
+40,
+291
+],
+"Malachai's Simula": [
+8,
+462
+],
+"Maligaro's Cruelty": [
+1,
+2390
+],
+"Maligaro's Lens": [
+1,
+786
+],
+"Maligaro's Restraint": [
+1,
+1597
+],
+"Maligaro's Virtuosity": [
+3,
+394
+],
+"Maloney's Mechanism": [
+12,
+716
+],
+"Maloney's Nightfall": [
+1,
+901
+],
+"Manastorm": [
+60,
+629
+],
+"Mantle of Dreams": [
+99,
+232
+],
+"March of the Legion": [
+3,
+903
+],
+"Mark of Submission": [
+1,
+1159
+],
+"Mark of the Doubting Knight": [
+1,
+1705
+],
+"Mark of the Elder": [
+4,
+595
+],
+"Mark of the Red Covenant": [
+1,
+1316
+],
+"Mark of the Shaper": [
+5,
+696
+],
+"Marohi Erqi": [
+170.3,
+749
+],
+"Martyr of Innocence": [
+21,
+282
+],
+"Marylene's Fallacy": [
+10,
+4820
+],
+"Mask of the Spirit Drinker": [
+2,
+243
+],
+"Mask of the Stitched Demon": [
+1192,
+87
+],
+"Mask of the Tribunal": [
+5,
+4628
+],
+"Matua Tupuna": [
+11,
+309
+],
+"Maw of Conquest": [
+2,
+1425
+],
+"Maw of Mischief": [
+4,
+723
+],
+"Medved's Challenge": [
+30,
+60
+],
+"Megalomaniac": [
+29,
+192143
+],
+"Meginord's Girdle": [
+1,
+1242
+],
+"Meginord's Vise": [
+1,
+338
+],
+"Melding of the Flesh": [
+2384,
+229
+],
+"Memory Vault": [
+3,
+943
+],
+"Mercenary's Lot": [
+1,
+367
+],
+"Midnight Bargain": [
+1,
+675
+],
+"Might of the Meek": [
+15,
+973
+],
+"Mightflay": [
+1,
+974
+],
+"Militant Faith": [
+30,
+114887
+],
+"Mind of the Council": [
+1,
+766
+],
+"Mindspiral": [
+1,
+1219
+],
+"Ming's Heart": [
+3,
+1223
+],
+"Mistwall": [
+2,
+552
+],
+"Mj\u00f6lner": [
+7,
+249
+],
+"Mokou's Embrace": [
+8,
+1109
+],
+"Mon'tregul's Grasp": [
+2,
+273
+],
+"Moonbender's Wing": [
+1,
+829
+],
+"Moonsorrow": [
+1,
+2181
+],
+"Mortem Morsu": [
+2,
+1414
+],
+"Mother's Embrace": [
+1,
+1247
+],
+"Mutewind Pennant": [
+1,
+386
+],
+"Mutewind Seal": [
+1,
+65
+],
+"Mutewind Whispersteps": [
+1,
+682
+],
+"Mystic Refractor": [
+3,
+858
+],
+"Nadir Mode": [
+1022,
+338
+],
+"Nametaker": [
+3,
+38
+],
+"Natural Affinity": [
+340.6,
+310
+],
+"Natural Hierarchy": [
+50,
+352
+],
+"Nebulis": [
+35.1,
+19351
+],
+"Nebuloch": [
+4,
+146
+],
+"Nevalius Inheritance": [
+1,
+834
+],
+"Ngamahu's Flame": [
+1,
+600
+],
+"Ngamahu's Sign": [
+1,
+2647
+],
+"Night's Hold": [
+1,
+117
+],
+"Nightgrip": [
+851.5,
+90
+],
+"Nimis": [
+30995,
+115
+],
+"Nomic's Storm": [
+1,
+1734
+],
+"Null and Void": [
+5,
+896
+],
+"Null's Inclination": [
+2,
+139
+],
+"Nuro's Harp": [
+1,
+607
+],
+"Nycta's Lantern": [
+4,
+632
+],
+"Obliteration": [
+1,
+796
+],
+"Obscurantis": [
+2,
+546
+],
+"Offering to the Serpent": [
+5,
+5353
+],
+"Olesya's Delight": [
+6,
+808
+],
+"Olroth's Charge": [
+510.9,
+22
+],
+"Olroth's Resolve": [
+170.3,
+110
+],
+"Omeyocan": [
+69,
+303
+],
+"Ondar's Clasp": [
+2,
+630
+],
+"One With Nothing": [
+170.3,
+434
+],
+"Orbala's Stand": [
+1,
+1147
+],
+"Ordered Fate": [
+1,
+4459
+],
+"Oriath's End": [
+1022,
+861
+],
+"Original Sin": [
+303066,
+38
+],
+"Ornament of the East": [
+1,
+1022
+],
+"Oro's Sacrifice": [
+1,
+1498
+],
+"Oskarm": [
+9,
+1610
+],
+"Pacifism": [
+1,
+866
+],
+"Painseeker": [
+1,
+898
+],
+"Paradoxica": [
+170.3,
+1709
+],
+"Perandus Blazon": [
+1,
+2219
+],
+"Perandus Signet": [
+10,
+785
+],
+"Perepiteia": [
+3,
+7656
+],
+"Perfidy": [
+3,
+346
+],
+"Perquil's Toe": [
+9,
+446
+],
+"Perseverance": [
+1,
+1508
+],
+"Pillar of the Caged God": [
+1,
+616
+],
+"Piscator's Vigil": [
+1,
+1586
+],
+"Pledge of Hands": [
+5,
+430
+],
+"Plume of Pursuit": [
+1,
+384
+],
+"Polaric Devastation": [
+170.3,
+1012
+],
+"Powerlessness": [
+1,
+883
+],
+"Pragmatism": [
+2,
+446
+],
+"Praxis": [
+2,
+1871
+],
+"Precursor's Emblem": [
+59,
+692
+],
+"Presence of Chayula": [
+30,
+76
+],
+"Primordial Eminence": [
+10,
+2743
+],
+"Primordial Harmony": [
+8,
+2615
+],
+"Primordial Might": [
+38,
+1416
+],
+"Prism Guardian": [
+8,
+370
+],
+"Prismatic Eclipse": [
+1,
+876
+],
+"Prismweave": [
+3,
+1800
+],
+"Profane Proxy": [
+2,
+309
+],
+"Progenesis": [
+26158,
+171
+],
+"Prospero's Protection": [
+1,
+2681
+],
+"Pure Talent": [
+2,
+1114
+],
+"Putembo's Meadow": [
+28,
+93
+],
+"Putembo's Mountain": [
+1362,
+40
+],
+"Putembo's Valley": [
+90,
+145
+],
+"Putrid Seed": [
+1,
+49785
+],
+"Pyre": [
+2,
+983
+],
+"Pyroshock Clasp": [
+1,
+2732
+],
+"Qotra's Regulator": [
+5,
+102
+],
+"Quecholli": [
+1,
+654
+],
+"Queen of the Forest": [
+2,
+778
+],
+"Queen's Decree": [
+1,
+870
+],
+"Quickening Covenant": [
+170.3,
+372
+],
+"Quill Rain": [
+2,
+1696
+],
+"Rain of Splinters": [
+45,
+314
+],
+"Rainbowstride": [
+2,
+390
+],
+"Rakiata's Dance": [
+340.6,
+242
+],
+"Ralakesh's Impatience": [
+25,
+1106
+],
+"Rashkaldor's Patience": [
+1,
+798
+],
+"Rat's Nest": [
+1,
+1229
+],
+"Rathpith Globe": [
+18,
+790
+],
+"Rational Doctrine": [
+2044,
+673
+],
+"Ravenous Passion": [
+4,
+621
+],
+"Razor of the Seventh Sun": [
+3,
+385
+],
+"Reach of the Council": [
+2,
+257
+],
+"Realmshaper": [
+1,
+784
+],
+"Reaper's Pursuit": [
+1,
+702
+],
+"Rearguard": [
+5,
+1186
+],
+"Rebuke of the Vaal": [
+2,
+1485
+],
+"Reckless Defence": [
+1,
+1625
+],
+"Reclaimed Malevolence": [
+20436,
+111
+],
+"Redbeak": [
+3,
+235
+],
+"Redblade Band": [
+2,
+134
+],
+"Redblade Banner": [
+14,
+100
+],
+"Redblade Tramplers": [
+2,
+97
+],
+"Reefbane": [
+340.6,
+127
+],
+"Refuge in Isolation": [
+3,
+414
+],
+"Relentless Fury": [
+1,
+692
+],
+"Relic of the Pact": [
+13.2,
+87
+],
+"Repentance": [
+2,
+376
+],
+"Replica Abyssus": [
+25,
+388
+],
+"Replica Advancing Fortress": [
+3,
+136
+],
+"Replica Alberon's Warpath": [
+28610,
+33
+],
+"Replica Allelopathy": [
+3,
+81
+],
+"Replica Allure": [
+10,
+68
+],
+"Replica Alpha's Howl": [
+30,
+230
+],
+"Replica Ambu's Charge": [
+2,
+71
+],
+"Replica Atziri's Acuity": [
+35,
+85
+],
+"Replica Atziri's Foible": [
+16.9,
+77
+],
+"Replica Badge of the Brotherhood": [
+100,
+101
+],
+"Replica Bated Breath": [
+70,
+83
+],
+"Replica Bitterdream": [
+20,
+77
+],
+"Replica Blood Thorn": [
+2.9,
+56
+],
+"Replica Bloodplay": [
+2,
+113
+],
+"Replica Bones of Ullr": [
+1,
+85
+],
+"Replica Cold Iron Point": [
+9.2,
+52
+],
+"Replica Covenant": [
+19.6,
+89
+],
+"Replica Doedre's Damning": [
+4,
+172
+],
+"Replica Dragonfang's Flight": [
+3,
+20793
+],
+"Replica Dreamfeather": [
+72,
+253
+],
+"Replica Duskdawn": [
+246,
+52
+],
+"Replica Earendel's Embrace": [
+1,
+69
+],
+"Replica Emberwake": [
+11,
+408
+],
+"Replica Eternity Shroud": [
+91.7,
+43
+],
+"Replica Farrul's Fur": [
+1022,
+56
+],
+"Replica Fencoil": [
+2,
+52
+],
+"Replica Fragility": [
+2,
+20
+],
+"Replica Frostbreath": [
+9,
+49
+],
+"Replica Gifts from Above": [
+3,
+172
+],
+"Replica Grip of the Council": [
+2,
+114
+],
+"Replica Harvest": [
+2,
+43
+],
+"Replica Headhunter": [
+510.9,
+215
+],
+"Replica Heartbreaker": [
+2,
+174
+],
+"Replica Heatshiver": [
+16.1,
+118
+],
+"Replica Hinekora's Sight": [
+3.9,
+165
+],
+"Replica Hyrri's Ire": [
+30,
+137
+],
+"Replica Hyrri's Truth": [
+2,
+123
+],
+"Replica Infractem": [
+1,
+76
+],
+"Replica Innsbury Edge": [
+3,
+51
+],
+"Replica Inya's Epiphany": [
+2,
+156
+],
+"Replica Iron Commander": [
+15,
+280
+],
+"Replica Kalisa's Grace": [
+1,
+107
+],
+"Replica Kaom's Heart": [
+15,
+78
+],
+"Replica Karui Ward": [
+19.4,
+158
+],
+"Replica Kongor's Undying Rage": [
+238.3,
+42
+],
+"Replica Last Resort": [
+6,
+38
+],
+"Replica Lavianga's Spirit": [
+2,
+222
+],
+"Replica Leer Cast": [
+2,
+121
+],
+"Replica Lioneye's Paws": [
+2.1,
+121
+],
+"Replica Loreweave": [
+59.7,
+137
+],
+"Replica Maata's Teaching": [
+340.6,
+194
+],
+"Replica Malachai's Artifice": [
+1,
+128
+],
+"Replica Maloney's Mechanism": [
+20.2,
+72
+],
+"Replica Midnight Bargain": [
+10,
+97
+],
+"Replica Mistwall": [
+9,
+188
+],
+"Replica Nebulis": [
+50,
+226
+],
+"Replica Oro's Sacrifice": [
+3,
+97
+],
+"Replica Pacifism": [
+1,
+24
+],
+"Replica Paradoxica": [
+20,
+1159
+],
+"Replica Perfect Form": [
+20,
+54
+],
+"Replica Powerlessness": [
+1,
+28
+],
+"Replica Primordial Might": [
+2,
+126
+],
+"Replica Prismweave": [
+14,
+311
+],
+"Replica Quill Rain": [
+3,
+159
+],
+"Replica Reckless Defence": [
+33,
+848
+],
+"Replica Red Trail": [
+8,
+93
+],
+"Replica Restless Ward": [
+25,
+161
+],
+"Replica Rumi's Concoction": [
+15,
+115
+],
+"Replica Shroud of the Lightless": [
+340.6,
+37
+],
+"Replica Siegebreaker": [
+6.9,
+88
+],
+"Replica Sorrow of the Divine": [
+15,
+170
+],
+"Replica Soul Strike": [
+3,
+37
+],
+"Replica Soul Tether": [
+10,
+80
+],
+"Replica Stampede": [
+40,
+276
+],
+"Replica Tasalio's Sign": [
+10,
+216
+],
+"Replica Tempestuous Steel": [
+3,
+120
+],
+"Replica Three-step Assault": [
+6.2,
+129
+],
+"Replica Trypanon": [
+681.2,
+11
+],
+"Replica Tukohama's Fortress": [
+220,
+42
+],
+"Replica Tulfall": [
+7,
+91
+],
+"Replica Twyzel": [
+3,
+148
+],
+"Replica Ungil's Gauche": [
+5.1,
+32
+],
+"Replica Veil of the Night": [
+5,
+99
+],
+"Replica Victario's Charity": [
+10,
+223
+],
+"Replica Voideye": [
+7,
+58
+],
+"Replica Voidwalker": [
+12.8,
+178
+],
+"Replica Volkuur's Guidance": [
+15.6,
+160
+],
+"Replica Windripper": [
+40,
+58
+],
+"Replica Wings of Entropy": [
+17.4,
+133
+],
+"Replica Winterheart": [
+2,
+121
+],
+"Replica Witchfire Brew": [
+18,
+142
+],
+"Retaliation Charm": [
+1,
+1732
+],
+"Reverberation Rod": [
+1,
+231
+],
+"Rigwald's Charge": [
+1,
+817
+],
+"Rigwald's Command": [
+2,
+233
+],
+"Rigwald's Crest": [
+1,
+509
+],
+"Rigwald's Curse": [
+8,
+569
+],
+"Rigwald's Hunt": [
+12.4,
+233
+],
+"Rigwald's Quills": [
+10,
+150
+],
+"Rigwald's Savagery": [
+2,
+222
+],
+"Rime Gaze": [
+2,
+577
+],
+"Rise of the Phoenix": [
+2,
+2121
+],
+"Rive": [
+1,
+703
+],
+"Romira's Banquet": [
+1,
+2231
+],
+"Rotblood Promise": [
+2,
+167
+],
+"Rotgut": [
+1,
+1999
+],
+"Roth's Reach": [
+1,
+1214
+],
+"Rumi's Concoction": [
+5,
+1943
+],
+"Ryslatha's Coil": [
+38,
+2686
+],
+"Sacrificial Heart": [
+170.3,
+135
+],
+"Sadima's Touch": [
+5,
+327
+],
+"Saemus' Gift": [
+1,
+772
+],
+"Saffell's Frame": [
+3,
+1050
+],
+"Sandstorm Visage": [
+851.5,
+26
+],
+"Saqawal's Flock": [
+4.3,
+144
+],
+"Saqawal's Nest": [
+10,
+634
+],
+"Saqawal's Talons": [
+2,
+91
+],
+"Saqawal's Winds": [
+1,
+98
+],
+"Saresh's Darkness": [
+1,
+297
+],
+"Scaeva": [
+1,
+1089
+],
+"Scold's Bridle": [
+2,
+385
+],
+"Scornflux": [
+2,
+286
+],
+"Scorpion's Call": [
+1,
+852
+],
+"Screams of the Desiccated": [
+70,
+1903
+],
+"Seething Fury": [
+3,
+344
+],
+"Self-Flagellation": [
+1,
+984
+],
+"Sentari's Answer": [
+1,
+1049
+],
+"Servant of Decay": [
+12,
+889
+],
+"Seven Teachings": [
+9,
+2577
+],
+"Seven-League Step": [
+15,
+854
+],
+"Severed in Sleep": [
+3,
+130
+],
+"Shackles of the Wretched": [
+1,
+773
+],
+"Shade of Solaris": [
+15,
+262
+],
+"Shadows and Dust": [
+10,
+630
+],
+"Shaper's Seed": [
+1,
+2720
+],
+"Shaper's Touch": [
+40,
+366
+],
+"Shattershard": [
+40.8,
+49
+],
+"Shavronne's Pace": [
+1,
+1548
+],
+"Shavronne's Revelation": [
+40,
+507
+],
+"Shavronne's Wrappings": [
+30,
+1362
+],
+"Shimmeron": [
+12,
+197
+],
+"Shiversting": [
+1,
+681
+],
+"Shroud of the Lightless": [
+8,
+259
+],
+"Sibyl's Lament": [
+1,
+3529
+],
+"Sidhebreath": [
+1,
+3182
+],
+"Siegebreaker": [
+1,
+1889
+],
+"Sign of the Sin Eater": [
+1,
+1459
+],
+"Silverbranch": [
+2,
+316
+],
+"Sin Trek": [
+1,
+2696
+],
+"Sin's Rebirth": [
+10,
+218
+],
+"Singularity": [
+1,
+1723
+],
+"Sinvicta's Mettle": [
+1,
+1099
+],
+"Sire of Shards": [
+1,
+1222
+],
+"Skirmish": [
+1,
+1084
+],
+"Skullhead": [
+1,
+1464
+],
+"Skyforth": [
+15,
+317
+],
+"Skysunder": [
+3.9,
+695
+],
+"Slavedriver's Hand": [
+40,
+119
+],
+"Slitherpinch": [
+1,
+1829
+],
+"Slivertongue": [
+2,
+335
+],
+"Snakebite": [
+2,
+811
+],
+"Snakepit": [
+3,
+585
+],
+"Solaris Lorica": [
+1,
+967
+],
+"Solerai's Radiance": [
+2,
+123
+],
+"Solstice Vigil": [
+3,
+868
+],
+"Song of the Sirens": [
+222.8,
+37
+],
+"Soul Ascension": [
+125,
+346
+],
+"Soul Catcher": [
+681.2,
+37
+],
+"Soul Mantle": [
+4,
+1609
+],
+"Soul Ripper": [
+45.9,
+91
+],
+"Soul Strike": [
+1,
+753
+],
+"Soul Taker": [
+5279,
+50
+],
+"Soul Tether": [
+1,
+725
+],
+"Soulbound": [
+1,
+2578
+],
+"Soulthirst": [
+3,
+1169
+],
+"Soulwrest": [
+1,
+2968
+],
+"Southbound": [
+6,
+830
+],
+"Speaker's Wreath": [
+1,
+1431
+],
+"Spinehail": [
+10,
+1340
+],
+"Spinesnatch": [
+10,
+416
+],
+"Split Personality": [
+1,
+6265
+],
+"Sporeguard": [
+100,
+93
+],
+"Springleaf": [
+3,
+413
+],
+"Squirming Terror": [
+3,
+640
+],
+"Starcaller": [
+40,
+283
+],
+"Starforge": [
+510.9,
+61
+],
+"Starkonja's Head": [
+1,
+2454
+],
+"Starlight Chalice": [
+3474,
+24
+],
+"Stasis Prison": [
+1090,
+6
+],
+"Steelworm": [
+1,
+128
+],
+"Steppan Eard": [
+7,
+62
+],
+"Stone of Lazhwar": [
+1,
+3110
+],
+"Storm Cloud": [
+1,
+966
+],
+"Storm Prison": [
+1,
+1097
+],
+"Storm Secret": [
+1,
+2633
+],
+"Storm's Gift": [
+2,
+641
+],
+"Stormcharger": [
+1,
+2008
+],
+"Stormfire": [
+2,
+1449
+],
+"Stormseeker": [
+1,
+818
+],
+"Stormshroud": [
+580,
+847
+],
+"Story of the Vaal": [
+2,
+184
+],
+"Stranglegasp": [
+37466,
+3
+],
+"Sublime Vision": [
+340.6,
+761
+],
+"Subsume the Source": [
+80,
+1069
+],
+"Sudden Dawn": [
+1,
+142
+],
+"Sunblast": [
+3,
+250
+],
+"Sundance": [
+1,
+1511
+],
+"Surgebinders": [
+1,
+757
+],
+"Survivor's Guilt": [
+2,
+152
+],
+"Svalinn": [
+2384,
+499
+],
+"Tainted Pact": [
+1,
+689
+],
+"Tanu Ahi": [
+1,
+534
+],
+"Taproot": [
+1,
+1031
+],
+"Taryn's Shiver": [
+2,
+1205
+],
+"Tasalio's Sign": [
+1,
+2779
+],
+"Taste of Hate": [
+10,
+778
+],
+"Tavukai": [
+2,
+691
+],
+"Tawhanuku's Timing": [
+1,
+3253
+],
+"Tawhoa's Felling": [
+8.4,
+93
+],
+"Tear of Purity": [
+1,
+3520
+],
+"Tecrod's Gaze": [
+40,
+593
+],
+"Tempered Flesh": [
+2,
+46
+],
+"Tempered Mind": [
+1,
+57
+],
+"Tempered Spirit": [
+69,
+96
+],
+"Temptation Step": [
+3,
+141
+],
+"Terminus Est": [
+2,
+1301
+],
+"The Admiral": [
+7.3,
+72
+],
+"The Adorned": [
+8,
+951
+],
+"The Anima Stone": [
+99,
+575
+],
+"The Annihilating Light": [
+5,
+332
+],
+"The Anticipation": [
+16,
+339
+],
+"The Anvil": [
+1,
+2735
+],
+"The Apostate": [
+2725,
+75
+],
+"The Arkhon's Tools": [
+10,
+2857
+],
+"The Aylardex": [
+1,
+2353
+],
+"The Balance of Terror": [
+39.4,
+3412
+],
+"The Bandit Lord's Band": [
+99.9,
+176
+],
+"The Bane of Hope": [
+5,
+117
+],
+"The Baron": [
+1,
+1475
+],
+"The Beast Fur Shawl": [
+1,
+1224
+],
+"The Black Cane": [
+1,
+590
+],
+"The Blood Dance": [
+1,
+540
+],
+"The Blood Reaper": [
+1,
+823
+],
+"The Blood Thorn": [
+1,
+786
+],
+"The Blue Dream": [
+10,
+220
+],
+"The Blue Nightmare": [
+100,
+108
+],
+"The Brass Dome": [
+19,
+744
+],
+"The Brine Crown": [
+35,
+158
+],
+"The Bringer of Rain": [
+2,
+422
+],
+"The Broken Crown": [
+1,
+2069
+],
+"The Broken Elegy": [
+1.6,
+1225
+],
+"The Burden of Shadows": [
+10,
+139
+],
+"The Burden of Truth": [
+2,
+347
+],
+"The Caged Mammoth": [
+3.8,
+308
+],
+"The Celestial Brace": [
+340.6,
+217
+],
+"The Coming Calamity": [
+1,
+792
+],
+"The Consuming Dark": [
+1,
+2092
+],
+"The Covenant": [
+100,
+850
+],
+"The Covetous Dark": [
+1533,
+1918
+],
+"The Crimson Storm": [
+5,
+346
+],
+"The Dancing Dervish": [
+1,
+1160
+],
+"The Dark Monarch": [
+9,
+3773
+],
+"The Dark Seer": [
+50,
+816
+],
+"The Deep One's Hide": [
+1,
+938
+],
+"The Desecrated Chalice": [
+1,
+113
+],
+"The Devourer of Minds": [
+9,
+247
+],
+"The Devouring Diadem": [
+5,
+813
+],
+"The Druggery": [
+1,
+2563
+],
+"The Embalmer": [
+1,
+2408
+],
+"The Ephemeral Bond": [
+1,
+2269
+],
+"The Eternal Apple": [
+1,
+807
+],
+"The Eternal Struggle": [
+8,
+7791
+],
+"The Eternity Shroud": [
+15,
+172
+],
+"The Felbog Fang": [
+1,
+587
+],
+"The Flame of Hope": [
+9,
+65
+],
+"The Flawed Refuge": [
+4,
+56
+],
+"The Fledgling": [
+340.6,
+406
+],
+"The Formless Flame": [
+88.6,
+148
+],
+"The Formless Inferno": [
+12,
+33
+],
+"The Fourth Vow": [
+10,
+511
+],
+"The Front Line": [
+2,
+195
+],
+"The Fulcrum": [
+60,
+222
+],
+"The Ghastly Theatre": [
+5,
+315
+],
+"The Gluttonous Tide": [
+1,
+1271
+],
+"The Goddess Bound": [
+1,
+934
+],
+"The Goddess Scorned": [
+41.5,
+6
+],
+"The Golden Charlatan": [
+11751,
+61
+],
+"The Golden Rule": [
+2,
+409
+],
+"The Green Dream": [
+5,
+224
+],
+"The Green Nightmare": [
+59.7,
+245
+],
+"The Grey Spire": [
+2,
+789
+],
+"The Grey Wind": [
+15,
+528
+],
+"The Gull": [
+75,
+6902
+],
+"The Halcyon": [
+2,
+85
+],
+"The Hallowed Monarch": [
+15,
+1139
+],
+"The Hand of Phrecia": [
+10,
+766
+],
+"The Harvest": [
+1,
+837
+],
+"The Hateful Accuser": [
+7,
+1825
+],
+"The Hidden Blade": [
+19.2,
+65
+],
+"The Highwayman": [
+1,
+3232
+],
+"The Hungry Loop": [
+3,
+283
+],
+"The Ignomon": [
+1,
+1311
+],
+"The Immortal Will": [
+49,
+648
+],
+"The Infinite Pursuit": [
+1,
+55
+],
+"The Interrogation": [
+19,
+608
+],
+"The Iron Fortress": [
+149,
+381
+],
+"The Iron Mass": [
+8,
+30
+],
+"The Ivory Tower": [
+2,
+1176
+],
+"The Jinxed Juju": [
+3,
+3044
+],
+"The Light of Meaning": [
+15,
+6463
+],
+"The Living Blade": [
+5.4,
+72
+],
+"The Magnate": [
+8,
+1436
+],
+"The Monastery Bell": [
+1,
+1293
+],
+"The Oppressor": [
+1,
+1518
+],
+"The Overflowing Chalice": [
+1,
+2561
+],
+"The Pandemonius": [
+10,
+112
+],
+"The Pariah": [
+14,
+320
+],
+"The Perfect Form": [
+50,
+77
+],
+"The Poet's Pen": [
+10,
+420
+],
+"The Poised Prism": [
+1,
+686
+],
+"The Primordial Chain": [
+7,
+690
+],
+"The Princess": [
+1,
+1306
+],
+"The Queen's Hunger": [
+15,
+1092
+],
+"The Queller of Minds": [
+1,
+437
+],
+"The Rat Cage": [
+1,
+297
+],
+"The Red Dream": [
+30,
+460
+],
+"The Red Nightmare": [
+259.4,
+268
+],
+"The Red Trail": [
+2,
+97
+],
+"The Restless Ward": [
+1,
+1408
+],
+"The Retch": [
+6,
+196
+],
+"The Sacred Chalice": [
+3.6,
+39
+],
+"The Sands of Time": [
+20,
+778
+],
+"The Saviour": [
+340.6,
+47
+],
+"The Scales of Justice": [
+5,
+100
+],
+"The Scourge": [
+3,
+504
+],
+"The Screaming Eagle": [
+3,
+349
+],
+"The Searing Touch": [
+2,
+282
+],
+"The Selfish Shepherd": [
+1,
+491
+],
+"The Shattered Divinity": [
+50,
+829
+],
+"The Siege": [
+1,
+264
+],
+"The Snowblind Grace": [
+3,
+169
+],
+"The Sorrow of the Divine": [
+1,
+2569
+],
+"The Squire": [
+510.9,
+227
+],
+"The Stampede": [
+1192,
+239
+],
+"The Stormheart": [
+1,
+1059
+],
+"The Sundered Will": [
+3065,
+548
+],
+"The Supreme Truth": [
+9,
+503
+],
+"The Surging Thoughts": [
+48,
+1143
+],
+"The Surrender": [
+150,
+360
+],
+"The Sword of Ages": [
+240,
+460
+],
+"The Taming": [
+30,
+1954
+],
+"The Tempest Rising": [
+5,
+1478
+],
+"The Tempest's Liberation": [
+50,
+497
+],
+"The Tempestuous Steel": [
+1,
+1119
+],
+"The Three Dragons": [
+1,
+1627
+],
+"The Tides of Time": [
+1022,
+376
+],
+"The Torrent's Reclamation": [
+55,
+752
+],
+"The Trickster's Smile": [
+4,
+130
+],
+"The Unblinking Eye": [
+397,
+123
+],
+"The Unseen Hue": [
+6,
+2938
+],
+"The Untouched Soul": [
+3,
+360
+],
+"The Vertex": [
+3,
+305
+],
+"The Warden's Brand": [
+1,
+2311
+],
+"The Wasp Nest": [
+1,
+909
+],
+"The Whispering Ice": [
+1,
+527
+],
+"The Will of Esh": [
+12,
+1484
+],
+"The Will of Tul": [
+7,
+1372
+],
+"The Will of Uul-Netol": [
+5,
+1322
+],
+"The Will of Xoph": [
+10,
+1245
+],
+"The Winds of Fate": [
+851.5,
+35
+],
+"The Wise Oak": [
+3,
+871
+],
+"The Writhing Jar": [
+6,
+1149
+],
+"The Yielding Mortality": [
+45,
+1437
+],
+"Thief's Torment": [
+1,
+4140
+],
+"Thousand Ribbons": [
+8,
+1919
+],
+"Thousand Teeth Temu": [
+1,
+694
+],
+"Thread of Hope": [
+20,
+4990
+],
+"Three-step Assault": [
+1,
+1050
+],
+"Thrillsteel": [
+2,
+610
+],
+"Thunderfist": [
+7,
+284
+],
+"Thundersight": [
+3,
+300
+],
+"Tidebreaker": [
+38.6,
+236
+],
+"Timeclasp": [
+3,
+5484
+],
+"Tinkerskin": [
+2,
+391
+],
+"Titucius' Span": [
+1,
+906
+],
+"To Dust": [
+1,
+1445
+],
+"Tombfist": [
+1,
+1873
+],
+"Torchoak Step": [
+1,
+1794
+],
+"Touch of Anguish": [
+1,
+1083
+],
+"Transcendent Flesh": [
+2214,
+34
+],
+"Transcendent Mind": [
+90,
+53
+],
+"Transcendent Spirit": [
+1533,
+27
+],
+"Tremor Rod": [
+1,
+538
+],
+"Triad Grip": [
+1,
+2536
+],
+"Triumvirate Authority": [
+3,
+4589
+],
+"Trolltimber Spire": [
+1,
+846
+],
+"Trypanon": [
+1,
+354
+],
+"Tukohama's Fortress": [
+34,
+257
+],
+"Tulborn": [
+1,
+89
+],
+"Tulfall": [
+7,
+102
+],
+"Twyzel": [
+1,
+1610
+],
+"Ulaman's Gaze": [
+3,
+557
+],
+"Umbilicus Immortalis": [
+1,
+661
+],
+"Unending Hunger": [
+14,
+1135
+],
+"Ungil's Gauche": [
+1,
+1007
+],
+"Ungil's Harmony": [
+1,
+2202
+],
+"Unholy Accomplice": [
+2725,
+194
+],
+"United in Dream": [
+11,
+39
+],
+"Unlight Extant": [
+2,
+1277
+],
+"Unnatural Instinct": [
+553.6,
+1290
+],
+"Unwilling Embrace": [
+1,
+1972
+],
+"Unyielding Flame": [
+5,
+63
+],
+"Usurper's Penance": [
+4,
+348
+],
+"Utula's Hunger": [
+5,
+444
+],
+"Uul-Netol's Embrace": [
+3,
+63
+],
+"Uul-Netol's Kiss": [
+2,
+123
+],
+"Uul-Netol's Vow": [
+2044,
+442
+],
+"Uzaza's Meadow": [
+1703,
+68
+],
+"Uzaza's Mountain": [
+681.2,
+170
+],
+"Uzaza's Valley": [
+11921,
+35
+],
+"Vaal Caress": [
+3,
+274
+],
+"Valako's Sign": [
+3,
+584
+],
+"Valyrium": [
+3,
+1496
+],
+"Varunastra": [
+189.3,
+76
+],
+"Veil of Flesh": [
+3,
+1176
+],
+"Veil of the Night": [
+1,
+620
+],
+"Venarius' Astrolabe": [
+39,
+304
+],
+"Venopuncture": [
+1,
+590
+],
+"Ventor's Gamble": [
+3,
+21364
+],
+"Veruso's Ambition": [
+1,
+1273
+],
+"Veruso's Battering Rams": [
+1,
+1219
+],
+"Vessel of Vinktar": [
+2,
+888
+],
+"Victario's Acuity": [
+1,
+2542
+],
+"Victario's Charity": [
+1,
+1068
+],
+"Victario's Flight": [
+1,
+2363
+],
+"Victario's Influence": [
+1,
+2072
+],
+"Viridi's Veil": [
+7.6,
+640
+],
+"Vis Mortis": [
+1,
+1164
+],
+"Vivinsect": [
+11,
+1379
+],
+"Vix Lunaris": [
+2,
+127
+],
+"Vixen's Entrapment": [
+5,
+620
+],
+"Voice of the Storm": [
+32.8,
+177
+],
+"Voices": [
+0.8,
+1850
+],
+"Void Battery": [
+13,
+1938
+],
+"Voidbringer": [
+1,
+1433
+],
+"Voideye": [
+1,
+3421
+],
+"Voidfletcher": [
+13,
+687
+],
+"Voidforge": [
+1362,
+212
+],
+"Voidhome": [
+1,
+493
+],
+"Voidwalker": [
+3,
+586
+],
+"Volkuur's Guidance": [
+1,
+248
+],
+"Voll's Devotion": [
+9,
+314
+],
+"Voll's Protector": [
+1,
+127
+],
+"Voll's Vision": [
+2,
+1077
+],
+"Voltaxic Rift": [
+200,
+238
+],
+"Vorana's March": [
+15,
+587
+],
+"Vorana's Preparation": [
+15,
+105
+],
+"Vulconus": [
+3,
+1004
+],
+"Wake of Destruction": [
+2,
+575
+],
+"Wanderlust": [
+3,
+1024
+],
+"Warped Timepiece": [
+1,
+4276
+],
+"Warrior's Legacy": [
+14,
+358
+],
+"Watcher's Eye": [
+100,
+99319
+],
+"Waxen Soul": [
+24,
+539
+],
+"Wellwater Phylactery": [
+4,
+321
+],
+"Wheel of the Stormsail": [
+1,
+743
+],
+"Whispers of Infinity": [
+100,
+3076
+],
+"White Wind": [
+1,
+4753
+],
+"Wideswing": [
+1,
+713
+],
+"Widowhail": [
+5,
+469
+],
+"Widowmaker": [
+1,
+948
+],
+"Wildslash": [
+1,
+609
+],
+"Willclash": [
+1,
+1080
+],
+"Willowgift": [
+2,
+546
+],
+"Wilma's Requital": [
+3,
+1237
+],
+"Windripper": [
+8,
+291
+],
+"Winds of Change": [
+5,
+168
+],
+"Windscream": [
+10,
+1229
+],
+"Wine of the Prophet": [
+20777,
+54
+],
+"Wing of the Wyvern": [
+31,
+107
+],
+"Wings of Entropy": [
+1,
+916
+],
+"Winterheart": [
+1,
+1955
+],
+"Winterweave": [
+15,
+572
+],
+"Witchbane": [
+1,
+610
+],
+"Witchfire Brew": [
+2,
+931
+],
+"Witchhunter's Judgment": [
+1,
+132
+],
+"Woespike": [
+120,
+274
+],
+"Wondertrap": [
+3,
+3652
+],
+"Wraithlord": [
+14,
+529
+],
+"Wreath of Phrecia": [
+1,
+599
+],
+"Wurm's Molt": [
+1,
+3118
+],
+"Wyrmsign": [
+1,
+329
+],
+"Xirgil's Crank": [
+13,
+518
+],
+"Xoph's Blood": [
+37.4,
+211
+],
+"Xoph's Heart": [
+5,
+472
+],
+"Xoph's Inception": [
+1,
+20
+],
+"Xoph's Nurture": [
+1,
+52
+],
+"Yaomac's Accord": [
+7,
+160
+],
+"Ylfeban's Trickery": [
+2,
+616
+],
+"Ynda's Stand": [
+1703,
+144
+],
+"Yoke of Suffering": [
+54,
+1261
+],
+"Yriel's Fostering": [
+2,
+483
+],
+"Zahndethus' Cassock": [
+1.1,
+2308
+],
+"Zana's Ingenuity": [
+50,
+10760
+],
+"Zeel's Amplifier": [
+1,
+1538
+],
+"Zerphi's Heart": [
+25,
+109
+],
+"Zerphi's Last Breath": [
+8,
+260
+]
+}
+}
