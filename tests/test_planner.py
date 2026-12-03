@@ -104,3 +104,27 @@ def test_exalt_slam_used_when_cheaper(data):
     chaos_only = solve(CraftModel(data, m, PriceBook({"Chaos Orb": 1.0, "Orb of Alchemy": 0.2})), 3.0, "white")
     mixed = solve(CraftModel(data, m, PriceBook(cheap)), 3.0, "white")
     assert mixed.expected_cost < chaos_only.expected_cost
+
+
+def test_every_action_is_a_full_distribution(data):
+    """Each action's outcome probabilities sum to 1 in every reachable state (CraftModel asserts this)."""
+    from poecraft.solver import _graph
+    m = match_item(parse_item_text(ITEM, data), data)
+    prices = {n: 1.0 for n in ("Chaos Orb", "Exalted Orb", "Orb of Annulment", "Orb of Scouring", "Orb of Alchemy",
+                               "Orb of Transmutation", "Orb of Alteration", "Orb of Augmentation", "Regal Orb",
+                               "Foulborn Exalted Orb", "Foulborn Regal Orb", "Foulborn Orb of Augmentation",
+                               "Farric Wolf Alpha", "Farric Lynx Alpha", "Craicic Croaker", "Fracturing Orb")}
+    states, acts = _graph(CraftModel(data, m, PriceBook(prices)), 10.0)
+    names = {a.name for a in acts.values() for a in a}
+    assert any(n.startswith("Beast:") for n in names) and "Fracturing Orb" in names
+    for a_list in acts.values():
+        for a in a_list:
+            assert abs(sum(a.outcomes.values()) - 1.0) < 1e-9
+
+
+def test_foulborn_cuts_low_tiers(data):
+    m = match_item(parse_item_text(ITEM, data), data)
+    model = CraftModel(data, m, PriceBook({}))
+    W = model._foulborn()
+    life = 0  # requirement 0 is the Life group: Life2 is acceptable, Life1 is the lower tier
+    assert W.good[life] == model.w0.good[life] and W.bad[life] == 0

@@ -25,7 +25,7 @@ from pathlib import Path
 from dataclasses import dataclass, field
 
 from .gamedata import Base, GameData, Mod
-from .requirements import MatchResult, Requirement, _better_or_equal
+from .requirements import MatchResult, Requirement, _better_or_equal, ranges
 
 ABSENT, GOOD, BAD, CRAFTED, FRACTURED = 0, 1, 2, 3, 4
 STATUS_NAMES = {ABSENT: "missing", GOOD: "hit", BAD: "low tier", CRAFTED: "bench", FRACTURED: "fractured"}
@@ -121,6 +121,8 @@ class CraftModel:
         return ("N", tuple(st), 0, 0)
 
     def is_goal(self, s: State) -> bool:
+        if s == DEAD:
+            return False
         key = ("goal", s[1])
         hit = self._cache.get(key)
         if hit is None:
@@ -156,6 +158,8 @@ class CraftModel:
         return p + q
 
     def describe(self, s: State) -> str:
+        if s == DEAD:
+            return "Ruined (a wrong mod was fractured)"
         rarity, st, jp, js = s
         parts = [{"N": "Normal", "M": "Magic", "R": "Rare"}[rarity]]
         for info, x in zip(self.reqs, st):
@@ -229,11 +233,11 @@ class CraftModel:
         _, st, _, _ = s
         return (rarity, tuple(FRACTURED if x == FRACTURED else ABSENT for x in st), 0, 0)
 
-    def remove_random(self, s: State) -> Dist:
+    def remove_random(self, s: State, keep_crafted: bool = False) -> Dist:
         rarity, st, jp, js = s
         opts: list[State] = []
         for i, x in enumerate(st):
-            if x in (GOOD, BAD, CRAFTED):
+            if x in (GOOD, BAD) or (x == CRAFTED and not keep_crafted):
                 opts.append((rarity, _set(st, i, ABSENT), jp, js))
         opts += [(rarity, st, jp - 1, js)] * jp
         opts += [(rarity, st, jp, js - 1)] * js
@@ -249,14 +253,19 @@ class CraftModel:
         key = ("actions", s)
         if key in self._cache:
             return self._cache[key]
+        if s == DEAD:
+            return []
         rarity, st, jp, js = s
         pb = self.prices
         acts: list[Action] = []
         has_crafted = CRAFTED in st
+        influenced = bool(self.match.influences)
 
         def act(name: str, outcomes: Dist, currency: dict[str, float]) -> None:
             if not outcomes:
                 return
+            total = sum(outcomes.values())
+            assert abs(total - 1.0) < 1e-6, f"{name}: outcome probabilities sum to {total}"
             cost = pb.cost(currency)
             if cost is None:
                 return
@@ -286,6 +295,13 @@ class CraftModel:
             act("Orb of Scouring", {self.cleared(s, "N"): 1.0}, {"Orb of Scouring": 1})
         else:  # rare
             act("Chaos Orb", self._reroll_rare(s), {"Chaos Orb": 1})
+            if influenced and any("influence_mod" in m.tags for m, _ in self.pool):
+                fkey = ("harvest", self.cleared(s, "R"), "influence_mod")
+                if fkey not in self._cache:
+                    first = self.add_random(self.cleared(s, "R"), self._tag_weights("influence_mod"))
+                    self._cache[fkey] = self.fill_to(first, self.rare_count) if first else {}
+                act("Harvest: reforge with an influence mod", self._cache[fkey],
+                    {"Primal Crystallised Lifeforce": 5000, "Sacred Crystallised Lifeforce": 1})
             if not self.is_jewel:
                 for ess, mod in self._essences():
                     act(ess, self._essence_outcome(s, mod), {ess: 1})
@@ -302,6 +318,50 @@ class CraftModel:
                 if p < self.limit("R") and any(x in (GOOD, BAD) for i, x in enumerate(st) if self.reqs[i].side == "Suffix"):
                     act("Lock suffixes on the bench, then Orb of Scouring",
                         {self._scour_side(s, "Prefix"): 1.0}, {**lock_cost, "Orb of Scouring": 1})
+
+        # Foulborn currency: like the normal orb, but the lower tiers of every mod can't roll.
+        Wf = self._foulborn()
+        if rarity == "M":
+            p, q = self.counts(s)
+            if p < 1 or q < 1:
+                act("Foulborn Orb of Augmentation", self.add_random(s, Wf), {"Foulborn Orb of Augmentation": 1})
+            act("Foulborn Regal Orb", self.add_random(("R",) + s[1:], Wf), {"Foulborn Regal Orb": 1})
+            # Beastcraft an imprint first, so a Regal that misses can be undone.
+            act("Imprint (Craicic Croaker), then Regal Orb", self._imprint_regal(s), {
+                "Craicic Croaker": 1, ANY_RARE_BEAST: 3, "Regal Orb": 1})
+        if rarity == "R":
+            act("Foulborn Exalted Orb", self.add_random(s, Wf), {"Foulborn Exalted Orb": 1})
+
+            # Harvest: reforge with a guaranteed mod of one tag.
+            for tag, cost in self._harvest_tags():
+                fkey = ("harvest", self.cleared(s, "R"), tag)
+                if fkey not in self._cache:
+                    first = self.add_random(self.cleared(s, "R"), self._tag_weights(tag))
+                    self._cache[fkey] = self.fill_to(first, self.rare_count) if first else {}
+                act(f"Harvest: reforge with a {HARVEST_TAG_NAMES[tag]} mod", self._cache[fkey], cost)
+            # Harvest: add a mod of one tag and remove another random mod (non-influenced items only).
+            if not influenced and self.n_mods(s) > 0:
+                for tag, cost in self._harvest_tags(augment=True):
+                    out: Dist = defaultdict(float)
+                    for s1, p1 in self.remove_random(s, keep_crafted=True).items():
+                        adds = self.add_random(s1, self._tag_weights(tag)) or {s1: 1.0}  # no room: only the removal
+                        for s2, p2 in adds.items():
+                            out[s2] += p1 * p2
+                    act(f"Harvest: add a {HARVEST_TAG_NAMES[tag]} mod, remove another", dict(out), cost)
+
+            # Beastcrafting: add a mod to one side and remove a random mod from the other.
+            p, q = self.counts(s)
+            lim = self.limit("R")
+            if p < lim and self._side_has_removable(s, "Suffix") is not None:
+                act("Beast: add a prefix, remove a random suffix (Farric Wolf Alpha)",
+                    self._swap_side(s, add="Prefix"), {"Farric Wolf Alpha": 1, ANY_RARE_BEAST: 3})
+            if q < lim and self._side_has_removable(s, "Prefix") is not None:
+                act("Beast: add a suffix, remove a random prefix (Farric Lynx Alpha)",
+                    self._swap_side(s, add="Suffix"), {"Farric Lynx Alpha": 1, ANY_RARE_BEAST: 3})
+
+            # Fracturing Orb: locks one random mod forever (rare, 4+ mods, not influenced).
+            if not influenced and FRACTURED not in st and self.n_mods(s) >= 4:
+                act("Fracturing Orb", self._fracture(s), {"Fracturing Orb": 1})
 
         # Bench crafts: one crafted mod at a time, into a free slot of its side.
         if rarity in ("M", "R") and not has_crafted:
@@ -361,6 +421,107 @@ class CraftModel:
         out = [(c, W) for sc, c, W in scored[:keep] if sc > 0]
         self._cache["fossils"] = out
         return out
+
+    def _tag_weights(self, tag: str) -> "Weights":
+        key = ("tagw", tag)
+        if key not in self._cache:
+            self._cache[key] = self.weights(lambda m: 1.0 if tag in m.tags else 0.0)
+        return self._cache[key]
+
+    def _side_weights(self, side: str) -> "Weights":
+        key = ("sidew", side)
+        if key not in self._cache:
+            self._cache[key] = self.weights(lambda m: 1.0 if m.affix == side else 0.0)
+        return self._cache[key]
+
+    def _foulborn(self) -> "Weights":
+        """Foulborn currency counts as 30 Memory Strands: only the top tiers of each mod can roll.
+        PoE wiki (Memory Strands): rollable = floor(100 / (2.5 * strands + 147.5) * (tiers - 1)) + 1."""
+        if "foulborn" not in self._cache:
+            groups: dict[tuple[str, str], list[Mod]] = defaultdict(list)
+            for m, _ in self.pool:
+                groups[(m.group, m.affix)].append(m)
+            allowed = set()
+            for mods in groups.values():
+                mods = sorted(mods, key=lambda m: (m.level, [r[0] for ln in m.lines for r in ranges(ln)]), reverse=True)
+                n = int(100 / (2.5 * FOULBORN_STRANDS + 147.5) * (len(mods) - 1)) + 1
+                allowed.update(m.id for m in mods[:n])
+            self._cache["foulborn"] = self.weights(lambda m: 1.0 if m.id in allowed else 0.0)
+        return self._cache["foulborn"]
+
+    def _harvest_tags(self, augment: bool = False) -> list[tuple[str, dict[str, float]]]:
+        """Harvest tags that at least one requirement mod carries, with their lifeforce cost."""
+        key = ("harvest_tags", augment)
+        if key not in self._cache:
+            req_tags = set()
+            for info in self.reqs:
+                if not info.req.bench_only:
+                    for m, _ in self.pool:
+                        if m.id in info.req.acceptable:
+                            req_tags.update(m.tags)
+            table = HARVEST_AUGMENT if augment else HARVEST_REFORGE
+            self._cache[key] = [(t, c) for t, c in table.items() if t in req_tags]
+        return self._cache[key]
+
+    def _imprint_regal(self, s: State) -> Dist:
+        """Regal with an imprint taken first: keep the result if it added a wanted mod, else restore."""
+        out: Dist = defaultdict(float)
+        before = sum(x == GOOD for x in s[1])
+        for ns, p in self.add_random(("R",) + s[1:]).items():
+            if sum(x == GOOD for x in ns[1]) > before:
+                out[ns] += p
+            else:
+                out[s] += p
+        return dict(out)
+
+    def _side_has_removable(self, s: State, side: str):
+        """Some removable mod on this side, or None."""
+        _, st, jp, js = s
+        if (jp if side == "Prefix" else js) > 0:
+            return True
+        return next((i for i, x in enumerate(st) if self.reqs[i].side == side and x in (GOOD, BAD, CRAFTED)), None)
+
+    def _remove_side(self, s: State, side: str) -> Dist:
+        rarity, st, jp, js = s
+        opts: list[State] = []
+        for i, x in enumerate(st):
+            if self.reqs[i].side == side and x in (GOOD, BAD, CRAFTED):
+                opts.append((rarity, _set(st, i, ABSENT), jp, js))
+        if side == "Prefix":
+            opts += [(rarity, st, jp - 1, js)] * jp
+        else:
+            opts += [(rarity, st, jp, js - 1)] * js
+        if not opts:
+            return {}
+        out: Dist = defaultdict(float)
+        for ns in opts:
+            out[ns] += 1 / len(opts)
+        return dict(out)
+
+    def _swap_side(self, s: State, add: str) -> Dist:
+        remove = "Suffix" if add == "Prefix" else "Prefix"
+        out: Dist = defaultdict(float)
+        W = self._side_weights(add)
+        for s1, p1 in self._remove_side(s, remove).items():
+            for s2, p2 in (self.add_random(s1, W) or {s1: 1.0}).items():
+                out[s2] += p1 * p2
+        return dict(out)
+
+    def _fracture(self, s: State) -> Dist:
+        """A random non-crafted mod becomes fractured. Fracturing anything unwanted ruins the base."""
+        rarity, st, jp, js = s
+        n = sum(1 for x in st if x in (GOOD, BAD)) + jp + js
+        if n == 0:
+            return {}
+        out: Dist = defaultdict(float)
+        for i, x in enumerate(st):
+            if x == GOOD:
+                out[(rarity, _set(st, i, FRACTURED), jp, js)] += 1 / n
+            elif x == BAD:
+                out[DEAD] += 1 / n
+        if jp + js:
+            out[DEAD] += (jp + js) / n
+        return dict(out)
 
     def _scour_side(self, s: State, side: str) -> State:
         """Remove every non-fractured mod on one side (the other side is locked by a metamod)."""
@@ -436,6 +597,32 @@ def _lock_cost(item_class: str) -> dict[str, float]:
     return {"Divine Orb": 4, "Blessed Orb": 4}
 
 
+DEAD: State = ("X", (), 0, 0)  # a base ruined by fracturing the wrong mod; only "buy a new base" is left
+ANY_RARE_BEAST = "Any rare beast"
+FOULBORN_STRANDS = 30  # PoE wiki: Foulborn currency counts as +30 Memory Strands
+
+# Harvest tag -> PoB mod tag, and lifeforce costs (PoEDB Horticrafting, 3.30).
+HARVEST_TAG_NAMES = {
+    "fire": "Fire", "cold": "Cold", "lightning": "Lightning", "physical": "Physical", "life": "Life",
+    "defences": "Defence", "chaos": "Chaos", "attack": "Attack", "caster": "Caster", "speed": "Speed",
+    "critical": "Critical", "minion": "Minion", "elemental": "Elemental", "attribute": "Attribute",
+    "mana": "Mana", "drop": "Drop",
+}
+_W, _V, _P, _R, _S = ("Wild Crystallised Lifeforce", "Vivid Crystallised Lifeforce", "Primal Crystallised Lifeforce",
+                      "Crystallised Rancour", "Sacred Crystallised Lifeforce")
+HARVEST_REFORGE: dict[str, dict[str, float]] = {
+    "fire": {_W: 50}, "cold": {_V: 50}, "lightning": {_P: 50}, "physical": {_V: 50}, "life": {_W: 75},
+    "defences": {_P: 75}, "chaos": {_V: 100}, "attack": {_W: 75}, "caster": {_P: 75}, "speed": {_V: 150},
+    "critical": {_P: 150}, "minion": {_P: 200, _R: 3}, "elemental": {_W: 200, _R: 1},
+    "attribute": {_V: 200, _R: 2}, "mana": {_P: 200, _R: 2}, "drop": {_V: 200, _R: 1},
+}
+HARVEST_AUGMENT: dict[str, dict[str, float]] = {
+    "fire": {_W: 15000, _S: 1}, "cold": {_V: 15000, _S: 1}, "lightning": {_P: 15000, _S: 1},
+    "physical": {_V: 15000, _S: 1}, "life": {_W: 17500, _S: 1}, "defences": {_P: 17500, _S: 1},
+    "chaos": {_V: 17500, _S: 1}, "attack": {_W: 17500, _S: 1}, "caster": {_P: 17500, _S: 1},
+    "speed": {_V: 20000, _S: 1}, "critical": {_P: 20000, _S: 1},
+}
+
 RESONATORS = {1: "Primitive Chaotic Resonator", 2: "Potent Chaotic Resonator", 3: "Powerful Chaotic Resonator",
               4: "Prime Chaotic Resonator"}
 
@@ -493,6 +680,8 @@ class PriceBook:
     def price(self, name: str) -> float | None:
         if name in self.prices:
             return self.prices[name]
+        if name == ANY_RARE_BEAST:  # filler beasts for a recipe; poe.ninja lists most at about 1c
+            return 1.0
         if name.startswith("Bench:") and self.bench_default is not None:
             self.missing.add(name)
             return self.bench_default
