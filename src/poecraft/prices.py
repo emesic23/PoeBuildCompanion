@@ -36,6 +36,12 @@ def fetch_exchange(league: str, kind: str) -> dict[str, float]:
     return {names.get(line["id"], line["id"]): float(line["primaryValue"]) for line in j.get("lines", [])}
 
 
+def fetch_stash(league: str, kind: str) -> dict[str, float]:
+    """Stash-listing prices in chaos for one item overview (Beast, ...), keyed by name."""
+    j = _get(f"{NINJA}/stash/current/item/overview?league={urllib.parse.quote(league)}&type={kind}")
+    return {line["name"]: float(line["chaosValue"]) for line in j.get("lines", [])}
+
+
 def fetch_bases(league: str) -> dict[str, float]:
     """Base type prices keyed "Name|ilvl|influence" (influence lowercased, '' for none)."""
     j = _get(f"{NINJA}/stash/current/item/overview?league={urllib.parse.quote(league)}&type=BaseType")
@@ -49,8 +55,9 @@ def fetch_bases(league: str) -> dict[str, float]:
 def fetch_snapshot(league: str | None = None) -> dict:
     league = league or current_league()
     currency: dict[str, float] = {}
-    for kind in ("Currency", "Essence"):
+    for kind in ("Currency", "Essence", "Fossil", "Resonator"):
         currency.update(fetch_exchange(league, kind))
+    currency.update(fetch_stash(league, "Beast"))
     return {
         "league": league,
         "source": "poe.ninja",

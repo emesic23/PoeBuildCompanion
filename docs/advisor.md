@@ -8,7 +8,7 @@ buy up to big-ticket uniques. Every number is Path of Building's own calculation
 
 ```
 pip install -e .
-poecraft-advisor            # then open http://127.0.0.1:8765
+poecraft-advisor            # then open http://127.0.0.1:8765 (Craft planner tab at /craft)
 poecraft-advisor --league Covens --port 8765
 ```
 

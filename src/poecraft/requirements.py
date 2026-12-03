@@ -77,7 +77,8 @@ class MatchResult:
     influences: tuple[str, ...]
     requirements: list[Requirement] = field(default_factory=list)
     unmatched: list[str] = field(default_factory=list)
-    pool: list[tuple[Mod, int]] = field(default_factory=list)
+    pool: list[tuple[Mod, float]] = field(default_factory=list)
+    extra_tags: tuple[str, ...] = ()  # item tags beyond the base's (a cluster jewel's skill)
 
 
 def _fits(mod: Mod, item_lines: list[str]) -> float:
@@ -124,9 +125,12 @@ def match_item(item: ParsedItem, data: GameData, ilvl: int | None = None, slack:
         raise ValueError(f"unknown base type: {item.base_name!r}")
     ilvl = ilvl or item.item_level or 86
     influences = tuple(i for i in item.influences if i in ("shaper", "elder", "crusader", "redeemer", "hunter", "warlord"))
-    pool = data.mod_pool(base, ilvl, influences)
+    extra: tuple[str, ...] = ()
+    if base.mod_source == "cluster":
+        extra = data.cluster_tags(item.cluster_skill, [ln.text for ln in item.lines if ln.kind == "enchant"])
+    pool = data.mod_pool(base, ilvl, influences, extra)
     # Tiers above the item level still identify the line, so index the pool at max level.
-    full_pool = data.mod_pool(base, 100, influences)
+    full_pool = data.mod_pool(base, 100, influences, extra)
     bench = data.bench_for(base)
 
     index: dict[str, list[Mod]] = {}
@@ -139,7 +143,7 @@ def match_item(item: ParsedItem, data: GameData, ilvl: int | None = None, slack:
     for mod in bench:
         bench_index.setdefault(skeleton(mod.lines[0]), []).append(mod)
 
-    result = MatchResult(base, ilvl, influences, pool=pool)
+    result = MatchResult(base, ilvl, influences, pool=pool, extra_tags=extra)
     texts = [ln.text for ln in item.explicits]
     kinds = [ln.kind for ln in item.explicits]
     used = [False] * len(texts)
@@ -150,6 +154,10 @@ def match_item(item: ParsedItem, data: GameData, ilvl: int | None = None, slack:
             continue
         from_bench = kinds[i] == "crafted"
         cands = (bench_index if from_bench else index).get(skels[i], [])
+        if not cands and not from_bench and skels[i] in bench_index:
+            # No mod rolls this line (PoB often drops the {crafted} marker): it must come from the bench.
+            from_bench = True
+            cands = bench_index[skels[i]]
         best: tuple[float, int, Mod, list[int]] | None = None
         for mod in cands:
             # Find the item lines for every line of a (possibly multi-line) mod.

@@ -62,8 +62,11 @@ def _exact_reroll_hit_chance(pool, wanted, runs=200_000, seed=0):
                 n = k
                 break
         groups, pre, suf, got = set(), 0, 0, set()
-        for _ in range(n):
-            cand = [(m, w) for m, w in pool if m.group not in groups and ((m.affix == "Prefix" and pre < 3) or (m.affix == "Suffix" and suf < 3))]
+        for k in range(n):
+            # A rare always has a prefix and a suffix: the first two draws fill one of each.
+            side = "Prefix" if k == 0 else "Suffix" if k == 1 else None
+            cand = [(m, w) for m, w in pool if m.group not in groups and (side is None or m.affix == side)
+                    and ((m.affix == "Prefix" and pre < 3) or (m.affix == "Suffix" and suf < 3))]
             x = rng.random() * sum(w for _, w in cand)
             for m, w in cand:
                 x -= w
@@ -104,3 +107,52 @@ def test_exalt_slam_used_when_cheaper(data):
     chaos_only = solve(CraftModel(data, m, PriceBook({"Chaos Orb": 1.0, "Orb of Alchemy": 0.2})), 3.0, "white")
     mixed = solve(CraftModel(data, m, PriceBook(cheap)), 3.0, "white")
     assert mixed.expected_cost < chaos_only.expected_cost
+
+
+def test_every_action_is_a_full_distribution(data):
+    """Each action's outcome probabilities sum to 1 in every reachable state (CraftModel asserts this)."""
+    from poecraft.solver import _graph
+    m = match_item(parse_item_text(ITEM, data), data)
+    prices = {n: 1.0 for n in ("Chaos Orb", "Exalted Orb", "Orb of Annulment", "Orb of Scouring", "Orb of Alchemy",
+                               "Orb of Transmutation", "Orb of Alteration", "Orb of Augmentation", "Regal Orb",
+                               "Foulborn Exalted Orb", "Foulborn Regal Orb", "Foulborn Orb of Augmentation",
+                               "Farric Wolf Alpha", "Farric Lynx Alpha", "Craicic Croaker", "Fracturing Orb")}
+    states, acts = _graph(CraftModel(data, m, PriceBook(prices)), 10.0)
+    names = {a.name for a in acts.values() for a in a}
+    assert any(n.startswith("Beast:") for n in names) and "Fracturing Orb" in names
+    for a_list in acts.values():
+        for a in a_list:
+            assert abs(sum(a.outcomes.values()) - 1.0) < 1e-9
+
+
+def test_foulborn_cuts_low_tiers(data):
+    m = match_item(parse_item_text(ITEM, data), data)
+    model = CraftModel(data, m, PriceBook({}))
+    W = model._foulborn()
+    life = 0  # requirement 0 is the Life group: Life2 is acceptable, Life1 is the lower tier
+    assert W.good[life] == model.w0.good[life] and W.bad[life] == 0
+
+
+def test_rare_reforge_has_both_sides(data):
+    m = match_item(parse_item_text(ITEM, data), data)
+    model = CraftModel(data, m, PriceBook({}))
+    for s, p in model._reroll_rare(model.start_state()).items():
+        assert min(model.counts(s)) >= 1
+    assert sum(model._reroll_rare(model.start_state()).values()) == pytest.approx(1.0)
+
+
+def test_generation_weight_multiplies_spawn_weight():
+    m = Mod("A", "Prefix", "", ("x",), 1, "g", ("wand", "default"), (1000, 0), ("attack",),
+            gen_keys=("wand", "default"), gen_vals=(50, 100))
+    assert m.weight_for(frozenset({"wand"})) == 500
+    assert m.weight_for(frozenset({"default"})) == 0
+
+
+def test_bench_only_line_without_crafted_marker():
+    bench = Mod("Bench0", "Suffix", "of Craft", ("+(13-15)% to Fire and Chaos Resistances",), 81, "FireChaos", (), (), ())
+    from poecraft.gamedata import BenchCraft
+    base = Base("Test Ring", "Ring", None, frozenset({"ring", "default"}), {}, None)
+    d = GameData({**{x.id: x for x in MODS}, bench.id: bench}, {"explicit": MODS, "jewel": [], "abyss": []},
+                 {"Test Ring": base}, [], [BenchCraft(bench, frozenset({"Ring"}))])
+    m = match_item(parse_item_text(ITEM + "+15% to Fire and Chaos Resistances\n", d), d)
+    assert not m.unmatched and m.requirements[-1].bench_only

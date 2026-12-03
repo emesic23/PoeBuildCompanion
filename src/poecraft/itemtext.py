@@ -28,6 +28,9 @@ _HEADER_KEYS = (
     "Weapon Range", "Stack Size", "Note", "Corrupted", "Mirrored", "Split", "Unidentified", "Synthesised Item",
     "Fractured Item", "League",
 )
+# A cluster jewel's enchantments come with the base (passive count, sockets, what the small passives grant).
+_CLUSTER_ENCHANT = re.compile(r"^(Adds \d+ Passive Skills|\d+ Added Passive Skills? (are|is a) Jewel Sockets?|"
+                              r"Added Small Passive Skills grant: )")
 _HEADER = re.compile(rf"^(?:{'|'.join(re.escape(k) for k in _HEADER_KEYS)})\s*:")
 
 
@@ -46,6 +49,7 @@ class ParsedItem:
     influences: tuple[str, ...]
     lines: list[ModLine] = field(default_factory=list)
     corrupted: bool = False
+    cluster_skill: str | None = None  # PoB's "Cluster Jewel Skill" key, e.g. affliction_minion_damage
 
     @property
     def explicits(self) -> list[ModLine]:
@@ -114,6 +118,7 @@ def parse_item_text(text: str, data: GameData | None = None) -> ParsedItem:
     game_format = any(ln.startswith("--------") for ln in lines)
     corrupted = False
     section_has_implicit = False
+    cluster_skill = None
 
     rest = lines[i:]
     for ln in rest:
@@ -131,6 +136,9 @@ def parse_item_text(text: str, data: GameData | None = None) -> ParsedItem:
             continue
         if ln.startswith("Implicits:"):
             implicit_count = int(ln.split(":", 1)[1].strip() or 0)
+            continue
+        if ln.startswith("Cluster Jewel Skill:"):
+            cluster_skill = ln.split(":", 1)[1].strip()
             continue
         if ln == "Corrupted":
             corrupted = True
@@ -150,6 +158,8 @@ def parse_item_text(text: str, data: GameData | None = None) -> ParsedItem:
                 implicit_count -= 1
             else:
                 kind = marker if marker in ("crafted", "fractured", "enchant") else "explicit"
+        if "Cluster Jewel" in base_name and _CLUSTER_ENCHANT.match(text_):
+            kind = "enchant"
         out.append(ModLine(text_, kind))
 
-    return ParsedItem(rarity, name, base_name, ilvl, tuple(influences), out, corrupted)
+    return ParsedItem(rarity, name, base_name, ilvl, tuple(influences), out, corrupted, cluster_skill)

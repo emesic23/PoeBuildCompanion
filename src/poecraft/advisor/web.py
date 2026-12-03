@@ -53,8 +53,13 @@ class State:
 
 
 def create_app(league: str = "Covens", snapshot: str | None = None) -> FastAPI:
-    app = FastAPI(title="PoE build advisor")
+    app = FastAPI(title="PoE build companion")
     state = State(league, snapshot)
+
+    # Craft planner tab (/craft, /api/craft/*). It uses its own price snapshot format, so it fetches its own prices.
+    from ..craftweb import create_router as craft_router
+
+    app.include_router(craft_router(league, None))
     run_lock = threading.Lock()  # one PoB instance: one job at a time
 
     @app.get("/")

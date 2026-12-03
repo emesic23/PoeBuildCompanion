@@ -11,17 +11,13 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-import urllib.parse
 from pathlib import Path
 
 from . import pob
-from .craftmodel import CraftModel, PriceBook
 from .gamedata import default_cache_dir, load_gamedata
 from .itemtext import parse_item_text
-from .prices import base_options, fetch_snapshot, load_snapshot
-from .requirements import match_item
-from .solver import Infeasible, Plan, q_values, solve
-from .trade import build_query
+from .planner import PlanReport, plan_item
+from .prices import fetch_snapshot, load_snapshot
 
 
 def _fmt(c: float, divine: float | None) -> str:
@@ -59,106 +55,50 @@ def _item_text(args) -> str:
     return items[args.item - 1].text
 
 
-def _min_ilvl(match) -> int:
-    """Lowest item level at which every requirement can still roll at an acceptable tier."""
-    need = 1
-    for r in match.requirements:
-        if r.bench_only:
-            continue
-        lv = [m.level for m, _ in match.pool if m.id in r.acceptable]
-        need = max(need, min(lv) if lv else r.matched.level)
-    return need
-
-
 def cmd_plan(args) -> int:
     data = load_gamedata(Path(args.cache) if args.cache else None)
     item = parse_item_text(_item_text(args), data)
-    match = match_item(item, data, slack=args.slack)
     snap = load_snapshot(Path(args.prices) if args.prices else None, args.league, Path(args.cache or default_cache_dir()))
-    league = args.league or snap.get("league", "Standard")
-    divine = snap["currency"].get("Divine Orb")
-    book = PriceBook(snap["currency"], bench_default=args.bench_default)
-
-    print(f"Target: {item.name} ({match.base.name}, item level {item.item_level or '?'}"
-          f"{', ' + '/'.join(match.influences) if match.influences else ''})")
-    print(f"Prices: {snap.get('source', '?')}, {league}, {snap.get('fetched_utc', '?')}")
+    rep = plan_item(item, data, snap, league=args.league, slack=args.slack, allow_missing=args.allow_missing,
+                    base_price=args.base_price, bench_default=args.bench_default)
+    divine = rep.divine
+    m = rep.match
+    print(f"Target: {item.name} ({m.base.name}, item level {item.item_level or '?'}"
+          f"{', ' + '/'.join(m.influences) if m.influences else ''})")
+    print(f"Prices: {rep.prices_source}, {rep.league}, {rep.prices_as_of}")
     print("\nRequirements (this tier or better):")
-    side_total = {"Prefix": 0, "Suffix": 0}
-    for m, w in match.pool:
-        side_total[m.affix] += w
-    for r in match.requirements:
-        w = sum(wt for m, wt in match.pool if m.id in r.acceptable)
-        how = "bench craft" if r.bench_only else f"weight {w:,} of {side_total[r.affix]:,}"
-        print(f"  {r.affix[0]}  {r.label:60.60}  ({how})")
-    for line in match.unmatched:
+    for r in rep.requirements():
+        how = "bench craft" if r["bench"] else f"weight {r['weight']:,.0f} of {r['sideWeight']:,.0f}"
+        print(f"  {r['side'][0]}  {r['line']:60.60}  ({how})")
+    for line in m.unmatched:
         print(f"  ?  {line}  (no rollable mod found; ignored)")
-
-    q = build_query(match)
-    link = f"https://www.pathofexile.com/trade/search/{urllib.parse.quote(league)}?q={urllib.parse.quote(json.dumps(q, separators=(',', ':')))}"
     print("\nBuy it: " + (_fmt(args.buy_price, divine) + " (your price)" if args.buy_price is not None else "not priced yet"))
-    print(f"  Trade search: {link}")
-
-    # Starting bases: every listed white base of this type at a usable item level.
-    need = _min_ilvl(match)
-    options = base_options(snap, match.base.name, need, match.influences)
-    if args.base_price is not None:
-        options = [(item.item_level or 86, args.base_price)]
-    if not options:
-        print(f"\nNo price for a {match.base.name} base at item level {need}+; pass --base-price.")
-        return 1
-
-    best: Plan | None = None
-    best_ilvl = 0
-    seen_prices = set()
-    for ilvl, price in options:
-        if (price, min(ilvl, 86)) in seen_prices:
-            continue
-        seen_prices.add((price, min(ilvl, 86)))
-        m = match_item(item, data, ilvl=ilvl, slack=args.slack)
-        model = CraftModel(data, m, book)
-        try:
-            plan = solve(model, price, f"white {match.base.name} ilvl {ilvl}")
-        except Infeasible:
-            continue
-        if best is None or plan.expected_cost < best.expected_cost:
-            best, best_ilvl = plan, ilvl
-    if best is None:
-        print("\nCan't be crafted with the methods modeled so far (Chaos, Essence, Alt/Aug/Regal, Exalt, Annul, bench).")
-        return 0
-
-    _print_plan(best, divine, book)
+    print(f"  Trade search: {rep.trade_link}")
+    for n in rep.notes:
+        print(f"\n{n}")
+    if rep.plan is None:
+        print(f"\n{rep.error}")
+        return 1 if "price" in (rep.error or "") else 0
+    _print_plan(rep, divine)
     if args.buy_price is not None:
-        verdict = "Buy it" if args.buy_price <= best.expected_cost else "Craft it"
-        print(f"\nVerdict: {verdict} ({_fmt(args.buy_price, divine)} to buy vs about {_fmt(best.expected_cost, divine)} to craft).")
+        verdict = "Buy it" if args.buy_price <= rep.plan.expected_cost else "Craft it"
+        print(f"\nVerdict: {verdict} ({_fmt(args.buy_price, divine)} to buy vs about {_fmt(rep.plan.expected_cost, divine)} to craft).")
     return 0
 
 
-def _print_plan(plan: Plan, divine: float | None, book: PriceBook) -> None:
-    model = plan.model
+def _print_plan(rep: PlanReport, divine: float | None) -> None:
+    plan = rep.plan
     print(f"\nCheapest craft found: start from a {plan.start_label} ({_fmt(plan.base_price, divine)})")
     print(f"  Expected total cost: {_fmt(plan.expected_cost, divine)}")
-    def spend(t: tuple[str, float]) -> float:
-        unit = plan.base_price if t[0] == "base" else (book.price(t[0]) or 0.0)
-        return t[1] * unit
-
-    used = sorted(((n, c) for n, c in plan.usage.items() if c >= 0.01), key=spend, reverse=True)
     print("  Expected currency used:")
-    for name, count in used:
-        label = "bases bought" if name == "base" else name
-        print(f"    {count:>12,.1f}  {label}")
+    for u in rep.usage():
+        print(f"    {u['count']:>12,.1f}  {u['name']}")
     print("  What to do in each situation (most common first):")
-    rows = sorted(plan.visits.items(), key=lambda t: -t[1])[: 10]
-    for s, n in rows:
-        a = plan.policy[s]
-        print(f"    {model.describe(s):90.90} -> {a.name}  (reached {n:,.1f}x)")
-    start = model.start_state()
-    alts = q_values(plan, start)[:4]
+    for st in rep.steps(10):
+        print(f"    {st['state']:90.90} -> {st['action']}  (reached {st['times']:,.1f}x)")
     print("  From a fresh base, the options compare as (expected cost to finish):")
-    for name, v in alts:
-        print(f"    {name:40} {_fmt(v + plan.base_price, divine)}")
-    assumed = sorted(n for n in book.missing if n.startswith("Bench:"))
-    if assumed:
-        print(f"  Assumed {book.bench_default}c for bench crafts without a known cost: {', '.join(assumed)}")
+    for a in rep.alternatives(4):
+        print(f"    {a['action']:40} {_fmt(a['chaos'], divine)}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -178,6 +118,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--base-price", type=float, help="override the starting base price, in chaos")
     p.add_argument("--buy-price", type=float, help="price of the finished item on trade, in chaos")
     p.add_argument("--slack", type=int, default=0, help="let every line accept this many tiers below the one written")
+    p.add_argument("--allow-missing", type=int, default=0, help="accept a finished item missing this many of the lines")
     p.add_argument("--bench-default", type=float, default=5.0, help="chaos cost assumed for unknown bench crafts")
     p.add_argument("--cache", help="data cache folder (default ~/.cache/poecraft)")
     p.set_defaults(fn=cmd_plan)
