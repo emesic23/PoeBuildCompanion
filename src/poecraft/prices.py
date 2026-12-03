@@ -49,7 +49,7 @@ def fetch_bases(league: str) -> dict[str, float]:
 def fetch_snapshot(league: str | None = None) -> dict:
     league = league or current_league()
     currency: dict[str, float] = {}
-    for kind in ("Currency", "Essence"):
+    for kind in ("Currency", "Essence", "Fossil", "Resonator"):
         currency.update(fetch_exchange(league, kind))
     return {
         "league": league,

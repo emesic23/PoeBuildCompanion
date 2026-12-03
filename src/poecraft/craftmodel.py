@@ -17,7 +17,11 @@ junk group's weight on that side.
 
 from __future__ import annotations
 
+import itertools
+import json
 from collections import defaultdict
+from functools import lru_cache
+from pathlib import Path
 from dataclasses import dataclass, field
 
 from .gamedata import Base, GameData, Mod
@@ -45,6 +49,16 @@ class Action:
     currency: dict[str, float] = field(default_factory=dict)  # currency name -> count used
 
 
+@dataclass(frozen=True)
+class Weights:
+    good: tuple[float, ...]  # per requirement: weight of acceptable tiers
+    bad: tuple[float, ...]  # per requirement: weight of lower tiers of the same group
+    junk_p: float
+    junk_s: float
+    avg_p: float  # average junk group weight, prefix side
+    avg_s: float
+
+
 @dataclass
 class ReqInfo:
     req: Requirement
@@ -66,25 +80,36 @@ class CraftModel:
         self.fractured = fractured  # index of a requirement fractured on the starting base
 
         pool = match.pool
+        self.pool = pool
         self.reqs: list[ReqInfo] = []
-        req_groups = {r.group for r in match.requirements}
         bench_mods = data.bench_for(match.base)
         for r in match.requirements:
-            good = sum(w for m, w in pool if m.id in r.acceptable)
-            bad = sum(w for m, w in pool if m.group == r.group and m.id not in r.acceptable)
             bench = [m for m in bench_mods if m.group == r.group and (r.bench_only and m.id in r.acceptable or
                                                                         (not r.bench_only and _better_or_equal(m, r.matched)))]
-            self.reqs.append(ReqInfo(r, r.affix, float(good), float(bad), bench))
-        self.junk_w: dict[str, float] = {}
-        self.junk_avg: dict[str, float] = {}
+            self.reqs.append(ReqInfo(r, r.affix, 0.0, 0.0, bench))
+        self.w0 = self.weights(lambda m: 1.0)
+        for info, g, b in zip(self.reqs, self.w0.good, self.w0.bad):
+            info.good_w, info.bad_w = g, b
+        self._cache: dict = {}
+
+    def weights(self, mult) -> "Weights":
+        """Pool weights grouped the way the state needs them, with mult(mod) applied (e.g. fossils)."""
+        req_groups = {info.req.group for info in self.reqs}
+        good, bad = [], []
+        for info in self.reqs:
+            r = info.req
+            good.append(sum(w * mult(m) for m, w in self.pool if m.id in r.acceptable))
+            bad.append(sum(w * mult(m) for m, w in self.pool if m.group == r.group and m.id not in r.acceptable))
+        junk, avg = {}, {}
         for side in ("Prefix", "Suffix"):
             groups: dict[str, float] = defaultdict(float)
-            for m, w in pool:
+            for m, w in self.pool:
                 if m.affix == side and m.group not in req_groups:
-                    groups[m.group] += w
-            self.junk_w[side] = sum(groups.values())
-            self.junk_avg[side] = self.junk_w[side] / len(groups) if groups else 0.0
-        self._cache: dict = {}
+                    groups[m.group] += w * mult(m)
+            groups = {g: w for g, w in groups.items() if w > 0}
+            junk[side] = sum(groups.values())
+            avg[side] = junk[side] / len(groups) if groups else 0.0
+        return Weights(tuple(good), tuple(bad), junk["Prefix"], junk["Suffix"], avg["Prefix"], avg["Suffix"])
 
     # ----- state helpers -------------------------------------------------
     def start_state(self) -> State:
@@ -141,8 +166,9 @@ class CraftModel:
         return ", ".join(parts)
 
     # ----- primitive transitions -----------------------------------------
-    def add_random(self, s: State) -> Dist:
+    def add_random(self, s: State, W: "Weights | None" = None) -> Dist:
         """Add one random mod (Exalt, Augment, Regal, and each step of a reforge)."""
+        W = W or self.w0
         rarity, st, jp, js = s
         lim = self.limit(rarity)
         p, q = self.counts(s)
@@ -150,16 +176,16 @@ class CraftModel:
         opts: list[tuple[float, State]] = []
         for i, (info, x) in enumerate(zip(self.reqs, st)):
             if x == ABSENT and open_side[info.side]:
-                if info.good_w > 0:
-                    opts.append((info.good_w, (rarity, _set(st, i, GOOD), jp, js)))
-                if info.bad_w > 0:
-                    opts.append((info.bad_w, (rarity, _set(st, i, BAD), jp, js)))
+                if W.good[i] > 0:
+                    opts.append((W.good[i], (rarity, _set(st, i, GOOD), jp, js)))
+                if W.bad[i] > 0:
+                    opts.append((W.bad[i], (rarity, _set(st, i, BAD), jp, js)))
         if open_side["Prefix"]:
-            w = max(0.0, self.junk_w["Prefix"] - jp * self.junk_avg["Prefix"])
+            w = max(0.0, W.junk_p - jp * W.avg_p)
             if w > 0:
                 opts.append((w, (rarity, st, jp + 1, js)))
         if open_side["Suffix"]:
-            w = max(0.0, self.junk_w["Suffix"] - js * self.junk_avg["Suffix"])
+            w = max(0.0, W.junk_s - js * W.avg_s)
             if w > 0:
                 opts.append((w, (rarity, st, jp, js + 1)))
         total = sum(w for w, _ in opts)
@@ -170,7 +196,7 @@ class CraftModel:
             out[ns] += w / total
         return dict(out)
 
-    def fill_to(self, start: Dist, count_dist: dict[int, float]) -> Dist:
+    def fill_to(self, start: Dist, count_dist: dict[int, float], W: "Weights | None" = None) -> Dist:
         """From each start state, add random mods until the item has n mods, n drawn from count_dist."""
         out: Dist = defaultdict(float)
         for s0, p0 in start.items():
@@ -186,7 +212,7 @@ class CraftModel:
                     break
                 nxt: Dist = defaultdict(float)
                 for s, p in layer.items():
-                    adds = self.add_random(s)
+                    adds = self.add_random(s, W)
                     if not adds:  # item is full; stays as it is
                         nxt[s] += p
                     for ns, q in adds.items():
@@ -234,6 +260,12 @@ class CraftModel:
                 return
             acts.append(Action(name, cost, outcomes, currency))
 
+        if rarity in ("N", "R"):
+            for combo, W in self._fossil_combos():
+                fkey = ("fossil", self.cleared(s, "R"), combo)
+                if fkey not in self._cache:
+                    self._cache[fkey] = self.fill_to({self.cleared(s, "R"): 1.0}, self.rare_count, W)
+                act(" + ".join(combo), self._cache[fkey], {**{f: 1 for f in combo}, RESONATORS[len(combo)]: 1})
         if rarity == "N":
             act("Orb of Alchemy", self.fill_to({self.cleared(s, "R"): 1.0}, self.rare_count), {"Orb of Alchemy": 1})
             if not self.is_jewel:
@@ -283,6 +315,50 @@ class CraftModel:
                 act(craft, {(rarity, _set(st, i, CRAFTED), jp, js): 1.0}, cost)
         self._cache[key] = acts
         return acts
+
+    def _fossil_combos(self, max_fossils: int = 4, keep: int = 8) -> list[tuple[tuple[str, ...], "Weights"]]:
+        """Fossil sets worth trying: the ones that most raise the odds of every requirement at once."""
+        if "fossils" in self._cache:
+            return self._cache["fossils"]
+        fossils = {n: f for n, f in load_fossils().items() if self.prices.has(n)}
+        req_tags = set()
+        for info in self.reqs:
+            for m, _ in self.pool:
+                if m.id in info.req.acceptable:
+                    req_tags.update(m.tags)
+        useful = []
+        for name, f in fossils.items():
+            boosts = set(f["p"]) & req_tags
+            blocks_req = any(t in req_tags and w == 0 for t, w in f["n"].items())
+            if boosts and not blocks_req:
+                useful.append(name)
+        # Fossils that only block junk help too; take the ones that remove the most junk weight.
+        blockers = []
+        for name, f in fossils.items():
+            if name in useful or not f["n"] or any(t in req_tags for t in f["n"]):
+                continue
+            W = self.weights(_fossil_mult((f,)))
+            removed = (self.w0.junk_p + self.w0.junk_s) - (W.junk_p + W.junk_s)
+            if removed > 0:
+                blockers.append((removed, name))
+        useful += [n for _, n in sorted(blockers, reverse=True)[:3]]
+        scored = []
+        for k in range(1, max_fossils + 1):
+            for combo in itertools.combinations(sorted(useful), k):
+                W = self.weights(_fossil_mult(tuple(fossils[n] for n in combo)))
+                score = 1.0
+                for i, info in enumerate(self.reqs):
+                    if info.req.bench_only:
+                        continue
+                    side_total = (W.junk_p if info.side == "Prefix" else W.junk_s) + sum(
+                        W.good[j] + W.bad[j] for j, o in enumerate(self.reqs) if o.side == info.side)
+                    score *= W.good[i] / side_total if side_total else 0.0
+                cost = self.prices.cost({**{f: 1 for f in combo}, RESONATORS[k]: 1}) or float("inf")
+                scored.append((score / cost, combo, W))
+        scored.sort(key=lambda t: -t[0])
+        out = [(c, W) for sc, c, W in scored[:keep] if sc > 0]
+        self._cache["fossils"] = out
+        return out
 
     def _scour_side(self, s: State, side: str) -> State:
         """Remove every non-fractured mod on one side (the other side is locked by a metamod)."""
@@ -356,6 +432,31 @@ def _lock_cost(item_class: str) -> dict[str, float]:
     if item_class in JEWELLERY_CLASSES:
         return {"Divine Orb": 4, "Exalted Orb": 8}
     return {"Divine Orb": 4, "Blessed Orb": 4}
+
+
+RESONATORS = {1: "Primitive Chaotic Resonator", 2: "Potent Chaotic Resonator", 3: "Powerful Chaotic Resonator",
+              4: "Prime Chaotic Resonator"}
+
+
+@lru_cache(maxsize=1)
+def load_fossils() -> dict[str, dict]:
+    path = Path(__file__).parent / "data" / "fossils.json"
+    data = json.loads(path.read_text())
+    return {k: v for k, v in data.items() if not k.startswith("_")}
+
+
+def _fossil_mult(fossils: tuple[dict, ...]):
+    """Weight multiplier for a mod under a set of fossils: each matching tag multiplies by weight/100."""
+    def mult(m) -> float:
+        x = 1.0
+        for f in fossils:
+            for t in m.tags:
+                if t in f["n"]:
+                    x *= f["n"][t] / 100
+                if t in f["p"]:
+                    x *= f["p"][t] / 100
+        return x
+    return mult
 
 
 def _set(t: tuple, i: int, v: int) -> tuple:
