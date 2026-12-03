@@ -78,12 +78,11 @@ def fetch_snapshot(league: str) -> dict:
         prev = gems.get(line["name"])
         if prev is None or line["chaosValue"] < prev[0]:
             gems[line["name"]] = [round(line["chaosValue"], 1), line.get("gemLevel"), line.get("gemQuality") or 0]
-    divine = regret = None
-    for line in _get("currency/overview", league=league, type="Currency").get("lines", []):
-        if line.get("currencyTypeName") == "Divine Orb":
-            divine = line.get("chaosEquivalent")
-        elif line.get("currencyTypeName") == "Orb of Regret":
-            regret = line.get("chaosEquivalent")
+    # Currency rates from the currency exchange (the stash currency overview lags; see poecraft.prices).
+    from ..prices import fetch_exchange
+
+    rates = fetch_exchange(league, "Currency")
+    divine, regret = rates.get("Divine Orb"), rates.get("Orb of Regret")
     return {
         "league": league,
         "fetched_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

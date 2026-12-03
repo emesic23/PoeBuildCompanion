@@ -1,5 +1,5 @@
 {
-"divine_chaos": 97.4,
+"divine_chaos": 170.3,
 "fetched_utc": "2026-12-03T05:17:12.692Z",
 "gems": {
 "Absolution": [
@@ -3660,7 +3660,7 @@
 },
 "league": "Covens",
 "regret_chaos": 2,
-"source": "poe.ninja stash item overview (uniques without links or Foulborn mods, cheapest variant with 2+ listings; gems uncorrupted cheapest with 3+ listings)",
+"source": "poe.ninja stash item overview (uniques without links or Foulborn mods, cheapest variant with 2+ listings; gems uncorrupted cheapest with 3+ listings); divine_chaos from the currency exchange overview (same snapshot as prices_covens_2026-12-03.json)",
 "uniques": {
 "Abberath's Hooves": [
 11,
