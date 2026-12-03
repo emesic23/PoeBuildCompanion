@@ -1,0 +1,11 @@
+Rarity: RARE
+Late: belt poison jewel
+Ghastly Eye Jewel
+Item Level: 84
+Quality: 0
+LevelReq: 1
+Implicits: 0
++40 to maximum Life
+Minions deal 23 to 35 additional Chaos Damage
+Minions have 15% chance to Poison Enemies on Hit
+Minions have 6% increased Attack and Cast Speed

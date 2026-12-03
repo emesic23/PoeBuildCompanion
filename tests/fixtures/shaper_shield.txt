@@ -1,0 +1,17 @@
+Rarity: RARE
+Late: top Shaper shield
+Crested Tower Shield
+Armour: 404
+ArmourBasePercentile: 1
+Shaper Item
+Item Level: 86
+Quality: 20
+Sockets: R-R-G
+LevelReq: 55
+Implicits: 1
++25 to maximum Life
++125 to maximum Life
+75% increased Chance to Block
+12% Chance to Block Spell Damage
+5% additional Physical Damage Reduction
+Recover 5% of Life when you Block

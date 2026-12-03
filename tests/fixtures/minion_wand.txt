@@ -1,0 +1,16 @@
+Rarity: RARE
+Late: endgame +1/+1 wand (my actual wand)
+Convoking Wand
+Item Level: 82
+Quality: 0
+Sockets: W-W-W
+LevelReq: 72
+Implicits: 1
+Minions deal 27% increased Damage
++1 to Level of all Spell Skill Gems
++1 to Level of all Minion Skill Gems
+Minions deal 68% increased Damage
+Minions have 18% increased Attack and Cast Speed
+Minions have 85% increased Critical Strike Chance
+{crafted}Trigger a Socketed Spell when you Use a Skill, with a 8 second Cooldown
+{crafted}Spells Triggered this way have 150% more Cost
