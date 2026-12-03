@@ -39,16 +39,23 @@ The item state keeps only what matters for the goal: rarity, each requirement's 
 - Harvest: "reforge including a X modifier" for every tag a required mod carries, "add a X modifier and remove another" on non-influenced items, and "reforge including an Influence modifier" on influenced items. Lifeforce costs from PoEDB (3.30).
 - Beastcrafting: add a prefix and remove a random suffix (Farric Wolf Alpha), the reverse (Farric Lynx Alpha), and an imprint before a Regal so a miss can be undone (Craicic Croaker).
 - Fracturing Orb on non-influenced rares with 4+ mods. Fracturing an unwanted mod counts as a ruined base.
+- Shaper/Elder/Conqueror exalts: for a target with one influence, the planner also tries a plain base and adds the influence with the exalt.
+- Bench "Cannot roll Attack/Caster Modifiers" (1 Divine), then an Exalt or Foulborn Exalt, then removing the craft.
+- Eldritch Chaos/Exalted/Annulment on body armour, helmets, gloves and boots, on either side (you pick the dominant side with embers/ichors).
+- Hinekora's Lock before an Exalt or Chaos: the orb is used only when the preview helps.
+- The 3.30 "1/2 Prefix (Suffix) Modifiers cannot be changed" locks (1/2 Divine) when the side has that many mods.
 - Buying a new base is always an option, so "reset and try again" loops come out of the solve.
 - `--slack N` accepts each line N tiers lower; `--allow-missing N` accepts a finished item lacking N lines.
 
 Not modeled, and why:
 
-- Eldritch currency, Orb of Conflict, Orb of Dominance: they change implicits, which the planner doesn't target yet.
-- Conqueror exalts and Awakener's/Maven's Orb: only matter for conqueror-influenced targets; next on the list.
-- Veiled Chaos/Exalted Orb and unveiling: only matter when the target has a veiled mod.
-- Harvest "more/less likely to receive the same modifier types", bench "Cannot roll Attack/Caster modifiers", multimod, Hinekora's Lock, Memory Strands bases and Orb of Unravelling, Reflecting Mist: not yet.
-- Recombinators: no longer in the game.
+- Awakener's Orb: only for targets with two influences (it merges two influenced items).
+- Veiled Chaos/Exalted Orb and unveiling: only matter when the target has a veiled mod; PoB's mod data used here has no veiled pool.
+- Harvest "more/less likely to receive the same modifier types": GGG hasn't published the weight change.
+- Memory Strands bases and Orb of Unravelling: poe.ninja doesn't price strand bases.
+- Eldritch implicits themselves, Orb of Conflict and Orb of Dominance: they change implicits or elevated mods, which the planner doesn't target yet.
+- Multimod ("Can have up to 3 Crafted Modifiers"): the state keeps one bench craft at a time.
+- Recombinators and beast splitting: no longer in the game.
 
 ### Assumptions to check
 
@@ -58,6 +65,8 @@ Not modeled, and why:
 - Beast recipes roll mods at the beast's level; the model assumes a high-level beast. Filler rare beasts cost 1c each (a guess).
 - Harvest "add and remove": when the new mod has no room after the removal, only the removal happens (a guess).
 - Fracturing Orb is allowed on jewels (the wiki doesn't say otherwise).
+- Eldritch Chaos Orb rolls 1, 2 or 3 mods on its side, equally likely (a guess).
+- A plain base poe.ninja doesn't list is priced at 5c, item level 86.
 - Bench costs come from the PoE wiki for the crafts listed in `craftmodel.BENCH_COSTS`; others default to `--bench-default` (5c) and the output says so.
 
 ## Network notes

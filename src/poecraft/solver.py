@@ -76,21 +76,25 @@ def _graph(model: CraftModel, base_price: float) -> tuple[list[State], dict[Stat
 
 
 def _initial_policy(model: CraftModel, states: list[State], acts: dict[State, list[Action]]) -> dict[State, Action]:
-    """A simple policy that always finishes: bench a missing bench mod, else reforge."""
-    pol = {}
-    for s in states:
-        a = acts[s]
-        if not a:
-            continue
-        by = {x.name: x for x in a}
-        bench = [x for x in a if x.name.startswith("Bench:")]
-        choice = bench[0] if bench else None
-        if choice is None:
-            for name in ("Chaos Orb", "Orb of Alchemy", "Regal Orb"):
-                if name in by:
-                    choice = by[name]
-                    break
-        pol[s] = choice or a[0]
+    """A policy that always finishes: work backwards from the goal states, giving each state an action
+    with some chance of reaching a state already known to finish. Cheapest such action first."""
+    done = {s for s in states if not acts[s]}  # goal states
+    pol: dict[State, Action] = {}
+    todo = [s for s in states if acts[s]]
+    while todo:
+        rest = []
+        for s in todo:
+            ok = [a for a in acts[s] if any(ns in done and ns != s for ns in a.outcomes)]
+            if ok:
+                pol[s] = min(ok, key=lambda a: a.cost)
+            else:
+                rest.append(s)
+        if len(rest) == len(todo):
+            break  # these states can't finish; leave them out so evaluation reports it
+        done.update(s for s in todo if s in pol)
+        todo = rest
+    for s in todo:
+        pol[s] = acts[s][0]
     return pol
 
 

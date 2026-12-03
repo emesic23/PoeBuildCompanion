@@ -15,13 +15,18 @@ import urllib.parse
 from pathlib import Path
 
 from . import pob
-from .craftmodel import CraftModel, PriceBook
+from dataclasses import replace
+
+from .craftmodel import INFLUENCE_EXALTS, CraftModel, InfluenceRoute, PriceBook
 from .gamedata import default_cache_dir, load_gamedata
 from .itemtext import parse_item_text
 from .prices import base_options, fetch_snapshot, load_snapshot
 from .requirements import match_item
 from .solver import Infeasible, Plan, q_values, solve
 from .trade import build_query
+
+
+PLAIN_BASE_GUESS = 5.0  # chaos, for a non-influenced base poe.ninja doesn't list
 
 
 def _fmt(c: float, divine: float | None) -> str:
@@ -122,8 +127,30 @@ def cmd_plan(args) -> int:
             continue
         if best is None or plan.expected_cost < best.expected_cost:
             best, best_ilvl = plan, ilvl
+    # One influence: also try a plain base plus a Shaper/Elder/Conqueror exalt.
+    if len(match.influences) == 1 and args.base_price is None:
+        infl = match.influences[0]
+        seen_prices = set()
+        plain = base_options(snap, match.base.name, need, ())
+        if not plain:  # poe.ninja rarely lists plain bases; they are cheap
+            plain = [(max(need, 86), PLAIN_BASE_GUESS)]
+            print(f"\nNo price for a plain {match.base.name}; assuming {PLAIN_BASE_GUESS:.0f}c for the no-influence route.")
+        for ilvl, price in plain:
+            if (price, min(ilvl, 86)) in seen_prices:
+                continue
+            seen_prices.add((price, min(ilvl, 86)))
+            m = match_item(item, data, ilvl=ilvl, slack=args.slack)
+            plain_m = replace(m, influences=(), pool=data.mod_pool(m.base, m.item_level, ()))
+            route = InfluenceRoute(CraftModel(data, plain_m, book, allow_missing=args.allow_missing),
+                                   CraftModel(data, m, book, allow_missing=args.allow_missing), infl)
+            try:
+                plan = solve(route, price, f"white {match.base.name} ilvl {ilvl} (no influence)")
+            except Infeasible:
+                continue
+            if best is None or plan.expected_cost < best.expected_cost:
+                best, best_ilvl = plan, ilvl
     if best is None:
-        print("\nCan't be crafted with the methods modeled so far (Chaos, Essence, Alt/Aug/Regal, Exalt, Annul, bench).")
+        print("\nCan't be crafted with the methods modeled so far (see README).")
         return 0
 
     _print_plan(best, divine, book)

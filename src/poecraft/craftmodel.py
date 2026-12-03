@@ -309,15 +309,14 @@ class CraftModel:
             act("Orb of Annulment", self.remove_random(s), {"Orb of Annulment": 1})
             act("Orb of Scouring", {self.cleared(s, "N"): 1.0}, {"Orb of Scouring": 1})
             if not has_crafted and not self.is_jewel:
-                lock_cost = _lock_cost(self.base.item_class)
                 p, q = self.counts(s)
                 # The metamod is itself a crafted mod on the other side, so that side needs a free slot.
                 if q < self.limit("R") and any(x in (GOOD, BAD) for i, x in enumerate(st) if self.reqs[i].side == "Prefix"):
                     act("Lock prefixes on the bench, then Orb of Scouring",
-                        {self._scour_side(s, "Suffix"): 1.0}, {**lock_cost, "Orb of Scouring": 1})
+                        {self._scour_side(s, "Suffix"): 1.0}, {**_lock_cost(self.base.item_class, p), "Orb of Scouring": 1})
                 if p < self.limit("R") and any(x in (GOOD, BAD) for i, x in enumerate(st) if self.reqs[i].side == "Suffix"):
                     act("Lock suffixes on the bench, then Orb of Scouring",
-                        {self._scour_side(s, "Prefix"): 1.0}, {**lock_cost, "Orb of Scouring": 1})
+                        {self._scour_side(s, "Prefix"): 1.0}, {**_lock_cost(self.base.item_class, q), "Orb of Scouring": 1})
 
         # Foulborn currency: like the normal orb, but the lower tiers of every mod can't roll.
         Wf = self._foulborn()
@@ -358,6 +357,44 @@ class CraftModel:
             if q < lim and self._side_has_removable(s, "Prefix") is not None:
                 act("Beast: add a suffix, remove a random prefix (Farric Lynx Alpha)",
                     self._swap_side(s, add="Suffix"), {"Farric Lynx Alpha": 1, ANY_RARE_BEAST: 3})
+
+            # Bench "Cannot roll Attack/Caster Modifiers" (a crafted suffix), then an exalt, then remove the craft.
+            if not has_crafted and q < lim and self.n_mods(s) < 2 * lim - 1:
+                for tag, meta in (("attack", "Cannot roll Attack Modifiers"), ("caster", "Cannot roll Caster Modifiers")):
+                    W = self._blocked_weights(tag)
+                    if W is None:
+                        continue
+                    for orb, Wx in (("Exalted Orb", W), ("Foulborn Exalted Orb", self._blocked_weights(tag, foulborn=True))):
+                        out: Dist = defaultdict(float)
+                        for (r2, st2, jp2, js2), pr in self.add_random((rarity, st, jp, js + 1), Wx).items():
+                            out[(r2, st2, jp2, js2 - 1)] += pr
+                        act(f"Bench: {meta}, then {orb}, then remove the craft", dict(out),
+                            {"Divine Orb": 1, orb: 1, "Orb of Scouring": 1})
+
+            # Eldritch currency on armour with Eldritch implicits: works on one side only (the dominant one).
+            if self.base.item_class in ELDRITCH_CLASSES:
+                for side, boss in (("Prefix", "Searing Exarch"), ("Suffix", "Eater of Worlds")):
+                    tag = f" ({boss} dominant: {side.lower()}es)"
+                    act("Eldritch Chaos Orb" + tag, self._eldritch_reroll(s, side), {"Eldritch Chaos Orb": 1})
+                    room = (p if side == "Prefix" else q) < lim
+                    if room:
+                        act("Eldritch Exalted Orb" + tag, self.add_random(s, self._side_weights(side)),
+                            {"Eldritch Exalted Orb": 1})
+                    act("Eldritch Orb of Annulment" + tag, self._remove_side(s, side), {"Eldritch Orb of Annulment": 1})
+
+            # Hinekora's Lock shows the next result first, so a bad Exalt or Chaos can be skipped.
+            for orb, dist in (("Exalted Orb", self.add_random(s)), ("Chaos Orb", self._reroll_rare(s))):
+                if dist:
+                    keep: Dist = defaultdict(float)
+                    used = 0.0
+                    good_now = sum(x in (GOOD, FRACTURED, CRAFTED) for x in st)
+                    for ns, pr in dist.items():
+                        if sum(x in (GOOD, FRACTURED, CRAFTED) for x in ns[1]) > good_now:
+                            keep[ns] += pr
+                            used += pr
+                        else:
+                            keep[s] += pr
+                    act(f"Hinekora's Lock, then {orb} only if it helps", dict(keep), {"Hinekora's Lock": 1, orb: used})
 
             # Fracturing Orb: locks one random mod forever (rare, 4+ mods, not influenced).
             if not influenced and FRACTURED not in st and self.n_mods(s) >= 4:
@@ -438,6 +475,12 @@ class CraftModel:
         """Foulborn currency counts as 30 Memory Strands: only the top tiers of each mod can roll.
         PoE wiki (Memory Strands): rollable = floor(100 / (2.5 * strands + 147.5) * (tiers - 1)) + 1."""
         if "foulborn" not in self._cache:
+            allowed = self._foulborn_allowed()
+            self._cache["foulborn"] = self.weights(lambda m: 1.0 if m.id in allowed else 0.0)
+        return self._cache["foulborn"]
+
+    def _foulborn_allowed(self) -> set[str]:
+        if "foulborn_ids" not in self._cache:
             groups: dict[tuple[str, str], list[Mod]] = defaultdict(list)
             for m, _ in self.pool:
                 groups[(m.group, m.affix)].append(m)
@@ -446,8 +489,8 @@ class CraftModel:
                 mods = sorted(mods, key=lambda m: (m.level, [r[0] for ln in m.lines for r in ranges(ln)]), reverse=True)
                 n = int(100 / (2.5 * FOULBORN_STRANDS + 147.5) * (len(mods) - 1)) + 1
                 allowed.update(m.id for m in mods[:n])
-            self._cache["foulborn"] = self.weights(lambda m: 1.0 if m.id in allowed else 0.0)
-        return self._cache["foulborn"]
+            self._cache["foulborn_ids"] = allowed
+        return self._cache["foulborn_ids"]
 
     def _harvest_tags(self, augment: bool = False) -> list[tuple[str, dict[str, float]]]:
         """Harvest tags that at least one requirement mod carries, with their lifeforce cost."""
@@ -461,6 +504,40 @@ class CraftModel:
                             req_tags.update(m.tags)
             table = HARVEST_AUGMENT if augment else HARVEST_REFORGE
             self._cache[key] = [(t, c) for t, c in table.items() if t in req_tags]
+        return self._cache[key]
+
+    def _blocked_weights(self, tag: str, foulborn: bool = False) -> "Weights | None":
+        """Weights with every mod of a tag blocked; None when that would block a wanted mod or block nothing."""
+        key = ("blocked", tag, foulborn)
+        if key not in self._cache:
+            needed = any(tag in m.tags for info in self.reqs for m, _ in self.pool if m.id in info.req.acceptable)
+            blocks = any(tag in m.tags for m, _ in self.pool)
+            W = None
+            if not needed and blocks:
+                allowed = self._foulborn_allowed() if foulborn else None
+                W = self.weights(lambda m: 0.0 if tag in m.tags or (allowed is not None and m.id not in allowed) else 1.0)
+            self._cache[key] = W
+        return self._cache[key]
+
+    def _eldritch_reroll(self, s: State, side: str) -> Dist:
+        """Eldritch Chaos: reroll the mods on one side, keep the other side."""
+        key = ("eldritch", s, side)
+        if key not in self._cache:
+            start = self._scour_side(s, side)
+            if start[0] == "N":
+                start = ("R",) + start[1:]
+            W = self._side_weights(side)
+            out: Dist = defaultdict(float)
+            layer: Dist = {start: 1.0}
+            for k in range(1, 4):
+                nxt: Dist = defaultdict(float)
+                for st0, pr in layer.items():
+                    for ns, q in (self.add_random(st0, W) or {st0: 1.0}).items():
+                        nxt[ns] += pr * q
+                layer = nxt
+                for ns, pr in layer.items():
+                    out[ns] += pr * ELDRITCH_SIDE_COUNT[k]
+            self._cache[key] = dict(out)
         return self._cache[key]
 
     def _imprint_regal(self, s: State) -> Dist:
@@ -588,8 +665,12 @@ WEAPON_CLASSES = {
 JEWELLERY_CLASSES = {"Ring", "Amulet", "Belt"}
 
 
-def _lock_cost(item_class: str) -> dict[str, float]:
-    """Bench cost of "Prefix/Suffix Modifiers cannot be changed" (PoE wiki, Crafting Bench page, 3.30 costs)."""
+def _lock_cost(item_class: str, locked: int = 3) -> dict[str, float]:
+    """Bench cost of "Prefix/Suffix Modifiers cannot be changed" (PoE wiki, Crafting Bench page, 3.30 costs).
+    3.30 added "1/2 Prefix (Suffix) Modifier(s) cannot be changed" for 1/2 Divine Orbs; we read them as
+    covering an item with that many mods on the side (a guess)."""
+    if locked in (1, 2):
+        return {"Divine Orb": locked}
     if item_class in WEAPON_CLASSES:
         return {"Divine Orb": 4, "Sacred Orb": 1}
     if item_class in JEWELLERY_CLASSES:
@@ -597,6 +678,11 @@ def _lock_cost(item_class: str) -> dict[str, float]:
     return {"Divine Orb": 4, "Blessed Orb": 4}
 
 
+ELDRITCH_CLASSES = {"Body Armour", "Helmet", "Gloves", "Boots"}
+ELDRITCH_SIDE_COUNT = {1: 1 / 3, 2: 1 / 3, 3: 1 / 3}  # mods an Eldritch Chaos Orb rolls on its side (a guess)
+INFLUENCE_EXALTS = {"shaper": "Shaper's Exalted Orb", "elder": "Elder's Exalted Orb",
+                    "crusader": "Crusader's Exalted Orb", "redeemer": "Redeemer's Exalted Orb",
+                    "hunter": "Hunter's Exalted Orb", "warlord": "Warlord's Exalted Orb"}
 DEAD: State = ("X", (), 0, 0)  # a base ruined by fracturing the wrong mod; only "buy a new base" is left
 ANY_RARE_BEAST = "Any rare beast"
 FOULBORN_STRANDS = 30  # PoE wiki: Foulborn currency counts as +30 Memory Strands
@@ -696,3 +782,41 @@ class PriceBook:
                 return None
             total += p * n
         return total
+
+
+class InfluenceRoute:
+    """Craft on a base with no influence, then use a Shaper/Elder/Conqueror exalt to add the influence
+    and one of its mods. States are ("plain", state) before the exalt and ("infl", state) after."""
+
+    def __init__(self, plain: CraftModel, infl: CraftModel, influence: str):
+        self.plain, self.infl = plain, infl
+        self.exalt = INFLUENCE_EXALTS[influence]
+        self._cache: dict = {}
+
+    def start_state(self):
+        return ("plain", self.plain.start_state())
+
+    def is_goal(self, s) -> bool:
+        phase, x = s
+        return (self.plain if phase == "plain" else self.infl).is_goal(x)
+
+    def describe(self, s) -> str:
+        phase, x = s
+        if phase == "plain":
+            return "No influence yet: " + self.plain.describe(x)
+        return self.infl.describe(x)
+
+    def actions(self, s) -> list[Action]:
+        if s in self._cache:
+            return self._cache[s]
+        phase, x = s
+        model = self.plain if phase == "plain" else self.infl
+        out = [Action(a.name, a.cost, {(phase, ns): p for ns, p in a.outcomes.items()}, a.currency)
+               for a in model.actions(x)]
+        if phase == "plain" and x != DEAD and x[0] == "R" and FRACTURED not in x[1]:
+            dist = self.infl.add_random(x, self.infl._tag_weights("influence_mod"))
+            cost = self.infl.prices.cost({self.exalt: 1})
+            if dist and cost is not None:
+                out.append(Action(self.exalt, cost, {("infl", ns): p for ns, p in dist.items()}, {self.exalt: 1}))
+        self._cache[s] = out
+        return out
