@@ -103,7 +103,22 @@ def _better_or_equal(mod: Mod, ref: Mod) -> bool:
     return all(a[0] >= b[0] for a, b in zip(mm, rm))
 
 
-def match_item(item: ParsedItem, data: GameData, ilvl: int | None = None) -> MatchResult:
+def _tier_floor(mod: Mod, same_group: list[Mod], slack: int) -> Mod:
+    """The mod `slack` tiers below `mod` in its group (tiers ordered by their roll ranges)."""
+    if slack <= 0:
+        return mod
+    tiers = sorted(
+        (m for m in same_group if len(m.lines) == len(mod.lines)),
+        key=lambda m: [r[0] for ln in m.lines for r in ranges(ln)],
+    )
+    ids = [m.id for m in tiers]
+    if mod.id not in ids:
+        return mod
+    return tiers[max(0, ids.index(mod.id) - slack)]
+
+
+def match_item(item: ParsedItem, data: GameData, ilvl: int | None = None, slack: int = 0) -> MatchResult:
+    """Match item lines to mods. `slack` lets every line accept that many tiers below the one written."""
     base = data.bases.get(item.base_name) or data.find_base(item.base_name)
     if base is None:
         raise ValueError(f"unknown base type: {item.base_name!r}")
@@ -164,9 +179,9 @@ def match_item(item: ParsedItem, data: GameData, ilvl: int | None = None) -> Mat
         if from_bench:
             acceptable = frozenset({mod.id})
         else:
-            acceptable = frozenset(
-                m.id for m, _ in full_pool if m.group == mod.group and m.affix == mod.affix and _better_or_equal(m, mod)
-            )
+            group = [m for m, _ in full_pool if m.group == mod.group and m.affix == mod.affix]
+            floor = _tier_floor(mod, group, slack)
+            acceptable = frozenset(m.id for m in group if _better_or_equal(m, floor))
         label = " / ".join(texts[j] for j in idxs)
         result.requirements.append(Requirement(label, mod.affix, mod.group, acceptable, mod, bench_only=from_bench))
     return result

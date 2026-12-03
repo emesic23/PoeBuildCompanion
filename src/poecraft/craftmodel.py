@@ -248,6 +248,7 @@ class CraftModel:
             if p < 1 or q < 1:
                 act("Orb of Augmentation", self.add_random(s), {"Orb of Augmentation": 1})
             act("Regal Orb", self.add_random(("R",) + s[1:]), {"Regal Orb": 1})
+            act("Orb of Annulment", self.remove_random(s), {"Orb of Annulment": 1})
             act("Orb of Scouring", {self.cleared(s, "N"): 1.0}, {"Orb of Scouring": 1})
         else:  # rare
             act("Chaos Orb", self._reroll_rare(s), {"Chaos Orb": 1})

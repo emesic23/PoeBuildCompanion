@@ -30,6 +30,7 @@ class Plan:
     values: dict[State, float]
     model: CraftModel
     usage: dict[str, float] = field(default_factory=dict)  # expected count of each currency, plus "base"
+    visits: dict[State, float] = field(default_factory=dict)  # expected times each state is reached
     sim: "SimResult | None" = None
     notes: list[str] = field(default_factory=list)
 
@@ -163,7 +164,12 @@ def solve(model: CraftModel, base_price: float, start_label: str, max_iter: int 
     start = model.start_state()
     usage = _usage(states, idx, pol, model)
     usage["base"] = usage.get("base", 0.0) + 1.0
-    return Plan(start_label, base_price, base_price + values[start], pol, values, model, usage)
+    A, _ = _system(states, idx, pol, model)
+    e = np.zeros(len(states))
+    e[idx[start]] = 1.0
+    x = spsolve(A.T.tocsc(), e)
+    visits = {s: float(x[idx[s]]) for s in states if s in pol and x[idx[s]] > 1e-9}
+    return Plan(start_label, base_price, base_price + values[start], pol, values, model, usage, visits)
 
 
 def q_values(plan: Plan, s: State) -> list[tuple[str, float]]:
