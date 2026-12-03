@@ -62,8 +62,11 @@ def _exact_reroll_hit_chance(pool, wanted, runs=200_000, seed=0):
                 n = k
                 break
         groups, pre, suf, got = set(), 0, 0, set()
-        for _ in range(n):
-            cand = [(m, w) for m, w in pool if m.group not in groups and ((m.affix == "Prefix" and pre < 3) or (m.affix == "Suffix" and suf < 3))]
+        for k in range(n):
+            # A rare always has a prefix and a suffix: the first two draws fill one of each.
+            side = "Prefix" if k == 0 else "Suffix" if k == 1 else None
+            cand = [(m, w) for m, w in pool if m.group not in groups and (side is None or m.affix == side)
+                    and ((m.affix == "Prefix" and pre < 3) or (m.affix == "Suffix" and suf < 3))]
             x = rng.random() * sum(w for _, w in cand)
             for m, w in cand:
                 x -= w
@@ -128,3 +131,28 @@ def test_foulborn_cuts_low_tiers(data):
     W = model._foulborn()
     life = 0  # requirement 0 is the Life group: Life2 is acceptable, Life1 is the lower tier
     assert W.good[life] == model.w0.good[life] and W.bad[life] == 0
+
+
+def test_rare_reforge_has_both_sides(data):
+    m = match_item(parse_item_text(ITEM, data), data)
+    model = CraftModel(data, m, PriceBook({}))
+    for s, p in model._reroll_rare(model.start_state()).items():
+        assert min(model.counts(s)) >= 1
+    assert sum(model._reroll_rare(model.start_state()).values()) == pytest.approx(1.0)
+
+
+def test_generation_weight_multiplies_spawn_weight():
+    m = Mod("A", "Prefix", "", ("x",), 1, "g", ("wand", "default"), (1000, 0), ("attack",),
+            gen_keys=("wand", "default"), gen_vals=(50, 100))
+    assert m.weight_for(frozenset({"wand"})) == 500
+    assert m.weight_for(frozenset({"default"})) == 0
+
+
+def test_bench_only_line_without_crafted_marker():
+    bench = Mod("Bench0", "Suffix", "of Craft", ("+(13-15)% to Fire and Chaos Resistances",), 81, "FireChaos", (), (), ())
+    from poecraft.gamedata import BenchCraft
+    base = Base("Test Ring", "Ring", None, frozenset({"ring", "default"}), {}, None)
+    d = GameData({**{x.id: x for x in MODS}, bench.id: bench}, {"explicit": MODS, "jewel": [], "abyss": []},
+                 {"Test Ring": base}, [], [BenchCraft(bench, frozenset({"Ring"}))])
+    m = match_item(parse_item_text(ITEM + "+15% to Fire and Chaos Resistances\n", d), d)
+    assert not m.unmatched and m.requirements[-1].bench_only

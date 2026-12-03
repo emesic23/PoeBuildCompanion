@@ -21,7 +21,7 @@ POB_REPO_RAW = "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOf
 DEFAULT_POB_REF = os.environ.get("POECRAFT_POB_REF", "dev")
 
 # Files we read, relative to src/Data.
-MOD_FILES = {"explicit": "ModExplicit", "jewel": "ModJewel", "abyss": "ModJewelAbyss"}
+MOD_FILES = {"explicit": "ModExplicit", "jewel": "ModJewel", "abyss": "ModJewelAbyss", "cluster": "ModJewelCluster"}
 BASE_FILES = [
     "amulet", "axe", "belt", "body", "boots", "bow", "claw", "dagger", "fishing", "flask",
     "gloves", "helmet", "jewel", "mace", "quiver", "ring", "shield", "staff", "sword", "wand",
@@ -64,13 +64,22 @@ class Mod:
     tags: tuple[str, ...]
     source: str = "explicit"  # explicit | jewel | abyss | bench | essence
     trade_hashes: tuple[int, ...] = ()  # trade site stat ids are "explicit.stat_<hash>"
+    gen_keys: tuple[str, ...] = ()  # generation weights: percent multipliers on the spawn weight
+    gen_vals: tuple[int, ...] = ()
 
-    def weight_for(self, item_tags: frozenset[str]) -> int:
-        """Spawn weight on an item: the first weight key present in the item's tags wins."""
+    def weight_for(self, item_tags: frozenset[str]) -> float:
+        """Spawn weight on an item: the first weight key present in the item's tags wins, times the
+        first generation weight whose tag the item has (RePoE: e.g. attack mods at 50% on wands)."""
+        w = 0
         for k, v in zip(self.weight_keys, self.weight_vals):
             if k in item_tags:
-                return v
-        return 0
+                w = v
+                break
+        if w:
+            for k, v in zip(self.gen_keys, self.gen_vals):
+                if k in item_tags:
+                    return w * v / 100
+        return w
 
     @property
     def text(self) -> str:
@@ -101,7 +110,7 @@ class Base:
     @property
     def mod_source(self) -> str:
         if self.item_class == "Jewel":
-            return "abyss" if self.sub_type == "Abyss" else "jewel"
+            return {"Abyss": "abyss", "Cluster": "cluster"}.get(self.sub_type or "", "jewel")
         return "explicit"
 
 
@@ -125,6 +134,16 @@ class GameData:
     bases: dict[str, Base]
     essences: list[Essence]
     bench: list[BenchCraft] = field(default_factory=list)
+    cluster_skill_tags: dict[str, str] = field(default_factory=dict)  # "Cluster Jewel Skill" key -> mod tag
+    cluster_enchants: dict[str, str] = field(default_factory=dict)  # enchant line (lowercase) -> skill key
+
+    def cluster_tags(self, skill: str | None, enchants: list[str] = ()) -> tuple[str, ...]:
+        """A cluster jewel's skill tag, from PoB's skill key or from its "grant:" enchantment line."""
+        if not skill:
+            skill = next((self.cluster_enchants[e.lower()] for e in enchants if e.lower() in self.cluster_enchants), None)
+        if not skill:
+            return ()
+        return (self.cluster_skill_tags.get(skill, skill),)
 
     @cached_property
     def base_names_by_length(self) -> list[str]:
@@ -138,9 +157,11 @@ class GameData:
                 return self.bases[name]
         return None
 
-    def mod_pool(self, base: Base, ilvl: int, influences: tuple[str, ...] = ()) -> list[tuple[Mod, int]]:
-        """Every prefix/suffix that can roll on this base at this item level, with weights."""
-        tags = base.tags_with(influences)
+    def mod_pool(self, base: Base, ilvl: int, influences: tuple[str, ...] = (),
+                 extra_tags: tuple[str, ...] = ()) -> list[tuple[Mod, float]]:
+        """Every prefix/suffix that can roll on this base at this item level, with weights.
+        extra_tags: tags the item has beyond its base's, e.g. a cluster jewel's skill tag."""
+        tags = base.tags_with(influences) | frozenset(extra_tags)
         pool = []
         for mod in self.mods_by_source[base.mod_source]:
             if mod.affix not in ("Prefix", "Suffix") or mod.level > ilvl:
@@ -175,6 +196,8 @@ def _mod_from_lua(mid: str, t: LuaTable, source: str) -> Mod:
         tags=tuple(t["modTags"].items) if "modTags" in t else (),
         source=source,
         trade_hashes=tuple(int(k) for k in t["tradeHashes"].keyed) if "tradeHashes" in t else (),
+        gen_keys=tuple(t["weightMultiplierKey"].items) if "weightMultiplierKey" in t else (),
+        gen_vals=tuple(int(v) for v in t["weightMultiplierVal"].items) if "weightMultiplierVal" in t else (),
     )
 
 
@@ -212,4 +235,16 @@ def load_gamedata(cache_dir: Path | None = None, ref: str = DEFAULT_POB_REF) -> 
         bench.append(BenchCraft(m, frozenset(k for k, v in t.get("types", LuaTable()).keyed.items() if v)))
         mods[m.id] = m
 
-    return GameData(mods, by_source, bases, essences, bench)
+    skill_tags: dict[str, str] = {}
+    enchants: dict[str, str] = {}
+    try:
+        cj = parse_return_table(fetch_pob_file("ClusterJewels", cache_dir, ref))
+        for size in cj["jewels"].keyed.values():
+            for key, sk in size["skills"].keyed.items():
+                skill_tags[key] = sk.get("tag", key)
+                for line in sk.get("enchant", LuaTable()).items:
+                    enchants[str(line).lower()] = key
+    except Exception:  # cluster data missing upstream: cluster jewels fall back to the skill key as tag
+        pass
+
+    return GameData(mods, by_source, bases, essences, bench, skill_tags, enchants)

@@ -108,8 +108,15 @@ def cmd_plan(args) -> int:
     options = base_options(snap, match.base.name, need, match.influences)
     if args.base_price is not None:
         options = [(item.item_level or 86, args.base_price)]
-    if not options:
-        print(f"\nNo price for a {match.base.name} base at item level {need}+; pass --base-price.")
+    if not options and not match.influences:
+        # poe.ninja lists few plain bases; a white base at a usable item level is cheap on trade.
+        ilvl = max(need, item.item_level or 0, 1)
+        options = [(min(ilvl, 86), PLAIN_BASE_GUESS)]
+        print(f"\nNo listed price for a {match.base.name} at item level {need}+; assuming {PLAIN_BASE_GUESS:.0f}c "
+              f"(pass --base-price to set it).")
+    elif not options and len(match.influences) != 1:
+        print(f"\nNo price for a {match.base.name} base with {'/'.join(match.influences)} influence at item level "
+              f"{need}+; pass --base-price.")
         return 1
 
     best: Plan | None = None
@@ -140,7 +147,7 @@ def cmd_plan(args) -> int:
                 continue
             seen_prices.add((price, min(ilvl, 86)))
             m = match_item(item, data, ilvl=ilvl, slack=args.slack)
-            plain_m = replace(m, influences=(), pool=data.mod_pool(m.base, m.item_level, ()))
+            plain_m = replace(m, influences=(), pool=data.mod_pool(m.base, m.item_level, (), m.extra_tags))
             route = InfluenceRoute(CraftModel(data, plain_m, book, allow_missing=args.allow_missing),
                                    CraftModel(data, m, book, allow_missing=args.allow_missing), infl)
             try:

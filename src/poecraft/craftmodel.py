@@ -228,6 +228,34 @@ class CraftModel:
                 out[s0] += p0
         return dict(out)
 
+    def reforge(self, start: Dist, W: "Weights | None" = None) -> Dist:
+        """Fill rares to 4/5/6 mods (3/4 on jewels). A rare always ends with at least one prefix and one
+        suffix (PoE wiki, Modifier: "(1 to 3) prefixes and (1 to 3) suffixes"), so a missing side gets
+        its mod first, drawn by weight within that side."""
+        W = W or self.w0
+        forced: Dist = defaultdict(float)
+        for s0, p0 in start.items():
+            layer: Dist = {s0: 1.0}
+            for side in ("Prefix", "Suffix"):
+                nxt: Dist = defaultdict(float)
+                for s1, p1 in layer.items():
+                    p, q = self.counts(s1)
+                    if (p if side == "Prefix" else q) > 0:
+                        nxt[s1] += p1
+                        continue
+                    for s2, p2 in (self.add_random(s1, self._only_side(W, side)) or {s1: 1.0}).items():
+                        nxt[s2] += p1 * p2
+                layer = nxt
+            for s1, p1 in layer.items():
+                forced[s1] += p0 * p1
+        return self.fill_to(dict(forced), self.rare_count, W)
+
+    def _only_side(self, W: "Weights", side: str) -> "Weights":
+        keep = [info.side == side for info in self.reqs]
+        return Weights(tuple(g if k else 0.0 for g, k in zip(W.good, keep)),
+                       tuple(b if k else 0.0 for b, k in zip(W.bad, keep)),
+                       W.junk_p if side == "Prefix" else 0.0, W.junk_s if side == "Suffix" else 0.0, W.avg_p, W.avg_s)
+
     def cleared(self, s: State, rarity: str) -> State:
         """Remove every non-fractured mod."""
         _, st, _, _ = s
@@ -275,10 +303,10 @@ class CraftModel:
             for combo, W in self._fossil_combos():
                 fkey = ("fossil", self.cleared(s, "R"), combo)
                 if fkey not in self._cache:
-                    self._cache[fkey] = self.fill_to({self.cleared(s, "R"): 1.0}, self.rare_count, W)
+                    self._cache[fkey] = self.reforge({self.cleared(s, "R"): 1.0}, W)
                 act(" + ".join(combo), self._cache[fkey], {**{f: 1 for f in combo}, RESONATORS[len(combo)]: 1})
         if rarity == "N":
-            act("Orb of Alchemy", self.fill_to({self.cleared(s, "R"): 1.0}, self.rare_count), {"Orb of Alchemy": 1})
+            act("Orb of Alchemy", self._reroll_rare(s), {"Orb of Alchemy": 1})
             if not self.is_jewel:
                 for ess, mod in self._essences():
                     act(ess, self._essence_outcome(s, mod), {ess: 1})
@@ -299,7 +327,7 @@ class CraftModel:
                 fkey = ("harvest", self.cleared(s, "R"), "influence_mod")
                 if fkey not in self._cache:
                     first = self.add_random(self.cleared(s, "R"), self._tag_weights("influence_mod"))
-                    self._cache[fkey] = self.fill_to(first, self.rare_count) if first else {}
+                    self._cache[fkey] = self.reforge(first) if first else {}
                 act("Harvest: reforge with an influence mod", self._cache[fkey],
                     {"Primal Crystallised Lifeforce": 5000, "Sacred Crystallised Lifeforce": 1})
             if not self.is_jewel:
@@ -336,15 +364,15 @@ class CraftModel:
                 fkey = ("harvest", self.cleared(s, "R"), tag)
                 if fkey not in self._cache:
                     first = self.add_random(self.cleared(s, "R"), self._tag_weights(tag))
-                    self._cache[fkey] = self.fill_to(first, self.rare_count) if first else {}
+                    self._cache[fkey] = self.reforge(first, self._more_common(tag)) if first else {}
                 act(f"Harvest: reforge with a {HARVEST_TAG_NAMES[tag]} mod", self._cache[fkey], cost)
-            # Harvest: add a mod of one tag and remove another random mod (non-influenced items only).
+            # Harvest: add a mod of one tag, then remove a random other mod (Maxroll Harvest guide: the
+            # removed mod can't be the one just added). Non-influenced items only.
             if not influenced and self.n_mods(s) > 0:
                 for tag, cost in self._harvest_tags(augment=True):
                     out: Dist = defaultdict(float)
-                    for s1, p1 in self.remove_random(s, keep_crafted=True).items():
-                        adds = self.add_random(s1, self._tag_weights(tag)) or {s1: 1.0}  # no room: only the removal
-                        for s2, p2 in adds.items():
+                    for s1, p1 in self.add_random(s, self._tag_weights(tag)).items():
+                        for s2, p2 in (self._remove_other(s, s1) or {s1: 1.0}).items():
                             out[s2] += p1 * p2
                     act(f"Harvest: add a {HARVEST_TAG_NAMES[tag]} mod, remove another", dict(out), cost)
 
@@ -465,6 +493,14 @@ class CraftModel:
             self._cache[key] = self.weights(lambda m: 1.0 if tag in m.tags else 0.0)
         return self._cache[key]
 
+    def _more_common(self, tag: str) -> "Weights":
+        """Harvest "<tag> modifiers are more common": x10 on that tag for the rest of the reforge. The game
+        gives no number; 10 matches a fossil's "more" and is Craft of Exile's assumption (see docs)."""
+        key = ("morew", tag)
+        if key not in self._cache:
+            self._cache[key] = self.weights(lambda m: HARVEST_MORE_COMMON if tag in m.tags else 1.0)
+        return self._cache[key]
+
     def _side_weights(self, side: str) -> "Weights":
         key = ("sidew", side)
         if key not in self._cache:
@@ -472,8 +508,10 @@ class CraftModel:
         return self._cache[key]
 
     def _foulborn(self) -> "Weights":
-        """Foulborn currency counts as 30 Memory Strands: only the top tiers of each mod can roll.
-        PoE wiki (Memory Strands): rollable = floor(100 / (2.5 * strands + 147.5) * (tiers - 1)) + 1."""
+        """Foulborn currency adds 75 to the Modifier Tier Rating: on an item without Memory Strands only the
+        top K of each mod's T rollable tiers can roll, K = floor(100 (T - 1) / 175) + 1. This gives the
+        wiki's kept-tier list 1,1,2,2,3,3,4,5,5,6,6,7,7 for T = 1..13 (PoE wiki, Foulborn currency item;
+        Memory Strands). The kept tiers keep their own weights (the wiki lists this as unsettled)."""
         if "foulborn" not in self._cache:
             allowed = self._foulborn_allowed()
             self._cache["foulborn"] = self.weights(lambda m: 1.0 if m.id in allowed else 0.0)
@@ -487,7 +525,7 @@ class CraftModel:
             allowed = set()
             for mods in groups.values():
                 mods = sorted(mods, key=lambda m: (m.level, [r[0] for ln in m.lines for r in ranges(ln)]), reverse=True)
-                n = int(100 / (2.5 * FOULBORN_STRANDS + 147.5) * (len(mods) - 1)) + 1
+                n = 100 * (len(mods) - 1) // FOULBORN_TIER_DENOM + 1
                 allowed.update(m.id for m in mods[:n])
             self._cache["foulborn_ids"] = allowed
         return self._cache["foulborn_ids"]
@@ -549,6 +587,22 @@ class CraftModel:
                 out[ns] += p
             else:
                 out[s] += p
+        return dict(out)
+
+    def _remove_other(self, before: State, after: State) -> Dist:
+        """Remove a random mod from `after`, never the one that turned `before` into `after`."""
+        rarity, st, jp, js = after
+        opts: list[State] = []
+        for i, (x0, x) in enumerate(zip(before[1], st)):
+            if x in (GOOD, BAD, CRAFTED) and x0 == x:
+                opts.append((rarity, _set(st, i, ABSENT), jp, js))
+        opts += [(rarity, st, jp - 1, js)] * before[2]
+        opts += [(rarity, st, jp, js - 1)] * before[3]
+        if not opts:
+            return {}
+        out: Dist = defaultdict(float)
+        for ns in opts:
+            out[ns] += 1 / len(opts)
         return dict(out)
 
     def _side_has_removable(self, s: State, side: str):
@@ -642,12 +696,12 @@ class CraftModel:
                 jp += 1
             else:
                 js += 1
-        return self.fill_to({("R", st, jp, js): 1.0}, self.rare_count)
+        return self.reforge({("R", st, jp, js): 1.0})
 
     def _reroll_rare(self, s: State) -> Dist:
         key = ("reroll", self.cleared(s, "R"))
         if key not in self._cache:
-            self._cache[key] = self.fill_to({self.cleared(s, "R"): 1.0}, self.rare_count)
+            self._cache[key] = self.reforge({self.cleared(s, "R"): 1.0})
         return self._cache[key]
 
 
@@ -685,7 +739,8 @@ INFLUENCE_EXALTS = {"shaper": "Shaper's Exalted Orb", "elder": "Elder's Exalted 
                     "hunter": "Hunter's Exalted Orb", "warlord": "Warlord's Exalted Orb"}
 DEAD: State = ("X", (), 0, 0)  # a base ruined by fracturing the wrong mod; only "buy a new base" is left
 ANY_RARE_BEAST = "Any rare beast"
-FOULBORN_STRANDS = 30  # PoE wiki: Foulborn currency counts as +30 Memory Strands
+FOULBORN_TIER_DENOM = 175  # 100 + the 75 Modifier Tier Rating a Foulborn orb adds (no Memory Strands)
+HARVEST_MORE_COMMON = 10.0  # assumed; see _more_common
 
 # Harvest tag -> PoB mod tag, and lifeforce costs (PoEDB Horticrafting, 3.30).
 HARVEST_TAG_NAMES = {
