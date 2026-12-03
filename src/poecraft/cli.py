@@ -73,7 +73,7 @@ def _min_ilvl(match) -> int:
 def cmd_plan(args) -> int:
     data = load_gamedata(Path(args.cache) if args.cache else None)
     item = parse_item_text(_item_text(args), data)
-    match = match_item(item, data)
+    match = match_item(item, data, slack=args.slack)
     snap = load_snapshot(Path(args.prices) if args.prices else None, args.league, Path(args.cache or default_cache_dir()))
     league = args.league or snap.get("league", "Standard")
     divine = snap["currency"].get("Divine Orb")
@@ -114,7 +114,7 @@ def cmd_plan(args) -> int:
         if (price, min(ilvl, 86)) in seen_prices:
             continue
         seen_prices.add((price, min(ilvl, 86)))
-        m = match_item(item, data, ilvl=ilvl)
+        m = match_item(item, data, ilvl=ilvl, slack=args.slack)
         model = CraftModel(data, m, book)
         try:
             plan = solve(model, price, f"white {match.base.name} ilvl {ilvl}")
@@ -177,6 +177,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--prices", help="price snapshot JSON (default: fetch from poe.ninja, cached 15 min)")
     p.add_argument("--base-price", type=float, help="override the starting base price, in chaos")
     p.add_argument("--buy-price", type=float, help="price of the finished item on trade, in chaos")
+    p.add_argument("--slack", type=int, default=0, help="let every line accept this many tiers below the one written")
     p.add_argument("--bench-default", type=float, default=5.0, help="chaos cost assumed for unknown bench crafts")
     p.add_argument("--cache", help="data cache folder (default ~/.cache/poecraft)")
     p.set_defaults(fn=cmd_plan)
